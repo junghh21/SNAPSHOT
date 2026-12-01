@@ -53484,3 +53484,32 @@ Workflow completed with status: completed
 ============================================================
 [SITE] wrote index.html (16 images, 4 summaries)
 ```
+
+## 3h @ 2026-12-02 01:18:59 KST — FAILED (run #1867)
+```
+  File "/usr/local/lib/python3.10/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/usr/local/lib/python3.10/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/requests/adapters.py", line 711, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+{'ok': True, 'result': {'message_id': 262224, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1796141211, 'photo': [{'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEAAFQaw7wmz8hTEDCzKENR5c03c0EDUYAAqUWaxv9KXhUh22aPKpp6oMBAAMCAANzAAM9BA', 'file_unique_id': 'AQADpRZrG_0peFR4', 'file_size': 715, 'width': 90, 'height': 38}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEAAFQaw7wmz8hTEDCzKENR5c03c0EDUYAAqUWaxv9KXhUh22aPKpp6oMBAAMCAANtAAM9BA', 'file_unique_id': 'AQADpRZrG_0peFRy', 'file_size': 6837, 'width': 320, 'height': 136}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEAAFQaw7wmz8hTEDCzKENR5c03c0EDUYAAqUWaxv9KXhUh22aPKpp6oMBAAMCAAN4AAM9BA', 'file_unique_id': 'AQADpRZrG_0peFR9', 'file_size': 30303, 'width': 800, 'height': 339}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEAAFQaw7wmz8hTEDCzKENR5c03c0EDUYAAqUWaxv9KXhUh22aPKpp6oMBAAMCAAN5AAM9BA', 'file_unique_id': 'AQADpRZrG_0peFR-', 'file_size': 61293, 'width': 1280, 'height': 543}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEAAFQaw7wmz8hTEDCzKENR5c03c0EDUYAAqUWaxv9KXhUh22aPKpp6oMBAAMCAAN3AAM9BA', 'file_unique_id': 'AQADpRZrG_0peFR8', 'file_size': 84745, 'width': 1720, 'height': 730}]}}
+{'ok': True, 'result': {'message_id': 262225, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1796141212, 'text': '📊 finviz-sec-map'}}
+{'ok': True, 'result': {'message_id': 262226, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1796141213, 'photo': [{'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEAAFSaw7wnqXROLnGvEYoJP11Llrtl9EAAqYWaxv9KXhUWXNe9D8UMTwBAAMCAANzAAM9BA', 'file_unique_id': 'AQADphZrG_0peFR4', 'file_size': 1102, 'width': 90, 'height': 40}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEAAFSaw7wnqXROLnGvEYoJP11Llrtl9EAAqYWaxv9KXhUWXNe9D8UMTwBAAMCAANtAAM9BA', 'file_unique_id': 'AQADphZrG_0peFRy', 'file_size': 18740, 'width': 320, 'height': 143}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEAAFSaw7wnqXROLnGvEYoJP11Llrtl9EAAqYWaxv9KXhUWXNe9D8UMTwBAAMCAAN4AAM9BA', 'file_unique_id': 'AQADphZrG_0peFR9', 'file_size': 92624, 'width': 800, 'height': 357}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEAAFSaw7wnqXROLnGvEYoJP11Llrtl9EAAqYWaxv9KXhUWXNe9D8UMTwBAAMCAAN5AAM9BA', 'file_unique_id': 'AQADphZrG_0peFR-', 'file_size': 199643, 'width': 1280, 'height': 571}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEAAFSaw7wnqXROLnGvEYoJP11Llrtl9EAAqYWaxv9KXhUWXNe9D8UMTwBAAMCAAN3AAM9BA', 'file_unique_id': 'AQADphZrG_0peFR8', 'file_size': 294953, 'width': 1680, 'height': 750}]}}
+{'ok': True, 'result': {'message_id': 262227, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1796141215, 'text': '📊 te-us-stock-market'}}
+{'ok': True, 'result': {'message_id': 262228, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1796141215, 'text': 'AI 인프라 주가 상승으로 미국 증시 혼조, S&P·Nasdaq 상승, 다우는 변동 없음.  \n반도체 기업들 3% 이상 상승, Nvidia는 정부 지분 검토설에 4% 급등.  \n다른 섹터 침체·장기 금리 상승, 일자리·제조 PMI, 마이크·아마·월마트 약 2% 하락.'}}
+{'ok': True, 'result': {'message_id': 262229, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1796141216, 'text': '📊 cnn-fear-greed'}}
+{'ok': True, 'result': {'message_id': 262230, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1796141218, 'photo': [{'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEAAFWaw7wouMEE_N0ElHwQqOnjuT5OEsAAqcWaxv9KXhUnC12AAHopugNAQADAgADcwADPQQ', 'file_unique_id': 'AQADpxZrG_0peFR4', 'file_size': 841, 'width': 90, 'height': 48}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEAAFWaw7wouMEE_N0ElHwQqOnjuT5OEsAAqcWaxv9KXhUnC12AAHopugNAQADAgADbQADPQQ', 'file_unique_id': 'AQADpxZrG_0peFRy', 'file_size': 8059, 'width': 320, 'height': 170}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEAAFWaw7wouMEE_N0ElHwQqOnjuT5OEsAAqcWaxv9KXhUnC12AAHopugNAQADAgADeAADPQQ', 'file_unique_id': 'AQADpxZrG_0peFR9', 'file_size': 20182, 'width': 650, 'height': 346}]}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 29', 'parameters': {'retry_after': 29}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 28', 'parameters': {'retry_after': 28}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 28', 'parameters': {'retry_after': 28}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 27', 'parameters': {'retry_after': 27}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 26', 'parameters': {'retry_after': 26}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 26', 'parameters': {'retry_after': 26}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 25', 'parameters': {'retry_after': 25}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 25', 'parameters': {'retry_after': 25}}
+[MAIN] Critical error: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 23', 'parameters': {'retry_after': 23}}
+[SITE] wrote index.html (16 images, 4 summaries)
+```
