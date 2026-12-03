@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-03 23:26",
+  "generated_at": "2026-12-03 23:56",
   "market_sentiment": "mixed",
-  "sentiment_reason": "AI 산업의 구조적 성장과 고용 안정성은 긍정적이지만, 빅테크의 암호화 기술 비판으로 인한 비트코인 급락과 유가 하락이 시장 변동성을 높이고 있다.",
-  "market_headline": "AI 투자 확대와 고용 안정 속, 빅테크 성명에 비트코인 11% 급락 및 유가 2% 하락",
-  "one_line_summary": "신세계의 AI 스타트업 투자와 미국 고용 지표의 견조함은 긍정적이나, 빅테크의 암호화 기술 불안정 지적으로 비트코인이 급락하고 유가는 재고 증가로 하락하는 혼조세를 보였다.",
+  "sentiment_reason": "AI 및 에너지 섹터의 구조적 성장 기대감과 빅테크 성명에 따른 암호화폐 급락, 유가 하락 등 리스크 요인이 공존하는 혼조세.",
+  "market_headline": "신세계 AI 투자 확대와 미국 고용 안정 속, 빅테크 성명발 비트코인 급락 및 유가 하락세",
+  "one_line_summary": "국내 대기업의 AI 스타트업 투자 확대와 미국 민간 고용의 견조한 흐름이 확인되는 반면, 빅테크의 암호화 기술 비판으로 비트코인이 급락하고 미 원유 재고 증가로 유가가 하락하는 등 시장 내 변동성이 확대되고 있다.",
   "default_view": "executive",
   "available_views": [
     "executive",
@@ -14,30 +14,30 @@
   "views": {
     "executive": {
       "title": "종합 브리핑",
-      "lead": "AI 인프라 투자 확대와 견조한 고용 지표가 시장 하방을 지지하는 가운데, 가상자산 섹터는 규제·기술 리스크로 급락하며 차별화된 흐름을 보였다.",
+      "lead": "AI 산업 투자 확대와 고용 시장 안정은 긍정적이나, 암호화폐 규제 리스크와 에너지 수급 변화가 시장 변동성을 키우고 있다.",
       "focus_axis": "all"
     },
     "flow_radar": {
       "title": "수급·외국인/기관 뷰",
-      "lead": "신세계그룹의 미국 AI 스타트업 지분 투자가 확인되며 국내 자본의 해외 AI 섹터 유입이 지속되고 있으며, 비트코인 급락으로 인한 가상자산 수급 이탈이 관찰된다.",
+      "lead": "신세계의 미국 AI 법인 투자가 국내 자본의 해외 AI 섹터 유출을 시사하며, 트럼프 미디어의 크립토 대출은 특수한 수급 이벤트를 형성한다.",
       "focus_axis": "supply_flow"
     },
     "policy_rate": {
       "title": "정책·금리·거시 뷰",
-      "lead": "미국 민간 고용이 예상에 부합하며 견조한 경기 흐름을 시사하고, 러시아 소유 세르비아 정유소의 미국 제재 면제 연장 신청은 지정학적 에너지 정책 이슈로 부각된다.",
+      "lead": "미국 민간 고용의 견조한 흐름이 확인되는 가운데, 세르비아 정유소의 제재 면제 신청과 실손보험 규제 논의가 거시경제 및 산업 정책에 영향을 미친다.",
       "focus_axis": "policy_rates"
     },
     "earnings_watch": {
       "title": "실적·업황 모멘텀 뷰",
-      "lead": "미국 E&P 기업들의 3분기 실적은 보수적 자본지출(Capex) 계획에도 불구하고 이익 안정성을 보였으며, 2027년 더 다양한 전략으로의 전환이 예고된다.",
+      "lead": "미국 E&P 기업들의 보수적 자본지출 계획과 견조한 이익이 지속되는 가운데, 글로벌 노동시장의 스킬 갭이 장기 업황에 변수로 작용한다.",
       "focus_axis": "earnings"
     }
   },
   "top_themes": [
     {
       "id": "theme_1",
-      "title": "AI 인프라 투자 확대 vs 가상자산 기술 리스크",
-      "sentiment": "mixed",
+      "title": "AI 스타트업 투자 확대",
+      "sentiment": "bullish",
       "axes": {
         "primary_axis": "sector_theme",
         "secondary_axes": [
@@ -45,35 +45,64 @@
         ],
         "horizon": "structural",
         "actors": [
-          "corporate",
-          "institution"
+          "corporate"
         ],
         "markets": [
-          "KOSPI",
-          "US_STOCK",
-          "CRYPTO"
+          "KOSPI"
         ],
         "sectors": [
           "AI",
-          "가상자산"
+          "유통"
         ],
         "tickers": []
       },
-      "fact": "신세계그룹이 미국 법인을 통해 제프 베이조스의 AI 스타트업 '프로메테우스' 등에 투자한 반면, 빅테크 8곳의 '기존 암호화 기술 불안전' 성명으로 비트코인이 11% 이상 급락했다.",
-      "insight": "자본이 AI 인프라 구축으로 집중되는 흐름 속에서, 기술적 취약성이 부각된 가상자산 섹터는 단기적으로 강한 매도 압력을 받고 있어 섹터 간 자금 이동이 가속화될 수 있다.",
+      "fact": "신세계그룹이 미국 투자법인을 통해 제프 베이조스가 설립한 프로메테우스 등 AI 스타트업에 지분 투자를 진행하며 정용진 의장이 주도하고 있다.",
+      "insight": "국내 대기업의 해외 AI 생태계 직접 투자가 가속화되며 관련 기술주 및 AI 인프라 섹터에 대한 중장기 성장 기대감을 높인다.",
       "sources": [
-        "연합뉴스",
-        "CNBC Finance"
+        "연합뉴스 경제"
       ]
     },
     {
       "id": "theme_2",
-      "title": "견조한 고용 지표와 에너지 수급 변화",
-      "sentiment": "neutral",
+      "title": "암호화폐 규제 리스크 및 급락",
+      "sentiment": "bearish",
       "axes": {
         "primary_axis": "policy_rates",
         "secondary_axes": [
-          "earnings"
+          "sector_theme"
+        ],
+        "horizon": "intraday",
+        "actors": [
+          "corporate",
+          "policy_maker"
+        ],
+        "markets": [
+          "CRYPTO",
+          "US_STOCK"
+        ],
+        "sectors": [
+          "암호화폐",
+          "기술주"
+        ],
+        "tickers": [
+          "BTC"
+        ]
+      },
+      "fact": "빅테크 8곳이 기존 암호화 기술의 불안전성을 지적하는 성명을 발표하자 비트코인이 11%대 급락하며 5만2천달러대로 추락했다.",
+      "insight": "주요 기술 기업들의 기술적 비판이 암호화폐 시장 신뢰도를 훼손하며, 기술주 및 은행주 등 관련 섹터로 리스크가 전이되는 모습을 보인다.",
+      "sources": [
+        "연합뉴스 경제",
+        "한국경제 증권"
+      ]
+    },
+    {
+      "id": "theme_3",
+      "title": "에너지 수급 및 유가 하락",
+      "sentiment": "neutral",
+      "axes": {
+        "primary_axis": "supply_flow",
+        "secondary_axes": [
+          "policy_rates"
         ],
         "horizon": "swing",
         "actors": [
@@ -81,69 +110,55 @@
           "corporate"
         ],
         "markets": [
-          "US_STOCK",
           "COMMODITY"
         ],
         "sectors": [
           "에너지",
-          "고용"
+          "정유"
         ],
         "tickers": []
       },
-      "fact": "미국 11월 민간 고용이 7.6만 명 증가하며 예상에 부합했고, 미국 원유 재고 4주 연속 증가로 유가가 2% 이상 하락했으며, 러시아 소유 세르비아 정유소가 미국 제재 면제 연장을 신청했다.",
-      "insight": "고용 시장의 안정성은 금리 인하 기대를 지지하는 요인이지만, 원유 재고 증가는 에너지 인플레이션 압력을 완화시켜 거시경제에 중립적~긍정적 영향을 미칠 수 있다.",
+      "fact": "미국 원유 재고가 4주 연속 증가하며 유가가 2% 이상 하락했고, 러시아 소유 세르비아 정유소가 미국 제재 면제 연장을 신청했다.",
+      "insight": "미국의 원유 공급 증가가 유가 하락 압력으로 작용하며, 지정학적 제재 이슈는 정유 업계의 단기 운영 전략에 변수로 작용한다.",
       "sources": [
-        "CNBC Economy",
         "Oilprice.com"
+      ]
+    },
+    {
+      "id": "theme_4",
+      "title": "미국 고용 시장 안정",
+      "sentiment": "bullish",
+      "axes": {
+        "primary_axis": "policy_rates",
+        "secondary_axes": [
+          "earnings"
+        ],
+        "horizon": "structural",
+        "actors": [
+          "institution"
+        ],
+        "markets": [
+          "US_STOCK"
+        ],
+        "sectors": [
+          "헬스케어",
+          "호스피탈리티"
+        ],
+        "tickers": []
+      },
+      "fact": "ADP 보고서에 따르면 11월 미국 민간 부문 고용이 76,000명 증가하며 예상치에 부합했고, 헬스케어와 호스피탈리티 업종이 주도했다.",
+      "insight": "견조한 고용 지표는 미국 경기 침체 우려를 완화하며, 금리 인하 기대감 조절과 함께 소비 관련 섹터의 안정적 흐름을 뒷받침한다.",
+      "sources": [
+        "CNBC Economy"
       ]
     }
   ],
   "articles": [
     {
       "index": 1,
-      "source": "연합뉴스",
+      "source": "연합뉴스 경제",
       "title": "신세계그룹, 미국 투자법인 통해 프로메테우스 등 AI 회사 지분 투자",
-      "summary": "신세계그룹이 미국 투자법인을 통해 제프 베이조스가 설립한 AI 스타트업 '프로메테우스' 등에 지분 투자를 진행했으며, 정용진 PAV 의장이 AI 투자를 주도하고 있다.",
-      "sentiment": "bullish",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 2,
-      "source": "CNBC Economy",
-      "title": "2032년까지 글로벌 경제에 8,900만 개 순증 고용 창출 전망…근로자 스킬 갭 우려",
-      "summary": "세계경제포럼(WEF)은 2032년까지 글로벌 경제에 순증 8,900만 개의 일자리가 창출될 것으로 전망했으나, 근로자의 스킬 갭이 주요 과제로 부상하고 있다.",
-      "sentiment": "neutral",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 3,
-      "source": "Oilprice.com",
-      "title": "미국 원유 재고 증가로 유가 2% 이상 하락",
-      "summary": "미국 원유 재고가 4주 연속 증가하면서 호르무즈 해협에서의 공격 우려가 완화되고, 유가가 2% 이상 하락했다.",
-      "sentiment": "bearish",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 4,
-      "source": "연합뉴스",
-      "title": "비트코인, 빅테크 성명에 11%대 급락…5만2천달러대로 추락",
-      "summary": "빅테크 8곳이 '기존 암호화 기술 불안전'을 지적하는 성명을 발표하면서 비트코인이 11% 이상 급락해 5만2천달러대로 떨어졌다.",
-      "sentiment": "bearish",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 5,
-      "source": "CNBC Economy",
-      "title": "11월 민간 기업 고용 7.6만 명 증가, 예상에 부합",
-      "summary": "ADP 보고서에 따르면 11월 민간 부문 고용이 7.6만 명 증가하며 예상치에 부합했으며, 의료·호스피탈리티 등 일부 섹터에 집중됐다.",
+      "summary": "신세계그룹이 미국 투자법인을 통해 제프 베이조스가 설립한 프로메테우스 등 AI 스타트업에 지분 투자를 진행하며, 정용진 의장이 PAV 의장을 맡아 AI 투자를 주도하고 있다.",
       "sentiment": "bullish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
@@ -152,33 +167,38 @@
   ],
   "flows": {
     "sentiment": "mixed",
-    "market_supply": "AI 관련 기업에 대한 국내 대기업의 해외 직접투자(DI)가 확인되는 반면, 가상자산 시장에서는 기술 리스크 우려로 인한 대규모 매도세가 발생했다.",
-    "foreign": "신세계그룹의 미국 AI 스타트업 투자가 확인되며 국내 자본의 해외 AI 섹터 유입이 지속되고 있으며, 비트코인 급락으로 인한 글로벌 가상자산 수급 이탈이 관찰된다.",
-    "institution": "미국 E&P 기업들이 보수적인 Capex 계획을 유지하며 이익 안정성을 확보하고 있어, 에너지 섹터의 기관 투자자 신뢰도는 유지되고 있다.",
-    "supply_takeaway": "AI 인프라에 대한 구조적 자금 유입은 지속되나, 가상자산 섹터는 기술적 신뢰도 하락으로 단기 수급 불균형이 심화되고 있다."
+    "market_supply": "신세계의 해외 AI 투자가 국내 자본의 섹터 로테이션을 시사하며, 비트코인 급락으로 인한 위험자산 회피 심리가 일부 기술주에 영향을 미쳤다.",
+    "foreign": "미국 민간 고용의 견조한 흐름이 외국인 투자 심리에 긍정적으로 작용할 수 있으나, 암호화폐 규제 리스크로 인한 변동성 확대가 단기 매도 압력으로 작용했다.",
+    "institution": "미국 E&P 기업들의 보수적 자본지출 계획이 기관 투자자들의 에너지 섹터 밸류에이션 평가에 반영되며, 신세계의 AI 투자가 국내 기관의 해외 대체투자 트렌드를 보여준다.",
+    "supply_takeaway": "AI 섹터로의 자본 유입은 지속되나, 암호화폐 및 에너지 섹터의 수급 불확실성이 단기 시장 변동성을 키우는 주요 요인이다."
   },
   "policy_and_rates": {
     "sentiment": "neutral",
-    "rates_and_fx": "미국 11월 민간 고용이 7.6만 명 증가하며 견조한 경기 흐름을 시사해, 금리 정책의 완화적 기조가 유지될 수 있는 기반을 마련했다.",
-    "policy_and_industry": "러시아 소유 세르비아 정유소(NIS)의 미국 제재 면제 연장 신청은 지정학적 에너지 공급망 정책 이슈로 부각되며, 관련 에너지 기업들의 규제 리스크를 높이고 있다."
+    "rates_and_fx": "미국 민간 고용의 견조한 흐름이 확인되며 금리 정책의 불확실성이 일부 완화되었으나, 빅테크의 암호화 기술 비판은 디지털 자산 관련 규제 강화 가능성을 시사한다.",
+    "policy_and_industry": "세르비아 정유소의 미국 제재 면제 신청과 실손보험 자기부담률 조정 논의가 각각 에너지 및 보험 산업의 정책 리스크로 부각되고 있다."
   },
   "earnings_momentum": {
     "sentiment": "bullish",
-    "highlights": "미국 주요 E&P 기업들의 3분기 실적은 변동성에도 불구하고 이익 안정성을 보였으며, 2027년 더 다양한 투자 전략으로의 전환이 예고되어 중장기 업황 개선 기대감을 높이고 있다."
+    "highlights": "미국 E&P 기업들의 3분기 실적에서 보수적 자본지출에도 불구하고 이익이 견조하게 유지되었으며, 글로벌 노동시장의 스킬 갭이 장기적인 인건비 및 생산성 변수로 부상하고 있다."
   },
   "checkpoints": [
     {
-      "text": "빅테크 성명에 따른 가상자산 섹터 추가 하락 여부 및 AI 섹터로의 자금 이동 규모",
-      "axis": "supply_flow",
+      "text": "빅테크 성명 이후 암호화폐 시장 추가 하락 여부 및 기술주 연동성 확인",
+      "axis": "sector_theme",
       "horizon": "intraday"
     },
     {
-      "text": "미국 원유 재고 증가 지속 여부 및 유가 하락이 에너지 기업 실적에 미치는 영향",
-      "axis": "earnings",
+      "text": "미국 원유 재고 증가 지속 여부 및 유가 변동에 따른 에너지 섹터 주가 반응",
+      "axis": "supply_flow",
       "horizon": "swing"
     },
     {
-      "text": "러시아 소유 세르비아 정유소 제재 면제 연장 승인 여부 및 지정학적 리스크",
+      "text": "신세계그룹의 추가 AI 투자 계획 및 관련 국내 AI 인프라 기업 수혜 여부",
+      "axis": "sector_theme",
+      "horizon": "structural"
+    },
+    {
+      "text": "미국 고용 지표 지속성 및 연준 금리 정책 전망 변화",
       "axis": "policy_rates",
       "horizon": "structural"
     }
