@@ -27,3 +27,32 @@
 ✓ 스냅샷 상단 뉴스 요약 반영 완료: site/index.html
 ✓ Telegram 첨부파일 전송 완료: market_briefing.html
 ```
+
+## briefing @ 2026-12-03 22:55:51 KST — ok (run #3)
+```
+/usr/local/lib/python3.11/site-packages/urllib3/contrib/socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+  warnings.warn(
+[2026-12-03 22:55] ⏳ 1단계: 국내 주식시장 RSS + 첨부파일 수집 시작...
+[RSS 수집 실패] 한국경제 증권: HTTP Error 403: Forbidden
+[RSS 수집 실패] 한국경제 경제: HTTP Error 403: Forbidden
+✓ RSS 후보 기사 수집 완료: 총 23개
+    ⚠️ 원격 LLM HTTP 404 (qwen3.8): {"error":{"message":"The model `qwen3.8` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.","type":"invalid_request_error","code":"model_not_found"}
+    ⚠️ 원격 LLM HTTP 404 (qwen3.8): {"error":{"message":"The model `qwen3.8` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.","type":"invalid_request_error","code":"model_not_found"}
+    ⚠️ 원격 LLM HTTP 404 (qwen3.8): {"error":{"message":"The model `qwen3.8` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.","type":"invalid_request_error","code":"model_not_found"}
+    ⚠️ 원격 LLM HTTP 404 (qwen3.8): {"error":{"message":"The model `qwen3.8` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.","type":"invalid_request_error","code":"model_not_found"}
+    ⚠️ 원격 LLM HTTP 404 (qwen3.8): {"error":{"message":"The model `qwen3.8` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.","type":"invalid_request_error","code":"model_not_found"}
+    ⚠️ 원격 LLM HTTP 404 (qwen3.8): {"error":{"message":"The model `qwen3.8` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.","type":"invalid_request_error","code":"model_not_found"}
+    ⚠️ 원격 LLM HTTP 404 (qwen3.8): {"error":{"message":"The model `qwen3.8` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.","type":"invalid_request_error","code":"model_not_found"}
+    ⚠️ 원격 LLM HTTP 404 (qwen3.8): {"error":{"message":"The model `qwen3.8` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.","type":"invalid_request_error","code":"model_not_found"}
+    ⚠️ 원격 LLM HTTP 404 (qwen3.8): {"error":{"message":"The model `qwen3.8` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.","type":"invalid_request_error","code":"model_not_found"}
+    ⚠️ 원격 LLM HTTP 404 (qwen3.8): {"error":{"message":"The model `qwen3.8` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.","type":"invalid_request_error","code":"model_not_found"}
+    ⚠️ 원격 LLM HTTP 404 (qwen3.8): {"error":{"message":"The model `qwen3.8` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.","type":"invalid_request_error","code":"model_not_found"}
+    ⚠️ 원격 LLM HTTP 404 (qwen3.8): {"error":{"message":"The model `qwen3.8` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.","type":"invalid_request_error","code":"model_not_found"}
+✓ 선행 필터 완료: 통과 12개 / 제외 11개
+    ⚠️ 원격 LLM HTTP 404 (qwen3.8): {"error":{"message":"The model `qwen3.8` does not exist or you do not have access to it. Please pass the full model_id including any prefixes.","type":"invalid_request_error","code":"model_not_found"}
+    ⚠️ 원격/로컬 LLM을 모두 사용할 수 없어 RSS 기사 기반 폴백 대시보드를 생성합니다.
+⚠️ JSON 파싱 실패 (Expecting value: line 1 column 1 (char 0)). 기본 구조를 복원합니다.
+✓ JSON 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/briefing/market_briefing.json
+✓ HTML 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/briefing/market_briefing.html
+✓ 스냅샷 상단 뉴스 요약 반영 완료: site/index.html
+```
