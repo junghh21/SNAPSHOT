@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-03 23:01",
+  "generated_at": "2026-12-03 23:09",
   "market_sentiment": "mixed",
-  "sentiment_reason": "AI 인프라 및 기업 투자 모멘텀은 긍정적이지만, 가상자산 급락과 소상공인 경기 위축 우려가 공존하여 혼조세를 보임",
-  "market_headline": "신세계 AI 투자 및 아리스타 실적 호조 vs 비트코인 11% 급락·소상공인 경기 침체 우려",
-  "one_line_summary": "국내 대기업의 AI 스타트업 투자와 글로벌 AI 네트워크 장비 수요 증가가 부각되는 반면, 가상자산 시장 변동성 확대와 내수 경기 위축 신호가 시장 심리를 압박",
+  "sentiment_reason": "AI 인프라 및 기업 구조조정 모멘텀과 가상자산 급락, 소상공인 경기 위축, 엔화 약세 리스크가 공존하는 복합적 국면입니다.",
+  "market_headline": "신세계 AI 투자 및 하나증권 체제 전환 등 기업 뉴스 속, 비트코인 급락과 엔달러 160엔 돌파가 시장 변동성 확대",
+  "one_line_summary": "국내 기업들의 AI 및 경영 혁신 움직임이 이어지는 가운데, 글로벌 가상자산 시장 급락과 엔화 약세, 내수 경기 침체 우려가 교차하며 시장 심리가 혼조세를 띠고 있습니다.",
   "default_view": "executive",
   "available_views": [
     "executive",
@@ -14,29 +14,29 @@
   "views": {
     "executive": {
       "title": "종합 브리핑",
-      "lead": "AI 테마의 구조적 성장 기대감과 가상자산·내수 경기의 단기적 리스크가 교차하는 복합적 시장 환경",
+      "lead": "AI 테마의 구조적 성장과 기업 지배구조 변화가 부각되는 반면, 매크로 리스크와 내수 부진으로 시장 방향성이 불확실합니다.",
       "focus_axis": "all"
     },
     "flow_radar": {
       "title": "수급·외국인/기관 뷰",
-      "lead": "뉴스 본문에 명시된 외국인·기관 매매 데이터는 부재하나, 엔달러 환율 급등에 따른 글로벌 자금 흐름 변동성 주의 필요",
+      "lead": "특정 종목별 수급 데이터는 부재하나, 가상자산 시장 급락이 위험자산 선호도 하락으로 이어질 수 있는 수급 리스크 요인으로 작용합니다.",
       "focus_axis": "supply_flow"
     },
     "policy_rate": {
       "title": "정책·금리·거시 뷰",
-      "lead": "미·일 재무장관 회동으로 환율 공동 개입 가능성 부각, 금융위 인사 및 실손보험 규제 강화 등 정책 동향 지속",
+      "lead": "엔달러 160엔 돌파에 따른 미일 외환 공조 가능성과 금융당국의 인사 및 보험 규제 논의가 거시경제 변수로 부상했습니다.",
       "focus_axis": "policy_rates"
     },
     "earnings_watch": {
       "title": "실적·업황 모멘텀 뷰",
-      "lead": "아리스타 네트웍스의 AI 데이터센터 관련 매출 급증과 신세계의 AI 지분 투자 등 기업별 모멘텀 확인",
+      "lead": "AI 데이터센터 네트워크 장비 매출 급증과 신세계의 AI 지분 투자, 소상공인 경기 악화 등 업종별 실적 차별화가 뚜렷합니다.",
       "focus_axis": "earnings"
     }
   },
   "top_themes": [
     {
       "id": "theme_1",
-      "title": "AI 인프라 및 스타트업 투자 확대",
+      "title": "AI 인프라 및 기업 투자 확대",
       "sentiment": "bullish",
       "axes": {
         "primary_axis": "sector_theme",
@@ -48,8 +48,7 @@
           "corporate"
         ],
         "markets": [
-          "KOSPI",
-          "Global"
+          "KOSPI"
         ],
         "sectors": [
           "IT/통신",
@@ -57,8 +56,8 @@
         ],
         "tickers": []
       },
-      "fact": "신세계그룹이 미국 법인을 통해 제프 베이조스 설립의 프로메테우스 등 AI 스타트업에 지분 투자하고, 아리스타 네트웍스는 AI 데이터센터 연결 수요로 매출 58% 증가",
-      "insight": "국내 대기업의 AI 생태계 직접 참여와 글로벌 AI 네트워크 장비 수요 급증이 AI 관련 섹터의 구조적 성장 가능성을 시사",
+      "fact": "신세계그룹이 미국 법인을 통해 프로메테우스 등 AI 스타트업에 지분 투자하고, 아리스타 네트웍스는 AI 데이터센터 연결 수요로 매출 58% 증가를 기록했습니다.",
+      "insight": "AI 인프라의 대형화와 분산화가 새로운 성장 동력으로 작용하며, 관련 네트워크 장비 및 AI 스타트업 투자 테마에 대한 시장 관심이 지속될 전망입니다.",
       "sources": [
         "연합뉴스",
         "서울경제"
@@ -66,17 +65,17 @@
     },
     {
       "id": "theme_2",
-      "title": "가상자산 시장 변동성 확대",
+      "title": "가상자산 시장 급락 및 규제 리스크",
       "sentiment": "bearish",
       "axes": {
-        "primary_axis": "sector_theme",
+        "primary_axis": "policy_rates",
         "secondary_axes": [
           "supply_flow"
         ],
         "horizon": "intraday",
         "actors": [
-          "retail",
-          "foreign"
+          "foreign",
+          "retail"
         ],
         "markets": [
           "Crypto"
@@ -86,44 +85,15 @@
         ],
         "tickers": []
       },
-      "fact": "빅테크 8곳의 암호화 기술 불안전성 지적 영향으로 비트코인이 11%대 급락하며 5만2천달러대로 추락",
-      "insight": "규제 및 기술적 신뢰도 이슈로 인한 가상자산 급락은 위험자산 선호도 하락 및 관련 테마주 변동성 확대 요인",
+      "fact": "빅테크 8곳의 '기존 암호화 기술 불안전' 성명에 따라 비트코인이 11%대 급락하며 5만2천달러대로 추락했습니다.",
+      "insight": "글로벌 빅테크의 기술적 우려 표명이 가상자산 시장 심리를 급격히 악화시켜, 위험자산 전반의 변동성 확대와 수급 이탈을 유발하고 있습니다.",
       "sources": [
         "연합뉴스"
       ]
     },
     {
       "id": "theme_3",
-      "title": "내수 경기 위축 및 소상공인 폐업 우려",
-      "sentiment": "bearish",
-      "axes": {
-        "primary_axis": "earnings",
-        "secondary_axes": [
-          "policy_rates"
-        ],
-        "horizon": "structural",
-        "actors": [
-          "retail",
-          "policy_maker"
-        ],
-        "markets": [
-          "KOSPI"
-        ],
-        "sectors": [
-          "소매",
-          "서비스"
-        ],
-        "tickers": []
-      },
-      "fact": "소상공인 53.4%가 내년 경기가 악화될 것으로 전망하며, 5곳 중 1곳은 매출 부진으로 폐업을 고민 중",
-      "insight": "내수 소비 위축 신호는 유통·서비스 업종의 실적 전망을 낮추고, 정부 지원 정책의 필요성을 부각",
-      "sources": [
-        "매일경제"
-      ]
-    },
-    {
-      "id": "theme_4",
-      "title": "미·일 환율 공조 및 엔화 약세",
+      "title": "엔화 약세 및 미일 외환 공조",
       "sentiment": "mixed",
       "axes": {
         "primary_axis": "policy_rates",
@@ -135,56 +105,109 @@
           "policy_maker"
         ],
         "markets": [
-          "Global"
+          "FX"
         ],
         "sectors": [
-          "환율 민감 업종"
+          "환율"
         ],
         "tickers": []
       },
-      "fact": "엔달러 환율 160엔 돌파로 미·일 재무장관이 화상 회담을 갖고 외환시장 공동 대응을 시사",
-      "insight": "환율 급등에 따른 정책 개입 가능성은 글로벌 자금 흐름과 원/엔 환율 변동성에 영향을 미칠 수 있음",
+      "fact": "엔달러 환율이 160엔을 돌파하자 일본 재무상이 미국 재무장관과 화상 회담을 갖고 외환시장 공동 대응을 시사했습니다.",
+      "insight": "미일 양국의 외환시장 개입 가능성은 엔화 추가 약세에 대한 방어막이 되나, 글로벌 유동성 및 금리 차이에 따른 자본 이동 리스크는 지속됩니다.",
       "sources": [
         "매일경제"
+      ]
+    },
+    {
+      "id": "theme_4",
+      "title": "내수 경기 침체 및 소상공인 위기",
+      "sentiment": "bearish",
+      "axes": {
+        "primary_axis": "earnings",
+        "secondary_axes": [
+          "sector_theme"
+        ],
+        "horizon": "structural",
+        "actors": [
+          "retail"
+        ],
+        "markets": [
+          "KOSPI"
+        ],
+        "sectors": [
+          "소매",
+          "서비스"
+        ],
+        "tickers": []
+      },
+      "fact": "중소기업중앙회 조사 결과 소상공인 53.4%가 내년 경기가 악화될 것으로 전망하며, 5곳 중 1곳은 폐업을 고려하고 있습니다.",
+      "insight": "매출 부진과 수익성 악화가 심화되며 내수 소비 위축이 장기화될 우려가 커져, 소비재 및 내수 의존 업종의 실적 전망에 부정적 영향을 미칠 수 있습니다.",
+      "sources": [
+        "매일경제"
+      ]
+    },
+    {
+      "id": "theme_5",
+      "title": "금융권 경영진 교체 및 구조조정",
+      "sentiment": "neutral",
+      "axes": {
+        "primary_axis": "sector_theme",
+        "secondary_axes": [
+          "earnings"
+        ],
+        "horizon": "swing",
+        "actors": [
+          "institution",
+          "corporate"
+        ],
+        "markets": [
+          "KOSPI"
+        ],
+        "sectors": [
+          "금융",
+          "부동산"
+        ],
+        "tickers": []
+      },
+      "fact": "하나증권이 IB와 WM 부문을 분리하는 각자대표 체제로 전환하고, 제이알글로벌리츠는 채무변제안 가결로 경영 정상화를 추진합니다.",
+      "insight": "금융사의 전문성 강화와 부동산 리츠의 구조조정은 개별 기업의 경영 효율성 제고에 초점을 맞추고 있으며, 시장 전체 수급에 즉각적인 영향은 제한적입니다.",
+      "sources": [
+        "서울경제",
+        "연합뉴스"
       ]
     }
   ],
   "flows": {
-    "sentiment": "neutral",
-    "market_supply": "뉴스 본문에 명시된 외국인·기관 순매수/매도 데이터는 제공되지 않음",
-    "foreign": "엔달러 환율 급등 및 미·일 재무장관 회동으로 글로벌 자금 흐름 변동성 증가 가능성",
-    "institution": "하나증권 각자대표 체제 전환 등 금융사 내부 조직 개편으로 인한 경영 전략 변화 주목",
-    "supply_takeaway": "가상자산 급락에 따른 위험자산 회피 심리와 AI 테마에 대한 기관·외국인 자금 유입 여부 확인 필요"
+    "sentiment": "mixed",
+    "market_supply": "특정 종목별 매수/매도 데이터는 제공되지 않았으나, 가상자산 시장 급락으로 인한 위험자산 회피 심리가 주식시장 변동성에 영향을 줄 수 있습니다.",
+    "foreign": "엔달러 160엔 돌파와 미일 외환 공조 논의가 진행 중이며, 이는 글로벌 자본 흐름과 환율 변동성을 통해 외국인 수급에 간접적 영향을 미칠 수 있습니다.",
+    "institution": "하나증권의 각자대표 체제 전환과 금융위원회 인사 등 기관 및 금융권 내부 구조조정 및 경영진 교체가 진행되고 있습니다.",
+    "supply_takeaway": "AI 인프라 관련 기업 투자 확대와 가상자산 급락, 엔화 약세 등 상반된 수급 요인이 공존하며 시장 방향성을 결정짓는 데 불확실성을 높이고 있습니다."
   },
   "policy_and_rates": {
-    "sentiment": "neutral",
-    "rates_and_fx": "엔달러 환율 160엔 돌파로 미·일 재무장관 회동 및 공동 개입 가능성 부각, 일본은행 금리 인상 전망도 존재",
-    "policy_and_industry": "금융위원회 사무처장 인사, 실손보험 자기부담률 인상 및 중증 보장 강화 정책, 새만금 공항 추진(피지컬 AI 인프라)"
+    "sentiment": "mixed",
+    "rates_and_fx": "엔달러 환율이 160엔을 돌파하며 미일 재무 수장의 외환시장 공동 대응 논의가 촉발되었고, 일본은행의 금리 인상 전망도 함께 거론되고 있습니다.",
+    "policy_and_industry": "금융위원회 사무처장 인사가 발표되었으며, 실손보험 자기부담률 인상 시 의료비 감소 효과에 대한 논의가 이루어지고 있습니다."
   },
   "earnings_momentum": {
     "sentiment": "mixed",
-    "highlights": "아리스타 네트웍스 AI 데이터센터 매출 58% 증가, 신세계 AI 스타트업 지분 투자, 소상공인 매출 부진 및 폐업 고민 증가"
+    "highlights": "아리스타 네트웍스의 AI 데이터센터 관련 매출 58% 증가와 신세계의 AI 스타트업 지분 투자가 긍정적 모멘텀인 반면, 소상공인 53.4%의 내년 경기 악화 전망과 폐업 고민은 내수 업종의 실적 부진을 시사합니다."
   },
   "checkpoints": [
     {
-      "text": "미·일 재무장관 회동 결과 및 외환시장 공동 개입 여부",
+      "text": "미일 재무 수장 화상 회담 결과 및 외환시장 공동 개입 여부 확인",
       "axis": "policy_rates",
       "horizon": "intraday"
     },
     {
-      "text": "비트코인 추가 하락 여부 및 가상자산 관련 테마주 변동성",
-      "axis": "sector_theme",
+      "text": "비트코인 5만2천달러 지지선 이탈 여부 및 가상자산 시장 추가 급락 가능성 모니터링",
+      "axis": "supply_flow",
       "horizon": "intraday"
     },
     {
-      "text": "AI 데이터센터 인프라 관련 국내 기업 수주 및 실적 발표",
+      "text": "AI 데이터센터 네트워크 장비 및 인프라 관련 종목의 실적 모멘텀 지속 여부 추적",
       "axis": "earnings",
       "horizon": "swing"
-    },
-    {
-      "text": "소상공인 경기 지표 및 내수 소비 회복 여부",
-      "axis": "earnings",
-      "horizon": "structural"
     }
   ],
   "snapshot_url": "https://junghh21.github.io/SNAPSHOT/",
