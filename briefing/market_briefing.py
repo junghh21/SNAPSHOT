@@ -108,21 +108,24 @@ def clean_html_text(raw: str | None) -> str:
     unescaped = html.unescape(no_tags)
     return re.sub(r"\s+", " ", unescaped).strip()
 
+FEED_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (compatible; FeedFetcher/1.0)",
+    "Accept": "application/rss+xml, application/xml, text/xml, */*",
+}
+PAYWALL_DOMAINS = ("bloomberg.com", "wsj.com", "seekingalpha.com", "ft.com", "barrons.com")
+
 def fetch_rss_xml(url: str, timeout: int = 12) -> str:
-    req = urllib.request.Request(url, headers=BROWSER_HEADERS)
-    try:
-        with urllib.request.urlopen(req, timeout=timeout) as response:
-            return response.read().decode("utf-8", errors="ignore")
-    except urllib.error.HTTPError as e:
-        if e.code in (403, 401):
-            alternative_headers = {
-                "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
-                "Accept": "application/rss+xml, application/xml, text/xml, */*"
-            }
-            req_alt = urllib.request.Request(url, headers=alternative_headers)
-            with urllib.request.urlopen(req_alt, timeout=timeout) as response:
-                return response.read().decode("utf-8", errors="ignore")
-        raise e
+    for hdr in (FEED_HEADERS, BROWSER_HEADERS):
+        try:
+            r = requests.get(url, headers=hdr, timeout=timeout, allow_redirects=True)
+            if r.ok and r.content:
+                r.encoding = r.apparent_encoding or r.encoding or "utf-8"
+                return r.text
+        except Exception:
+            pass
+    req = urllib.request.Request(url, headers=FEED_HEADERS)
+    with urllib.request.urlopen(req, timeout=timeout) as response:
+        return response.read().decode("utf-8", errors="ignore")
 
 def parse_rss_candidates(xml_text: str, source_name: str, limit: int = 3) -> list[dict]:
     items = []
@@ -523,7 +526,8 @@ def enrich_with_trafilatura(passed_articles: list[dict], max_body_chars: int = 1
         link = art.get("link", "")
         body_text = art.get("rss_summary", "")
         extracted_ok = False
-        if link:
+        is_paywall = any(d in link.lower() for d in PAYWALL_DOMAINS)
+        if link and not is_paywall:
             try:
                 downloaded = trafilatura.fetch_url(link)
                 if downloaded:
@@ -982,11 +986,13 @@ def inject_snapshot_top(index_path: Path, data: dict, briefing_rel_url: str = ".
     if summary_items:
         cards = []
         for src, title, summ, link, s_tag in summary_items:
+            is_us = any(k in (src + " " + link).lower() for k in ("cnbc", "marketwatch", "wsj", "bloomberg", "seeking alpha", "investing.com", "nasdaq", "dowjones.io"))
+            reg_badge = '<span style="background:#19283a;color:#6eb6ff;border-radius:4px;padding:1px 5px;font-size:10px;font-weight:700;margin-right:4px;">US</span>' if is_us else '<span style="background:#172e28;color:#37d39a;border-radius:4px;padding:1px 5px;font-size:10px;font-weight:700;margin-right:4px;">KR</span>'
             t_el = f'<a href="{html.escape(link)}" target="_blank" rel="noopener" style="color:#e6edf3;text-decoration:none;font-weight:600;font-size:13px;">{html.escape(title)}</a>' if link else f'<span style="color:#e6edf3;font-weight:600;font-size:13px;">{html.escape(title)}</span>'
             cards.append(
                 f'<div style="background:#0f1620;border:1px solid #1f2b3a;border-radius:10px;padding:10px 12px;">'
                 f'<div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;font-size:11px;color:#8aa0b6;">'
-                f'<span>{html.escape(src)}</span><span>{html.escape(s_tag.upper())}</span></div>'
+                f'<span>{reg_badge}{html.escape(src)}</span><span>{html.escape(s_tag.upper())}</span></div>'
                 f'<div style="margin-bottom:5px;line-height:1.35;">{t_el}</div>'
                 f'<div style="font-size:12px;color:#9fb2c7;line-height:1.45;">{html.escape(summ)}</div>'
                 f'</div>'
