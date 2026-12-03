@@ -195,11 +195,15 @@ def summarize_lpg_with_llm(articles: list[dict], opinet: dict) -> dict:
     lines = [f"[{i+1}] ({a['category']} | {a['source']}) {a['title']} - {a['summary'][:140]}" for i, a in enumerate(articles[:12])]
     w_txt = ", ".join(f"{x['week']}: 프로판 {x['propane']} / 부탄 {x['butane']}" for x in opinet.get("weeks", []))
     prompt = (
-        f"아래 LPG 기사 중 업계·유통·용기·안전·가격 관점에서 가장 중요한 기사 5개를 골라, 각 기사의 핵심 사실과 실질적 의미(왜 중요한지, 현장/가격/안전 영향)가 명확히 전달되도록 요약하세요.\n"
-        f"[오피넷 전남광주 10주 가격] {w_txt}\n\n"
+        f"아래 [LPG 기사 후보] 중에서 업계·유통·용기·안전 관점으로 가장 중요한 기사 5개의 번호(index)를 고르고, 각 기사의 핵심 사실과 실질적 의미(meaning)를 1~2문장으로 요약하세요.\n"
+        f"규칙:\n"
+        f"1. top_articles의 각 항목은 반드시 [LPG 기사 후보]의 번호(1~{min(len(articles), 12)}) 중에서 중복 없이 5개만 고르세요.\n"
+        f"2. 오피넷 가격 추이는 headline과 summary에만 반영하고, top_articles에는 절대 오피넷 내용을 넣지 마세요.\n"
+        f"3. meaning은 반드시 선택한 index 기사의 내용만 근거로 작성하세요.\n\n"
+        f"[오피넷 전남광주 10주 가격 (headline/summary 참고용)] {w_txt}\n\n"
         f"[LPG 기사 후보]\n" + "\n".join(lines) + "\n\n"
         f"다음 JSON 객체만 출력하세요:\n"
-        f'{{"headline":"핵심 헤드라인 1문장","summary":"전체 요약 1~2문장","top_articles":[{{"index":1,"title":"핵심 제목","meaning":"무엇이 달라지며 현장·가격·안전에 어떤 의미가 있는지 1~2문장"}}]}}'
+        f'{{"headline":"핵심 헤드라인 1문장","summary":"전체 요약 1~2문장","top_articles":[{{"index":1,"meaning":"해당 기사에서 무엇이 달라지며 현장·가격·안전에 어떤 의미가 있는지 1~2문장"}}]}}'
     )
     try:
         resp = requests.post(
@@ -208,7 +212,7 @@ def summarize_lpg_with_llm(articles: list[dict], opinet: dict) -> dict:
             json={
                 "model": model,
                 "messages": [
-                    {"role": "system", "content": "당신은 국내 LPG 산업·유통·용기·안전 전문 애널리스트입니다. 핵심 5개 기사의 의미를 명확히 전달하는 순수 JSON만 출력하세요."},
+                    {"role": "system", "content": "당신은 국내 LPG 산업·유통·용기·안전 전문 애널리스트입니다. 반드시 후보 기사의 index와 해당 기사의 의미(meaning)만 순수 JSON으로 출력하세요."},
                     {"role": "user", "content": prompt},
                 ],
                 "temperature": 0.1,
@@ -225,18 +229,33 @@ def summarize_lpg_with_llm(articles: list[dict], opinet: dict) -> dict:
             parsed = json.loads(m.group(0) if m else txt)
             if isinstance(parsed, dict) and parsed.get("headline"):
                 out_top = []
-                for item in (parsed.get("top_articles") or [])[:5]:
+                seen_idx: set[int] = set()
+                for item in (parsed.get("top_articles") or []):
                     if not isinstance(item, dict):
                         continue
                     idx = item.get("index")
-                    base = articles[idx - 1] if (isinstance(idx, int) and 1 <= idx <= len(articles)) else {}
+                    if not isinstance(idx, int) or idx < 1 or idx > len(articles) or idx in seen_idx:
+                        continue
+                    seen_idx.add(idx)
+                    base = articles[idx - 1]
                     out_top.append({
+                        "index": idx,
                         "category": base.get("category", "LPG 일반"),
                         "source": base.get("source", ""),
-                        "title": str(item.get("title") or base.get("title") or ""),
+                        "title": base.get("title", ""),
                         "link": base.get("link", ""),
                         "meaning": str(item.get("meaning") or base.get("summary") or ""),
                     })
+                    if len(out_top) >= 5:
+                        break
+                if len(out_top) < 5:
+                    used_links = {x["link"] for x in out_top}
+                    for fb in fallback_items:
+                        if fb["link"] not in used_links:
+                            out_top.append(fb)
+                            used_links.add(fb["link"])
+                        if len(out_top) >= 5:
+                            break
                 return {
                     "headline": str(parsed.get("headline", fallback["headline"])),
                     "summary": str(parsed.get("summary", fallback["summary"])),
