@@ -1110,7 +1110,6 @@ def inject_snapshot_top(index_path: Path, data: dict, briefing_rel_url: str = ".
     {f'<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">{themes_html}</div>' if themes_html else ''}
     {views_html}
     {f'<ul style="margin:6px 0 0 18px;padding:0;">{cps_html}</ul>' if cps_html else ''}
-    {cards_html}
   </div>
 </section>
 {end_m}"""
