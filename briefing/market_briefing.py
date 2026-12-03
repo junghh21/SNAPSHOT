@@ -916,7 +916,7 @@ def send_telegram_attachments(briefing_data: dict, html_path: Path, json_path: P
     return ok
 
 
-def inject_snapshot_top(index_path: Path, data: dict, briefing_rel_url: str = "./briefing/market_briefing.html") -> bool:
+def inject_snapshot_top(index_path: Path, data: dict, briefing_rel_url: str = "./briefing/market_briefing.html", articles: list[dict] | None = None) -> bool:
     if not index_path.exists():
         print(f"    ⚠️ 스냅샷 index.html 없음 (건너뜀): {index_path}")
         return False
@@ -936,6 +936,40 @@ def inject_snapshot_top(index_path: Path, data: dict, briefing_rel_url: str = ".
     cps = [c.get("text", "") for c in (data.get("checkpoints") or [])[:3] if isinstance(c, dict) and c.get("text")]
     cps_html = "".join(f'<li style="margin:3px 0;color:#c2d1e0;font-size:13px;">{html.escape(c)}</li>' for c in cps)
 
+    # 기사별 뉴스 요약 카드 (data["articles"] 우선, 없으면 articles 인자 사용)
+    art_map = {str(a.get("title", "")).strip(): a for a in (articles or []) if isinstance(a, dict)}
+    summary_items = []
+    for item in (data.get("articles") or [])[:6]:
+        if not isinstance(item, dict):
+            continue
+        title = str(item.get("title", "")).strip()
+        src = str(item.get("source", "") or art_map.get(title, {}).get("source", "")).strip()
+        link = str(item.get("link", "") or art_map.get(title, {}).get("link", "")).strip()
+        summary = str(item.get("summary", "") or item.get("impact", "") or art_map.get(title, {}).get("content", "")[:160]).strip()
+        s_tag = str(item.get("sentiment", "neutral")).lower()
+        summary_items.append((src, title, summary, link, s_tag))
+    if not summary_items and articles:
+        for a in articles[:6]:
+            if not isinstance(a, dict):
+                continue
+            raw_c = re.sub(r"\s+", " ", str(a.get("content", "") or a.get("rss_summary", ""))).strip()
+            summary_items.append((str(a.get("source", "")), str(a.get("title", "")), raw_c[:160], str(a.get("link", "")), "neutral"))
+
+    cards_html = ""
+    if summary_items:
+        cards = []
+        for src, title, summ, link, s_tag in summary_items:
+            t_el = f'<a href="{html.escape(link)}" target="_blank" rel="noopener" style="color:#e6edf3;text-decoration:none;font-weight:600;font-size:13px;">{html.escape(title)}</a>' if link else f'<span style="color:#e6edf3;font-weight:600;font-size:13px;">{html.escape(title)}</span>'
+            cards.append(
+                f'<div style="background:#0f1620;border:1px solid #1f2b3a;border-radius:10px;padding:10px 12px;">'
+                f'<div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;font-size:11px;color:#8aa0b6;">'
+                f'<span>{html.escape(src)}</span><span>{html.escape(s_tag.upper())}</span></div>'
+                f'<div style="margin-bottom:5px;line-height:1.35;">{t_el}</div>'
+                f'<div style="font-size:12px;color:#9fb2c7;line-height:1.45;">{html.escape(summ)}</div>'
+                f'</div>'
+            )
+        cards_html = f'<div style="display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));margin-top:12px;">{"".join(cards)}</div>'
+
     block = f"""{start_m}
 <section class="cat" id="news-briefing-top" style="margin:0 0 28px;">
   <h2>
@@ -952,6 +986,7 @@ def inject_snapshot_top(index_path: Path, data: dict, briefing_rel_url: str = ".
     <div style="font-size:14px;color:#9fb2c7;margin-bottom:10px;">{html.escape(str(data.get("one_line_summary", "")))}</div>
     {f'<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">{themes_html}</div>' if themes_html else ''}
     {f'<ul style="margin:6px 0 0 18px;padding:0;">{cps_html}</ul>' if cps_html else ''}
+    {cards_html}
   </div>
 </section>
 {end_m}"""
@@ -1003,7 +1038,7 @@ def main():
     print(f"✓ HTML 저장 완료: {OUTPUT_HTML_PATH.resolve()}")
     snap_index = os.environ.get("SNAPSHOT_INDEX_HTML", "").strip()
     if snap_index:
-        inject_snapshot_top(Path(snap_index), briefing_data)
+        inject_snapshot_top(Path(snap_index), briefing_data, articles=articles_with_body)
     send_telegram_attachments(briefing_data, OUTPUT_HTML_PATH, OUTPUT_JSON_PATH)
 
 
