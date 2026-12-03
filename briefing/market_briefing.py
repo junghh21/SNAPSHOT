@@ -422,9 +422,12 @@ def prefilter_candidates(candidates: list[dict], min_score: float = 0.5, max_kep
         prompt_content = build_filter_prompt(cand)
         verdict_raw = ""
 
-        # 0안: 원격 LLM API (Groq / OpenAI 호환)
+        # 0안: 원격 LLM API 시 ITPM 7000 절약을 위해 1차 선행 필터는 로컬 휴리스틱 점수 사용
         if has_remote:
-            verdict_raw = call_remote_llm(FILTER_SYSTEM_PROMPT, prompt_content, max_tokens=180, temperature=0.0)
+            txt = f"{cand.get('title', '')} {cand.get('rss_summary', '')}"
+            hits = sum(1 for k in ("코스피", "코스닥", "증시", "주식", "외국인", "기관", "금리", "환율", "원/달러", "실적", "수출", "반도체", "연준", "한은", "수급", "채권", "매수", "매도") if k in txt)
+            score = min(1.0, 0.45 + hits * 0.12)
+            verdict_raw = json.dumps({"keep": hits >= 1 or score >= min_score, "score": round(score, 2), "axis": "sector_theme", "reason": f"휴리스틱 매칭({hits})"}, ensure_ascii=False)
 
         # 1안: 백그라운드 API 서버 호환 시도
         api_url = "http://localhost:8000/v1/generate"
@@ -513,10 +516,10 @@ def enrich_with_trafilatura(passed_articles: list[dict], max_body_chars: int = 1
 def generate_multiview_json_local(articles: list[dict], ts: str) -> dict:
 
     shortened_articles = []
-    for art in articles:
+    for art in articles[:10]:
         content = art.get("content", "")
-        if len(content) > 700:
-            content = content[:700] + " ... (본문 축소)"
+        if len(content) > 350:
+            content = content[:350] + " ..."
         shortened_articles.append({
             "source": art.get("source", ""),
             "title": art.get("title", ""),
@@ -747,7 +750,7 @@ def call_remote_llm(system_prompt: str, user_prompt: str, max_tokens: int = 1800
     if not api_key.strip():
         return ""
     api_url = os.environ.get("LLM_API_URL", "https://api.groq.com/openai/v1/chat/completions").strip()
-    model = _RESOLVED_MODEL or os.environ.get("LLM_MODEL", "qwen3.8").strip()
+    model = _RESOLVED_MODEL or os.environ.get("LLM_MODEL", "qwen/qwen3.8-27b").strip()
     headers = {
         "Authorization": f"Bearer {api_key.strip()}",
         "Content-Type": "application/json",
@@ -777,6 +780,12 @@ def call_remote_llm(system_prompt: str, user_prompt: str, max_tokens: int = 1800
                     model = alt
                     continue
                 return ""
+            if resp.status_code == 429 and attempt == 0:
+                import time
+                wait_s = min(int(float(resp.headers.get("retry-after", "15") or 15)), 45)
+                print(f"    ⏳ 원격 LLM 429 ({model}), {wait_s}초 대기 후 재시도...")
+                time.sleep(wait_s)
+                continue
             if not resp.ok:
                 print(f"    ⚠️ 원격 LLM HTTP {resp.status_code} ({model}): {resp.text[:200]}")
                 return ""
