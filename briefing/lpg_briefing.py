@@ -283,24 +283,17 @@ def build_lpg_html(payload: dict) -> str:
 <body>
 <div class="wrap">
   <div class="top">
-    <h1>🔥 LPG 전문매체 브리핑 & 전남·광주 용기충전소 4주 가격</h1>
-    <span id="gen-at" style="font-size:12px;color:var(--mut);"></span>
+    <div>
+      <h1>🔥 LPG 브리핑</h1>
+      <span id="gen-at" style="font-size:11px;color:var(--mut);"></span>
+    </div>
+    <div id="chart-box" style="display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:6px 10px;"></div>
     <a class="back" href="../">← Market Snapshot</a>
   </div>
 
   <div class="card">
     <div id="headline" style="font-size:17px;font-weight:700;margin-bottom:6px;"></div>
     <div id="summary" style="font-size:14px;color:#9fb2c7;"></div>
-  </div>
-
-  <div class="card">
-    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-      <div>
-        <b style="font-size:14px;">📊 오피넷 전남·광주 LPG용기충전소 10주 평균 판매가격 (원/kg)</b>
-      </div>
-      <a href="https://www.opinet.co.kr/user/dopcsavsel/dopCsAvselSelect.do" target="_blank" rel="noopener" style="font-size:12px;color:var(--blue);text-decoration:none;">오피넷 원문 ↗</a>
-    </div>
-    <div id="chart-box" style="width:100%;max-width:520px;overflow-x:auto;"></div>
   </div>
 
   <div class="card">
@@ -330,35 +323,27 @@ const topEl = document.getElementById("top-articles");
   topEl.appendChild(d);
 }});
 
-// Compact 10-week SVG chart
+// Compact header 10-week sparkline chart
 const weeks = DATA.opinet?.weeks || [];
 const chartBox = document.getElementById("chart-box");
 if (weeks.length) {{
   const vals = weeks.flatMap(w => [w.propane, w.butane]).filter(v => typeof v === "number");
-  const minV = Math.floor((Math.min(...vals) - 15) / 10) * 10;
-  const maxV = Math.ceil((Math.max(...vals) + 15) / 10) * 10;
-  const W = 480, H = 145, padL = 46, padR = 16, padT = 16, padB = 26;
-  const xAt = i => padL + (weeks.length === 1 ? (W - padL - padR) / 2 : i * (W - padL - padR) / (weeks.length - 1));
-  const yAt = v => padT + (maxV - v) * (H - padT - padB) / Math.max(1, maxV - minV);
+  const minV = Math.floor((Math.min(...vals) - 10) / 10) * 10;
+  const maxV = Math.ceil((Math.max(...vals) + 10) / 10) * 10;
+  const W = 180, H = 42, pad = 4;
+  const xAt = i => pad + (weeks.length === 1 ? (W - pad * 2) / 2 : i * (W - pad * 2) / (weeks.length - 1));
+  const yAt = v => pad + (maxV - v) * (H - pad * 2) / Math.max(1, maxV - minV);
   const pathFor = key => weeks.map((w, i) => w[key] != null ? `${{i===0?'M':'L'}}${{xAt(i).toFixed(1)}},${{yAt(w[key]).toFixed(1)}}` : "").join(" ");
-  const dotsFor = (key, col) => weeks.map((w, i) => w[key] != null ? `<circle cx="${{xAt(i).toFixed(1)}}" cy="${{yAt(w[key]).toFixed(1)}}" r="3" fill="${{col}}"/><title>${{w.week}}: ${{w[key]}}원</title>` : "").join("");
-  const grid = [0, 0.5, 1].map(r => {{
-    const v = minV + (maxV - minV) * r;
-    const y = yAt(v);
-    return `<line x1="${{padL}}" y1="${{y}}" x2="${{W-padR}}" y2="${{y}}" stroke="#1f2b3a" stroke-dasharray="2,2"/><text x="${{padL-6}}" y="${{y+3}}" text-anchor="end" fill="#8aa0b6" font-size="9">${{Math.round(v)}}</text>`;
-  }}).join("");
-  const labels = weeks.map((w, i) => (i === 0 || i === weeks.length - 1 || i % 3 === 0) ? `<text x="${{xAt(i).toFixed(1)}}" y="${{H-8}}" text-anchor="middle" fill="#8aa0b6" font-size="9">${{w.week}}</text>` : "").join("");
+  const dotsFor = (key, col) => weeks.map((w, i) => w[key] != null ? `<circle cx="${{xAt(i).toFixed(1)}}" cy="${{yAt(w[key]).toFixed(1)}}" r="2" fill="${{col}}"><title>${{w.week}}: ${{w[key]}}원</title></circle>` : "").join("");
   const lastW = weeks[weeks.length - 1] || {{}};
-  chartBox.innerHTML = `<svg viewBox="0 0 ${{W}} ${{H}}" style="width:100%;max-width:480px;height:auto;display:block;">
-    ${{grid}}${{labels}}
-    <path d="${{pathFor('propane')}}" fill="none" stroke="#37d39a" stroke-width="2"/>
-    <path d="${{pathFor('butane')}}" fill="none" stroke="#3aa0ff" stroke-width="2"/>
+  chartBox.innerHTML = `<svg width="${{W}}" height="${{H}}" viewBox="0 0 ${{W}} ${{H}}" style="display:block;flex-shrink:0;">
+    <path d="${{pathFor('propane')}}" fill="none" stroke="#37d39a" stroke-width="1.8"/>
+    <path d="${{pathFor('butane')}}" fill="none" stroke="#3aa0ff" stroke-width="1.8"/>
     ${{dotsFor('propane', '#37d39a')}}${{dotsFor('butane', '#3aa0ff')}}
   </svg>
-  <div style="display:flex;gap:14px;font-size:11px;margin-top:4px;color:#9fb2c7;">
-    <span style="color:#37d39a;">● 프로판 ${{lastW.propane ?? '-'}}원</span>
-    <span style="color:#3aa0ff;">● 부탄 ${{lastW.butane ?? '-'}}원</span>
-    <span>(${{lastW.week || ''}})</span>
+  <div style="font-size:11px;line-height:1.35;white-space:nowrap;">
+    <div style="color:var(--mut);">전남광주 10주 <a href="https://www.opinet.co.kr/user/dopcsavsel/dopCsAvselSelect.do" target="_blank" rel="noopener" style="color:var(--blue);text-decoration:none;">↗</a></div>
+    <div><span style="color:#37d39a;">● ${{lastW.propane ?? '-'}}</span> <span style="color:#3aa0ff;margin-left:4px;">● ${{lastW.butane ?? '-'}}</span></div>
   </div>`;
 }}
 
