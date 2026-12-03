@@ -720,41 +720,74 @@ def build_html_dashboard(data: dict, kept_articles: list[dict], rejected_article
 # =========================================
 import requests
 
+_RESOLVED_MODEL: str | None = None
+
+def _discover_model(api_url: str, headers: dict) -> str:
+    models_url = api_url.rsplit("/chat/completions", 1)[0] + "/models"
+    try:
+        r = requests.get(models_url, headers=headers, timeout=15)
+        if not r.ok:
+            print(f"    ⚠️ /models 조회 실패: {r.status_code} {r.text[:160]}")
+            return ""
+        ids = [m.get("id", "") for m in r.json().get("data", []) if isinstance(m, dict) and m.get("id")]
+        print(f"    ℹ️ 사용 가능 모델({len(ids)}개): {', '.join(ids[:20])}")
+        for kw in ("qwen", "llama-3.3-70b", "llama-3.1-8b", "gpt-oss", "llama"):
+            for mid in ids:
+                if kw in mid.lower() and "whisper" not in mid.lower() and "guard" not in mid.lower():
+                    return mid
+        return ids[0] if ids else ""
+    except Exception as e:
+        print(f"    ⚠️ /models 조회 예외: {e}")
+        return ""
+
+
 def call_remote_llm(system_prompt: str, user_prompt: str, max_tokens: int = 1800, temperature: float = 0.1) -> str:
+    global _RESOLVED_MODEL
     api_key = os.environ.get("LLM_API_KEY") or os.environ.get("GROQ_API_KEY") or ""
     if not api_key.strip():
         return ""
     api_url = os.environ.get("LLM_API_URL", "https://api.groq.com/openai/v1/chat/completions").strip()
-    model = os.environ.get("LLM_MODEL", "qwen3.8").strip()
+    model = _RESOLVED_MODEL or os.environ.get("LLM_MODEL", "qwen3.8").strip()
     headers = {
         "Authorization": f"Bearer {api_key.strip()}",
         "Content-Type": "application/json",
     }
-    body = {
-        "model": model,
-        "messages": [
-            {"role": "system", "content": system_prompt},
-            {"role": "user", "content": user_prompt},
-        ],
-        "temperature": temperature,
-        "max_tokens": max_tokens,
-        "response_format": {"type": "json_object"},
-    }
-    try:
-        resp = requests.post(api_url, headers=headers, json=body, timeout=60)
-        if resp.status_code == 400 and "response_format" in resp.text:
-            body.pop("response_format", None)
+    for attempt in range(2):
+        body = {
+            "model": model,
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            "temperature": temperature,
+            "max_tokens": max_tokens,
+            "response_format": {"type": "json_object"},
+        }
+        try:
             resp = requests.post(api_url, headers=headers, json=body, timeout=60)
-        if not resp.ok:
-            print(f"    ⚠️ 원격 LLM HTTP {resp.status_code} ({model}): {resp.text[:200]}")
+            if resp.status_code == 400 and "response_format" in resp.text:
+                body.pop("response_format", None)
+                resp = requests.post(api_url, headers=headers, json=body, timeout=60)
+            if resp.status_code == 404 and attempt == 0:
+                print(f"    ⚠️ 원격 LLM HTTP 404 ({model}): {resp.text[:160]}")
+                alt = _discover_model(api_url, headers)
+                if alt and alt != model:
+                    print(f"    🔄 대체 모델로 전환: {alt}")
+                    _RESOLVED_MODEL = alt
+                    model = alt
+                    continue
+                return ""
+            if not resp.ok:
+                print(f"    ⚠️ 원격 LLM HTTP {resp.status_code} ({model}): {resp.text[:200]}")
+                return ""
+            text = resp.json()["choices"][0]["message"]["content"].strip()
+            if "</think>" in text:
+                text = text.split("</think>")[-1].strip()
+            return text
+        except Exception as e:
+            print(f"    ⚠️ 원격 LLM 호출 실패({model}): {e}")
             return ""
-        text = resp.json()["choices"][0]["message"]["content"].strip()
-        if "</think>" in text:
-            text = text.split("</think>")[-1].strip()
-        return text
-    except Exception as e:
-        print(f"    ⚠️ 원격 LLM 호출 실패({model}): {e}")
-        return ""
+    return ""
 
 
 def _extract_file_text(path: Path, max_chars: int = 4000) -> str:
