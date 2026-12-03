@@ -398,6 +398,22 @@ def parse_multiview_json(raw_text: str, ts: str) -> dict:
                     "horizon": "swing",
                 })
     merged["checkpoints"] = normalized_cps
+
+    normalized_arts = []
+    if isinstance(merged.get("articles"), list):
+        for art in merged["articles"]:
+            if not isinstance(art, dict):
+                continue
+            p_ax = normalize_axis(art.get("primary_axis") or (art.get("axes") or {}).get("primary_axis") if isinstance(art.get("axes"), dict) else art.get("axis"))
+            normalized_arts.append({
+                **art,
+                "sentiment": normalize_sentiment(art.get("sentiment")),
+                "primary_axis": p_ax,
+                "horizon": normalize_horizon(art.get("horizon")),
+                "actors": normalize_actors(art.get("actors")),
+                "summary": str(art.get("summary") or art.get("insight") or art.get("impact") or ""),
+            })
+    merged["articles"] = normalized_arts
     return merged
 
 # === FROM CELL 7 ===
@@ -442,6 +458,31 @@ def load_local_llm(model_path: str | None = None, context_size: int = 8192):
     _LOCAL_LLMS[chosen] = instance
     return instance
 
+def _infer_axis_and_score(title: str, summary: str, min_score: float = 0.5) -> dict:
+    txt = f"{title} {summary}"
+    low = txt.lower()
+    neg_hits = sum(1 for k in ("인사", "부고", "별세", "화촉", "시상식", "이벤트", "모집", "채용", "공모전", "obituary", "webinar", "sponsored") if k in low)
+    if neg_hits > 0:
+        return {"keep": False, "score": 0.15, "axis": "none", "reason": "비시장성 단신 제외"}
+
+    axis_kws = {
+        "supply_flow": ("외국인", "기관", "수급", "순매수", "순매도", "공매도", "etf", "유입", "유출", "코스피", "코스닥", "inflow", "outflow", "rally", "selloff", "positioning", "nasdaq", "s&p", "dow"),
+        "policy_rates": ("금리", "환율", "원/달러", "한은", "연준", "물가", "관세", "정책", "국채", "채권", "fed", "fomc", "cpi", "ppi", "payroll", "treasury", "yield", "inflation", "rate", "tariff", "opec", "eia", "storage", "pipeline", "sanction"),
+        "earnings": ("실적", "영업이익", "매출", "수주", "가이던스", "배당", "자사주", "인수", "합병", "earnings", "revenue", "guidance", "profit", "margin", "dividend", "m&a", "capex"),
+        "sector_theme": ("반도체", "ai", "이차전지", "배터리", "자동차", "조선", "방산", "바이오", "원유", "천연가스", "lng", "셰일", "정제", "oil", "crude", "brent", "wti", "natural gas", "shale", "refinery", "semiconductor"),
+    }
+    scores = {ax: sum(1 for k in kws if k in low) for ax, kws in axis_kws.items()}
+    best_ax = max(scores, key=lambda ax: scores[ax]) if any(scores.values()) else "sector_theme"
+    total_hits = sum(scores.values())
+    score = min(1.0, 0.42 + total_hits * 0.12)
+    return {
+        "keep": total_hits >= 1 and score >= min_score,
+        "score": round(score, 2),
+        "axis": best_ax,
+        "reason": f"축={best_ax}({total_hits})",
+    }
+
+
 def prefilter_candidates(candidates: list[dict], min_score: float = 0.5, max_kept: int = 12) -> tuple[list[dict], list[dict]]:
 
     kept = []
@@ -469,15 +510,9 @@ def prefilter_candidates(candidates: list[dict], min_score: float = 0.5, max_kep
         prompt_content = build_filter_prompt(cand)
         verdict_raw = ""
 
-        # 0안: 원격 LLM API 시 ITPM 7000 절약을 위해 1차 선행 필터는 로컬 휴리스틱 점수 사용
+        # 0안: 원격 LLM API 시 ITPM 7000 절약을 위해 1차 선행 필터는 축별 휴리스틱 + 네거티브 필터 사용
         if has_remote:
-            txt = f"{cand.get('title', '')} {cand.get('rss_summary', '')}"
-            low_txt = txt.lower()
-            kr_hits = sum(1 for k in ("코스피", "코스닥", "증시", "주식", "외국인", "기관", "금리", "환율", "원/달러", "실적", "수출", "반도체", "연준", "한은", "수급", "채권", "매수", "매도", "유가", "천연가스", "원유") if k in txt)
-            us_hits = sum(1 for k in ("fed", "fomc", "cpi", "ppi", "payroll", "treasury", "yield", "nasdaq", "s&p", "dow", "earnings", "guidance", "inflation", "rate", "tariff", "rally", "selloff", "stock", "market", "bond", "dollar", "ai", "semiconductor", "oil", "crude", "brent", "wti", "opec", "lng", "gas", "shale", "refinery", "pipeline", "energy", "eia", "storage") if k in low_txt)
-            hits = kr_hits + us_hits
-            score = min(1.0, 0.45 + hits * 0.12)
-            verdict_raw = json.dumps({"keep": hits >= 1 or score >= min_score, "score": round(score, 2), "axis": "sector_theme", "reason": f"휴리스틱 매칭({hits})"}, ensure_ascii=False)
+            verdict_raw = json.dumps(_infer_axis_and_score(cand.get("title", ""), cand.get("rss_summary", ""), min_score=min_score), ensure_ascii=False)
 
         # 1안: 백그라운드 API 서버 호환 시도
         api_url = "http://localhost:8000/v1/generate"
@@ -970,11 +1005,22 @@ def inject_snapshot_top(index_path: Path, data: dict, briefing_rel_url: str = ".
     badge_bg = {"bullish": "#163b2d", "bearish": "#3b1822", "mixed": "#3b3016"}.get(sent, "#1a2533")
     badge_fg = {"bullish": "#37d39a", "bearish": "#ff6b81", "mixed": "#f5b942"}.get(sent, "#8aa0b6")
 
-    themes = [t.get("name", "") for t in (data.get("top_themes") or [])[:4] if isinstance(t, dict) and t.get("name")]
+    themes = [t.get("title") or t.get("name", "") for t in (data.get("top_themes") or [])[:4] if isinstance(t, dict) and (t.get("title") or t.get("name"))]
     themes_html = "".join(
         f'<span style="background:#16202e;border:1px solid #27374a;border-radius:999px;padding:3px 10px;font-size:12px;color:#cfe0f0;">#{html.escape(t)}</span>'
         for t in themes
     )
+    views_obj = data.get("views") if isinstance(data.get("views"), dict) else {}
+    view_pills = []
+    for vk, vlabel in (("flow_radar", "수급"), ("policy_rate", "정책·금리"), ("earnings_watch", "실적·업황")):
+        v_lead = str((views_obj.get(vk) or {}).get("lead", "")).strip()
+        if v_lead:
+            view_pills.append(
+                f'<div style="background:#0f1620;border:1px solid #1f2b3a;border-radius:8px;padding:7px 10px;font-size:12px;color:#c2d1e0;">'
+                f'<b style="color:#3aa0ff;margin-right:6px;">[{vlabel}]</b>{html.escape(v_lead)}</div>'
+            )
+    views_html = f'<div style="display:grid;gap:6px;margin:8px 0;">{"".join(view_pills)}</div>' if view_pills else ""
+
     cps = [c.get("text", "") for c in (data.get("checkpoints") or [])[:3] if isinstance(c, dict) and c.get("text")]
     cps_html = "".join(f'<li style="margin:3px 0;color:#c2d1e0;font-size:13px;">{html.escape(c)}</li>' for c in cps)
 
@@ -985,22 +1031,26 @@ def inject_snapshot_top(index_path: Path, data: dict, briefing_rel_url: str = ".
         if not isinstance(item, dict):
             continue
         title = str(item.get("title", "")).strip()
-        src = str(item.get("source", "") or art_map.get(title, {}).get("source", "")).strip()
-        link = str(item.get("link", "") or art_map.get(title, {}).get("link", "")).strip()
-        summary = str(item.get("summary", "") or item.get("impact", "") or art_map.get(title, {}).get("content", "")[:160]).strip()
+        base_art = art_map.get(title, {})
+        src = str(item.get("source", "") or base_art.get("source", "")).strip()
+        link = str(item.get("link", "") or base_art.get("link", "")).strip()
+        summary = str(item.get("summary", "") or item.get("impact", "") or base_art.get("content", "")[:160]).strip()
         s_tag = str(item.get("sentiment", "neutral")).lower()
-        summary_items.append((src, title, summary, link, s_tag))
+        ax_tag = str(item.get("primary_axis") or (base_art.get("prefilter") or {}).get("axis") or "sector_theme").lower()
+        summary_items.append((src, title, summary, link, s_tag, ax_tag))
     if not summary_items and articles:
         for a in articles[:6]:
             if not isinstance(a, dict):
                 continue
             raw_c = re.sub(r"\s+", " ", str(a.get("content", "") or a.get("rss_summary", ""))).strip()
-            summary_items.append((str(a.get("source", "")), str(a.get("title", "")), raw_c[:160], str(a.get("link", "")), "neutral"))
+            ax_tag = str((a.get("prefilter") or {}).get("axis") or "sector_theme").lower()
+            summary_items.append((str(a.get("source", "")), str(a.get("title", "")), raw_c[:160], str(a.get("link", "")), "neutral", ax_tag))
 
+    ax_labels = {"supply_flow": "수급", "policy_rates": "정책·금리", "earnings": "실적", "sector_theme": "업황·테마"}
     cards_html = ""
     if summary_items:
         cards = []
-        for src, title, summ, link, s_tag in summary_items:
+        for src, title, summ, link, s_tag, ax_tag in summary_items:
             reg = str(art_map.get(title, {}).get("region", "")).lower()
             low_sl = (src + " " + link).lower()
             if not reg:
@@ -1016,11 +1066,12 @@ def inject_snapshot_top(index_path: Path, data: dict, briefing_rel_url: str = ".
                 reg_badge = '<span style="background:#19283a;color:#6eb6ff;border-radius:4px;padding:1px 5px;font-size:10px;font-weight:700;margin-right:4px;">US</span>'
             else:
                 reg_badge = '<span style="background:#172e28;color:#37d39a;border-radius:4px;padding:1px 5px;font-size:10px;font-weight:700;margin-right:4px;">KR</span>'
+            ax_badge = f'<span style="background:#16202e;color:#9fb2c7;border:1px solid #27374a;border-radius:4px;padding:1px 5px;font-size:10px;margin-right:4px;">{html.escape(ax_labels.get(ax_tag, ax_tag))}</span>'
             t_el = f'<a href="{html.escape(link)}" target="_blank" rel="noopener" style="color:#e6edf3;text-decoration:none;font-weight:600;font-size:13px;">{html.escape(title)}</a>' if link else f'<span style="color:#e6edf3;font-weight:600;font-size:13px;">{html.escape(title)}</span>'
             cards.append(
                 f'<div style="background:#0f1620;border:1px solid #1f2b3a;border-radius:10px;padding:10px 12px;">'
                 f'<div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:4px;font-size:11px;color:#8aa0b6;">'
-                f'<span>{reg_badge}{html.escape(src)}</span><span>{html.escape(s_tag.upper())}</span></div>'
+                f'<span>{reg_badge}{html.escape(src)}</span><span>{ax_badge}{html.escape(s_tag.upper())}</span></div>'
                 f'<div style="margin-bottom:5px;line-height:1.35;">{t_el}</div>'
                 f'<div style="font-size:12px;color:#9fb2c7;line-height:1.45;">{html.escape(summ)}</div>'
                 f'</div>'
@@ -1042,6 +1093,7 @@ def inject_snapshot_top(index_path: Path, data: dict, briefing_rel_url: str = ".
     <div style="font-size:16px;font-weight:700;color:#e6edf3;margin-bottom:6px;">{html.escape(str(data.get("market_headline", "")))}</div>
     <div style="font-size:14px;color:#9fb2c7;margin-bottom:10px;">{html.escape(str(data.get("one_line_summary", "")))}</div>
     {f'<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">{themes_html}</div>' if themes_html else ''}
+    {views_html}
     {f'<ul style="margin:6px 0 0 18px;padding:0;">{cps_html}</ul>' if cps_html else ''}
     {cards_html}
   </div>
