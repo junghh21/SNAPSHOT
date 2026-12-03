@@ -1,14 +1,45 @@
 {
-  "generated_at": "2026-12-04 00:05",
+  "generated_at": "2026-12-04 00:08",
   "llm": {
-    "headline": "전남·광주 LPG 판매가격 4주 연속 동결 속, 소형탱크 지원예산 확대 및 안전사고 대응 강화",
-    "summary": "전남·광주 지역 LPG 용기충전소 평균 판매가격은 프로판과 부탄 모두 4주 연속 변동 없이 안정세를 유지하고 있다. 한편, 2027년 소형LPG저장탱크 지원예산이 652억원으로 편성되어 보급이 확대되는 반면, 가스누출 및 무자격 시공으로 인한 안전사고 발생에 따른 형사처벌 및 예방 서비스 도입 등 안전 관리가 강화되고 있다.",
-    "category_insights": {
-      "LPG 일반": "HD한국조선해양이 한 달간 가스운반선 11척을 수주하며 2.2조 원 규모의 실적을 달성해 친환경 선박 시장 경쟁력을 입증했다.",
-      "LPG 유통": "1~3분기 LPG 소비량은 석유화학용 감소로 전년 대비 6.3% 줄었으나, 가정·상업용 및 산업용 프로판과 수송용 부탄은 증가세를 보였다.",
-      "LPG 용기": "전남·광주 지역 LPG 용기충전소 평균 판매가격은 프로판 1,890.9원/kg, 부탄 2,146.38원/kg으로 4주 연속 동결되어 가격 안정성이 확보되었다.",
-      "LPG 안전": "강원 인제 빌라 가스누출 사고로 주민 대피가 발생했고, 무자격 보일러 시공 사망사고 관련자가 형사처벌을 받으며 안전 규제와 예방 서비스 도입이 강화되었다."
-    }
+    "headline": "LPG 가격 3주 연속 상승세 속 소형탱크 예산 확대 및 안전사고 엄벌·예방 강화",
+    "summary": "전남·광주 지역 LPG 가격이 10월부터 3주 연속 상승하며 물가 부담이 커지는 가운데, 정부는 2027년 소형LPG저장탱크 지원 예산을 대폭 편성해 보급을 확대한다. 또한 무자격 시공 및 시설 고장에 따른 인명 피해 사고에 대한 형사 처벌이 강화되고, 캠핑 등 레저 분야 안전 관리 체계가 디지털화되는 등 안전·유통 환경이 재편되고 있다.",
+    "top_articles": [
+      {
+        "category": "LPG 안전",
+        "source": "가스신문",
+        "title": "전남·광주 LPG 가격 3주 연속 상승 (프로판 1,890.9원/부탄 2,146.38원)",
+        "link": "https://www.gasnews.com/news/articleView.html?idxno=128015",
+        "meaning": "10월 초 대비 프로판·부탄 가격이 각각 약 82원, 140원 상승하며 11월에도 고공행진이 이어져, 유통 현장의 마진 압박과 소비자 물가 부담이 동시에 증가하는 실질적 가격 리스크가 발생했다."
+      },
+      {
+        "category": "LPG 유통",
+        "source": "가스신문",
+        "title": "2027년 소형LPG저장탱크 지원 예산 652억원 편성",
+        "link": "https://www.gasnews.com/news/articleView.html?idxno=128032",
+        "meaning": "읍·면·마을 단위 및 사회복지시설 중심의 예산 확대로 LPG 보급 인프라가 확대되어, 관련 시공·설비 업계의 매출 안정성이 높아지고 지역별 에너지 접근성 격차 해소에 기여한다."
+      },
+      {
+        "category": "LPG 안전",
+        "source": "가스신문",
+        "title": "LNG용 보일러 LPG 연결 사망 사고 시공업자 형사처벌",
+        "link": "https://www.gasnews.com/news/articleView.html?idxno=128027",
+        "meaning": "무자격 시공 및 안전점검 소홀로 인한 인명 피해에 대해 금고형 집행유예가 선고됨에 따라, 업계 전반의 시공 품질 관리와 안전 점검 프로세스 준수가 법적 의무로 강화되어 현장 리스크 관리가 중요해졌다."
+      },
+      {
+        "category": "LPG 안전",
+        "source": "가스신문",
+        "title": "강원 인제 빌라 소형LPG저장탱크 누출로 주민 36명 대피",
+        "link": "https://www.gasnews.com/news/articleView.html?idxno=128015",
+        "meaning": "가스압력조정기 고장이 원인이 된 이번 사고는 소형탱크 시설의 정기 점검 및 노후 부품 교체 필요성을 재확인시켜, 시설 관리 주체의 예방 정비 의무와 안전 사각지대 해소의 시급성을 보여준다."
+      },
+      {
+        "category": "LPG 안전",
+        "source": "i-gas저널",
+        "title": "현대차·기아 내비게이션 캠핑장 도착 시 가스안전수칙 음성 안내",
+        "link": "https://www.igasnet.com/news/articleView.html?idxno=30912",
+        "meaning": "캠핑 인구 증가와 부탄캔 사고 예방을 위해 디지털 안전 안내 서비스가 도입됨에 따라, 레저용 LPG 사용 환경의 안전 인식이 제고되고 소비자 행동 패턴에 영향을 미칠 것으로 예상된다."
+      }
+    ]
   },
   "opinet": {
     "source_url": "https://www.opinet.co.kr/user/dopcsavsel/dopCsAvselSelect.do",
@@ -17,40 +48,54 @@
     "latest_ww": "2026114",
     "weeks": [
       {
-        "week": "26년11월1주",
-        "propane": 1890.9,
-        "butane": 2146.38,
-        "gwangju_propane": null,
-        "gwangju_butane": null,
-        "jeonnam_propane": null,
-        "jeonnam_butane": null
+        "week": "26.09.3주",
+        "propane": 1739.19,
+        "butane": 2006.05
       },
       {
-        "week": "26년11월2주",
-        "propane": 1890.9,
-        "butane": 2146.38,
-        "gwangju_propane": null,
-        "gwangju_butane": null,
-        "jeonnam_propane": null,
-        "jeonnam_butane": null
+        "week": "26.09.4주",
+        "propane": 1739.19,
+        "butane": 2006.05
       },
       {
-        "week": "26년11월3주",
-        "propane": 1890.9,
-        "butane": 2146.38,
-        "gwangju_propane": null,
-        "gwangju_butane": null,
-        "jeonnam_propane": null,
-        "jeonnam_butane": null
+        "week": "26.10.1주",
+        "propane": 1821.94,
+        "butane": 2106.31
       },
       {
-        "week": "26년11월4주",
+        "week": "26.10.2주",
+        "propane": 1821.94,
+        "butane": 2106.31
+      },
+      {
+        "week": "26.10.3주",
+        "propane": 1821.94,
+        "butane": 2106.31
+      },
+      {
+        "week": "26.10.4주",
+        "propane": 1821.94,
+        "butane": 2106.31
+      },
+      {
+        "week": "26.11.1주",
         "propane": 1890.9,
-        "butane": 2146.38,
-        "gwangju_propane": null,
-        "gwangju_butane": null,
-        "jeonnam_propane": null,
-        "jeonnam_butane": null
+        "butane": 2146.38
+      },
+      {
+        "week": "26.11.2주",
+        "propane": 1890.9,
+        "butane": 2146.38
+      },
+      {
+        "week": "26.11.3주",
+        "propane": 1890.9,
+        "butane": 2146.38
+      },
+      {
+        "week": "26.11.4주",
+        "propane": 1890.9,
+        "butane": 2146.38
       }
     ]
   },
