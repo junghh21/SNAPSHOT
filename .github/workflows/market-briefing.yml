@@ -1,9 +1,9 @@
 name: Market Briefing Runner
 
+# Every 6 hours, aligned to 07:00 KST (01/07/13/19 KST = 16/22/04/10 UTC).
 on:
   schedule:
-    - cron: '0 23 * * 0-4'
-    - cron: '0 7 * * 1-5'
+    - cron: '0 4,10,16,22 * * *'
   workflow_dispatch:
     inputs:
       attach_urls:
@@ -18,6 +18,8 @@ on:
         description: Also attach market_briefing.json to Telegram
         type: boolean
         default: false
+  repository_dispatch:
+    types: [deploy-briefing]
 
 permissions:
   contents: write
