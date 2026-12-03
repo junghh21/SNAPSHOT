@@ -71,8 +71,9 @@ FILTER_SYSTEM_PROMPT = """당신은 시장·경제 뉴스 선행 필터링 분�
 제공된 기사의 제목과 요약문만 분석하여, 주식·채권·외환·거시경제·실적·정책 등의 관점에서 시장 영향력이 있거나 분석 가치가 있는 기사인지 판정하세요.
 반드시 마크다운 코드 블록 등이 없는 순수한 하나의 JSON 객체만 출력하십시오."""
 
-MULTI_VIEW_SYSTEM_PROMPT = """당신은 국내 및 미국 주식시장·경제 뉴스(영문 포함)를 다중 뷰(View)·다중 축(Axis) 기반 HTML 대시보드용 JSON으로 변환하는 분석기입니다.
-제공된 뉴스만 근거로 작성하고, 입력에 없는 수치·종목·원인·감성 판단을 지어내지 마세요.
+MULTI_VIEW_SYSTEM_PROMPT = """당신은 국내·미국·글로벌 에너지 시장 뉴스를 다중 뷰(View)·다중 축(Axis) 기반 인사이트 JSON으로 변환하는 수석 애널리스트입니다.
+제공된 뉴스만 근거로 작성하고, 입력에 없는 수치·종목·원인을 지어내지 마세요.
+'변동성이 확대된다', '리스크가 공존한다', '지켜볼 필요가 있다' 같은 상투적·모호한 표현을 금지하고, 반드시 [원인(Driver) → 자산/금리/환율/섹터 전이 경로 → 구체적 함의(So What)] 구조로 작성하세요.
 영문 기사의 제목/내용도 모두 한국어로 요약·번역해 출력하고, 마크다운 포맷이 배제된 순수한 JSON 객체만 출력하십시오."""
 
 DEFAULT_MULTI_VIEW_DATA = {
@@ -680,16 +681,16 @@ def build_prompt(articles: list[dict], ts: str) -> str:
 {{
   "generated_at": "{ts}",
   "market_sentiment": "bullish|bearish|neutral|mixed",
-  "sentiment_reason": "전체 센티 판단 근거 1문장",
-  "market_headline": "시장 핵심 헤드라인 1문장",
-  "one_line_summary": "전체 요약 1문장",
+  "sentiment_reason": "오늘 시장 레짐(Risk-On/Off·금리·달러·에너지 방향)과 핵심 동인 1문장",
+  "market_headline": "시장 핵심 동인을 압축한 헤드라인 1문장",
+  "one_line_summary": "거시·수급·에너지·섹터 간 연결고리를 짚는 핵심 인사이트 1문장",
   "default_view": "executive",
   "available_views": ["executive", "flow_radar", "policy_rate", "earnings_watch"],
   "views": {{
-    "executive": {{"title": "종합 브리핑", "lead": "전체 시장 관점 요약 1문장", "focus_axis": "all"}},
-    "flow_radar": {{"title": "수급·외국인/기관 뷰", "lead": "수급·외국인·기관 관점 요약 1문장", "focus_axis": "supply_flow"}},
-    "policy_rate": {{"title": "정책·금리·거시 뷰", "lead": "금리·환율·정책 관점 요약 1문장", "focus_axis": "policy_rates"}},
-    "earnings_watch": {{"title": "실적·업황 모멘텀 뷰", "lead": "실적·수주·업황 관점 요약 1문장", "focus_axis": "earnings"}}
+    "executive": {{"title": "종합 브리핑", "lead": "핵심 원인→시장 전이 경로→대응 포인트 1문장", "focus_axis": "all"}},
+    "flow_radar": {{"title": "수급·외국인/기관 뷰", "lead": "자금 이동 방향(위험자산/안전자산·국내/해외·섹터 로테이션) 인사이트 1문장", "focus_axis": "supply_flow"}},
+    "policy_rate": {{"title": "정책·금리·거시 뷰", "lead": "고용/물가/금리·관세/제재·에너지 수급이 자산가격에 미치는 구체적 경로 1문장", "focus_axis": "policy_rates"}},
+    "earnings_watch": {{"title": "실적·업황 모멘텀 뷰", "lead": "실적·Capex·업황 변화가 어느 업종 밸류에이션/마진에 유리·불리한지 1문장", "focus_axis": "earnings"}}
   }},
   "top_themes": [
     {{
@@ -1016,11 +1017,20 @@ def inject_snapshot_top(index_path: Path, data: dict, briefing_rel_url: str = ".
     badge_bg = {"bullish": "#163b2d", "bearish": "#3b1822", "mixed": "#3b3016"}.get(sent, "#1a2533")
     badge_fg = {"bullish": "#37d39a", "bearish": "#ff6b81", "mixed": "#f5b942"}.get(sent, "#8aa0b6")
 
-    themes = [t.get("title") or t.get("name", "") for t in (data.get("top_themes") or [])[:4] if isinstance(t, dict) and (t.get("title") or t.get("name"))]
-    themes_html = "".join(
-        f'<span style="background:#16202e;border:1px solid #27374a;border-radius:999px;padding:3px 10px;font-size:12px;color:#cfe0f0;">#{html.escape(t)}</span>'
-        for t in themes
-    )
+    theme_rows = []
+    for t in (data.get("top_themes") or [])[:3]:
+        if not isinstance(t, dict):
+            continue
+        t_title = str(t.get("title") or t.get("name") or "").strip()
+        t_ins = str(t.get("insight") or t.get("fact") or "").strip()
+        t_sent = str(t.get("sentiment") or "neutral").lower()
+        t_col = {"bullish": "#37d39a", "bearish": "#ff6b81", "mixed": "#f5b942"}.get(t_sent, "#8aa0b6")
+        if t_title:
+            theme_rows.append(
+                f'<div style="background:#0f1620;border:1px solid #1f2b3a;border-left:3px solid {t_col};border-radius:8px;padding:7px 10px;font-size:12px;color:#c2d1e0;">'
+                f'<b style="color:#e6edf3;margin-right:6px;">#{html.escape(t_title)}</b>{html.escape(t_ins)}</div>'
+            )
+    themes_html = f'<div style="display:grid;gap:6px;margin:8px 0;">{"".join(theme_rows)}</div>' if theme_rows else ""
     views_obj = data.get("views") if isinstance(data.get("views"), dict) else {}
     view_pills = []
     for vk, vlabel in (("flow_radar", "수급"), ("policy_rate", "정책·금리"), ("earnings_watch", "실적·업황")):
