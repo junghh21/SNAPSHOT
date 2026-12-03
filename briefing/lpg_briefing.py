@@ -280,6 +280,10 @@ def build_lpg_html(payload: dict) -> str:
   th {{ color:var(--mut); font-weight:600; }}
   .dash {{ display:grid; gap:14px; grid-template-columns:minmax(0,1fr) 280px; align-items:start; }}
   @media (max-width:860px) {{ .dash {{ grid-template-columns:1fr; }} }}
+  .one-line {{ display:flex; align-items:center; gap:8px; padding:7px 10px; background:#0f1620; border:1px solid var(--line); border-radius:8px; text-decoration:none; color:var(--txt); font-size:13px; transition:border-color .15s, background .15s; }}
+  .one-line:hover {{ border-color:var(--blue); background:#141e2c; }}
+  .one-line .ol-txt {{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; min-width:0; flex:1; }}
+  .one-line .ol-mean {{ color:#8aa0b6; font-size:12px; margin-left:6px; }}
 </style>
 </head>
 <body>
@@ -298,7 +302,7 @@ def build_lpg_html(payload: dict) -> str:
     <div class="dash">
       <div>
         <div style="font-size:13px;font-weight:700;color:var(--txt);margin-bottom:8px;">📌 중요 LPG 기사 5선</div>
-        <div class="grid" id="top-articles" style="grid-template-columns:repeat(auto-fill,minmax(260px,1fr));"></div>
+        <div id="top-articles" style="display:flex;flex-direction:column;gap:6px;"></div>
       </div>
       <div id="chart-box" style="background:#0f1620;border:1px solid var(--line);border-radius:10px;padding:12px 14px;"></div>
     </div>
@@ -318,12 +322,18 @@ document.getElementById("summary").textContent = DATA.llm?.summary || "";
 
 const topEl = document.getElementById("top-articles");
 (DATA.llm?.top_articles || []).forEach((a, idx) => {{
-  const d = document.createElement("div");
-  d.className = "item";
-  d.innerHTML = `<div class="meta"><span>#${{idx+1}} · ${{a.source || ""}}</span><span class="badge">${{a.category || "LPG"}}</span></div>` +
-    (a.link ? `<a href="${{a.link}}" target="_blank" rel="noopener">${{a.title}}</a>` : `<div style="font-weight:600;font-size:14px;margin-bottom:6px;">${{a.title}}</div>`) +
-    `<div class="sum">${{a.meaning || ""}}</div>`;
-  topEl.appendChild(d);
+  const el = document.createElement(a.link ? "a" : "div");
+  el.className = "one-line";
+  if (a.link) {{
+    el.href = a.link;
+    el.target = "_blank";
+    el.rel = "noopener";
+  }}
+  el.title = (a.title || "") + (a.meaning ? " — " + a.meaning : "");
+  el.innerHTML = `<span class="badge" style="flex-shrink:0;">${{a.category || "LPG"}}</span>` +
+    `<span class="ol-txt"><b>${{a.title || ""}}</b><span class="ol-mean">— ${{a.meaning || ""}}</span></span>` +
+    `<span style="color:var(--blue);font-size:11px;flex-shrink:0;">↗</span>`;
+  topEl.appendChild(el);
 }});
 
 // Compact dashboard 10-week chart inside main card
