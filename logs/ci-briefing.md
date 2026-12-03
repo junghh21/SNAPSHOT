@@ -132,3 +132,17 @@
 ✓ 스냅샷 상단 뉴스 요약 반영 완료: site/index.html
 ✓ Telegram 첨부파일 전송 완료: market_briefing.html
 ```
+
+## briefing @ 2026-12-03 23:17:53 KST — ok (run #8)
+```
+/usr/local/lib/python3.11/site-packages/urllib3/contrib/socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+  warnings.warn(
+[2026-12-03 23:17] ⏳ 1단계: 국내 주식시장 RSS + 첨부파일 수집 시작...
+[RSS 수집 실패] 한국경제 증권: HTTP Error 403: Forbidden
+[RSS 수집 실패] 한국경제 경제: HTTP Error 403: Forbidden
+✓ RSS 후보 기사 수집 완료: 총 35개
+✓ 선행 필터 완료: 통과 12개 / 제외 23개
+✓ JSON 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/briefing/market_briefing.json
+✓ HTML 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/briefing/market_briefing.html
+✓ 스냅샷 상단 뉴스 요약 반영 완료: site/index.html
+```
