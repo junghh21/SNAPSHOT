@@ -1,0 +1,29 @@
+
+## briefing @ 2026-12-03 22:49:44 KST — ok (run #2)
+```
+  warnings.warn(
+[2026-12-03 22:49] ⏳ 1단계: 국내 주식시장 RSS + 첨부파일 수집 시작...
+[RSS 수집 실패] 한국경제 증권: HTTP Error 403: Forbidden
+[RSS 수집 실패] 한국경제 경제: HTTP Error 403: Forbidden
+✓ RSS 후보 기사 수집 완료: 총 23개
+    ⚠️ 원격 LLM 호출 실패(llama-3.3-70b-versatile): 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions
+    ⚠️ 원격 LLM 호출 실패(llama-3.3-70b-versatile): 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions
+    ⚠️ 원격 LLM 호출 실패(llama-3.3-70b-versatile): 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions
+    ⚠️ 원격 LLM 호출 실패(llama-3.3-70b-versatile): 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions
+    ⚠️ 원격 LLM 호출 실패(llama-3.3-70b-versatile): 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions
+    ⚠️ 원격 LLM 호출 실패(llama-3.3-70b-versatile): 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions
+    ⚠️ 원격 LLM 호출 실패(llama-3.3-70b-versatile): 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions
+    ⚠️ 원격 LLM 호출 실패(llama-3.3-70b-versatile): 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions
+    ⚠️ 원격 LLM 호출 실패(llama-3.3-70b-versatile): 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions
+    ⚠️ 원격 LLM 호출 실패(llama-3.3-70b-versatile): 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions
+    ⚠️ 원격 LLM 호출 실패(llama-3.3-70b-versatile): 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions
+    ⚠️ 원격 LLM 호출 실패(llama-3.3-70b-versatile): 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions
+✓ 선행 필터 완료: 통과 12개 / 제외 11개
+    ⚠️ 원격 LLM 호출 실패(llama-3.3-70b-versatile): 404 Client Error: Not Found for url: https://api.groq.com/openai/v1/chat/completions
+    ⚠️ 원격/로컬 LLM을 모두 사용할 수 없어 RSS 기사 기반 폴백 대시보드를 생성합니다.
+⚠️ JSON 파싱 실패 (Expecting value: line 1 column 1 (char 0)). 기본 구조를 복원합니다.
+✓ JSON 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/briefing/market_briefing.json
+✓ HTML 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/briefing/market_briefing.html
+✓ 스냅샷 상단 뉴스 요약 반영 완료: site/index.html
+✓ Telegram 첨부파일 전송 완료: market_briefing.html
+```
