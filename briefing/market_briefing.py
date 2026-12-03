@@ -90,6 +90,7 @@ DEFAULT_MULTI_VIEW_DATA = {
         "earnings_watch": {"title": "실적·업황 모멘텀 뷰", "lead": "", "focus_axis": "earnings"},
     },
     "top_themes": [],
+    "articles": [],
     "flows": {
         "sentiment": "neutral",
         "market_supply": "",
@@ -731,6 +732,16 @@ def build_prompt(articles: list[dict], ts: str) -> str:
       "axis": "supply_flow|policy_rates|earnings|sector_theme",
       "horizon": "intraday|swing|structural"
     }}
+  ],
+  "articles": [
+    {{
+      "index": 1,
+      "source": "매체명",
+      "title": "한국어 제목 (영문 기사는 반드시 한국어로 번역)",
+      "summary": "핵심 내용 한국어 1~2문장 요약",
+      "sentiment": "bullish|bearish|neutral|mixed",
+      "primary_axis": "supply_flow|policy_rates|earnings|sector_theme"
+    }}
   ]
 }}
 
@@ -1024,34 +1035,38 @@ def inject_snapshot_top(index_path: Path, data: dict, briefing_rel_url: str = ".
     cps = [c.get("text", "") for c in (data.get("checkpoints") or [])[:3] if isinstance(c, dict) and c.get("text")]
     cps_html = "".join(f'<li style="margin:3px 0;color:#c2d1e0;font-size:13px;">{html.escape(c)}</li>' for c in cps)
 
-    # 기사별 뉴스 요약 카드 (data["articles"] 우선, 없으면 articles 인자 사용)
+    # 기사별 뉴스 요약 카드 (data["articles"] 우선, index 기반 원문 링크/region 매칭)
     art_map = {str(a.get("title", "")).strip(): a for a in (articles or []) if isinstance(a, dict)}
     summary_items = []
-    for item in (data.get("articles") or [])[:6]:
+    for item in (data.get("articles") or [])[:8]:
         if not isinstance(item, dict):
             continue
         title = str(item.get("title", "")).strip()
-        base_art = art_map.get(title, {})
+        idx = item.get("index")
+        base_art = articles[idx - 1] if (isinstance(idx, int) and articles and 1 <= idx <= len(articles)) else art_map.get(title, {})
+        if not title:
+            title = str(base_art.get("title", "")).strip()
         src = str(item.get("source", "") or base_art.get("source", "")).strip()
         link = str(item.get("link", "") or base_art.get("link", "")).strip()
+        reg_val = str(base_art.get("region", "")).lower()
         summary = str(item.get("summary", "") or item.get("impact", "") or base_art.get("content", "")[:160]).strip()
         s_tag = str(item.get("sentiment", "neutral")).lower()
         ax_tag = str(item.get("primary_axis") or (base_art.get("prefilter") or {}).get("axis") or "sector_theme").lower()
-        summary_items.append((src, title, summary, link, s_tag, ax_tag))
+        summary_items.append((src, title, summary, link, s_tag, ax_tag, reg_val))
     if not summary_items and articles:
         for a in articles[:6]:
             if not isinstance(a, dict):
                 continue
             raw_c = re.sub(r"\s+", " ", str(a.get("content", "") or a.get("rss_summary", ""))).strip()
             ax_tag = str((a.get("prefilter") or {}).get("axis") or "sector_theme").lower()
-            summary_items.append((str(a.get("source", "")), str(a.get("title", "")), raw_c[:160], str(a.get("link", "")), "neutral", ax_tag))
+            summary_items.append((str(a.get("source", "")), str(a.get("title", "")), raw_c[:160], str(a.get("link", "")), "neutral", ax_tag, str(a.get("region", "")).lower()))
 
     ax_labels = {"supply_flow": "수급", "policy_rates": "정책·금리", "earnings": "실적", "sector_theme": "업황·테마"}
     cards_html = ""
     if summary_items:
         cards = []
-        for src, title, summ, link, s_tag, ax_tag in summary_items:
-            reg = str(art_map.get(title, {}).get("region", "")).lower()
+        for src, title, summ, link, s_tag, ax_tag, reg_val in summary_items:
+            reg = reg_val
             low_sl = (src + " " + link).lower()
             if not reg:
                 if any(k in low_sl for k in ("oilprice", "ogj.com", "rbnenergy", "eia.gov", "einnews", "energy.ec.europa", "europeangashub", "lngindustry", "naturalgasintel")):
