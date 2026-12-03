@@ -1,0 +1,43 @@
+name: Build Market Briefing Local Image (llama-cpp)
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Image tag (default latest)
+        type: string
+        default: latest
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build-push-local:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Free disk space for GGUF models
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL || true
+          df -h
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Log in to GHCR
+        uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.PAT3 || secrets.GITHUB_TOKEN }}
+
+      - name: Build and push llama-cpp image
+        uses: docker/build-push-action@v6
+        with:
+          context: ./briefing
+          file: ./briefing/Dockerfile.local
+          push: true
+          tags: |
+            ghcr.io/${{ github.repository_owner }}/market-briefing-local:${{ inputs.tag || 'latest' }}
+            ghcr.io/${{ github.repository_owner }}/market-briefing-local:${{ github.sha }}

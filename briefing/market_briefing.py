@@ -382,37 +382,47 @@ import json
 import urllib.request
 import re
 
-def load_local_llm(model_path="/content/DeepSeek-R1-Distill-Qwen-7B-Q4_K_M.gguf", context_size=16384):
-    import os
-    if not os.path.exists(model_path):
-        model_path = "DeepSeek-R1-Distill-Qwen-7B-Q4_K_M.gguf"
-    if not os.path.exists(model_path):
+_LOCAL_LLMS: dict[str, object] = {}
+
+def load_local_llm(model_path: str | None = None, context_size: int = 8192):
+    candidates = [
+        model_path,
+        os.environ.get("MAIN_MODEL_PATH", ""),
+        "/models/DeepSeek-R1-Distill-Qwen-7B-Q4_K_M.gguf",
+        "/content/DeepSeek-R1-Distill-Qwen-7B-Q4_K_M.gguf",
+        "DeepSeek-R1-Distill-Qwen-7B-Q4_K_M.gguf",
+    ]
+    chosen = next((p for p in candidates if p and os.path.exists(p)), "")
+    if not chosen:
+        return None
+    try:
+        from llama_cpp import Llama
+    except ImportError:
         return None
 
-    if 'llm' in globals():
-        instance = globals()['llm']
+    cached = _LOCAL_LLMS.get(chosen)
+    if cached is not None:
         try:
-            if instance.n_ctx() < context_size:
-                print(f"    🔄 로컬 LLM 컨텍스트 크기를 {context_size}로 확장하여 재설정합니다.")
-                from llama_cpp import Llama
-                instance = Llama(model_path=model_path, n_ctx=context_size, n_gpu_layers=-1, verbose=False)
-                globals()['llm'] = instance
-            return instance
-        except AttributeError:
+            if cached.n_ctx() >= context_size:
+                return cached
+        except Exception:
             pass
 
-    from llama_cpp import Llama
-    print(f"    🔄 로컬 LLM 엔진을 활성화합니다 (n_ctx={context_size})...")
-    instance = Llama(model_path=model_path, n_ctx=context_size, n_gpu_layers=-1, verbose=False)
-    globals()['llm'] = instance
+    n_gpu = int(os.environ.get("LLAMA_N_GPU_LAYERS", "0"))
+    n_threads = max(1, os.cpu_count() or 4)
+    print(f"    🔄 로컬 LLM 로드: {chosen} (n_ctx={context_size}, n_gpu={n_gpu}, threads={n_threads})")
+    instance = Llama(model_path=chosen, n_ctx=context_size, n_gpu_layers=n_gpu, n_threads=n_threads, verbose=False)
+    _LOCAL_LLMS[chosen] = instance
     return instance
 
 def prefilter_candidates(candidates: list[dict], min_score: float = 0.5, max_kept: int = 12) -> tuple[list[dict], list[dict]]:
 
     kept = []
     rejected = []
-    has_remote = bool((os.environ.get("LLM_API_KEY") or os.environ.get("GROQ_API_KEY") or "").strip())
-    local_llm = None if has_remote else load_local_llm(context_size=8192)
+    force_local = os.environ.get("FORCE_LOCAL_LLM", "0") in ("1", "true", "TRUE")
+    has_remote = (not force_local) and bool((os.environ.get("LLM_API_KEY") or os.environ.get("GROQ_API_KEY") or "").strip())
+    filter_model = os.environ.get("FILTER_MODEL_PATH", "/models/qwen2.5-0.5b-instruct-q4_k_m.gguf")
+    local_llm = None if has_remote else load_local_llm(filter_model if os.path.exists(filter_model) else None, context_size=2048)
 
     for i, cand in enumerate(candidates):
         if len(kept) >= max_kept:
@@ -527,7 +537,8 @@ def generate_multiview_json_local(articles: list[dict], ts: str) -> dict:
         })
 
     full_prompt = build_prompt(shortened_articles, ts)
-    json_raw = call_remote_llm(MULTI_VIEW_SYSTEM_PROMPT, full_prompt, max_tokens=2400, temperature=0.1)
+    force_local = os.environ.get("FORCE_LOCAL_LLM", "0") in ("1", "true", "TRUE")
+    json_raw = "" if force_local else call_remote_llm(MULTI_VIEW_SYSTEM_PROMPT, full_prompt, max_tokens=2400, temperature=0.1)
 
     api_url = "http://localhost:8000/v1/generate"
     payload = json.dumps({
