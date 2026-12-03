@@ -62,6 +62,7 @@ jobs:
         run: |
           set -o pipefail
           python3 /app/market_briefing.py 2>&1 | tee run.log || echo "RUN_FAILED=1" >> "$GITHUB_ENV"
+          LPG_OUTPUT_DIR=site/lpg SNAPSHOT_INDEX_HTML=site/index.html python3 /app/lpg_briefing.py 2>&1 | tee -a run.log || true
 
       - name: Upload briefing artifacts
         if: always()
