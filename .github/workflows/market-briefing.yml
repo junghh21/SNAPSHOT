@@ -1,0 +1,119 @@
+name: Market Briefing Runner
+
+on:
+  schedule:
+    - cron: '0 23 * * 0-4'
+    - cron: '0 7 * * 1-5'
+  workflow_dispatch:
+    inputs:
+      attach_urls:
+        description: Comma-separated attachment URLs to include in analysis
+        type: string
+        default: ''
+      send_telegram:
+        description: Send market_briefing.html as Telegram attachment
+        type: boolean
+        default: true
+      attach_json:
+        description: Also attach market_briefing.json to Telegram
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  packages: read
+
+concurrency:
+  group: snap-briefing
+  cancel-in-progress: false
+
+jobs:
+  briefing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    container:
+      image: ghcr.io/junghh21/market-briefing:latest
+    env:
+      TZ: Asia/Seoul
+      REPO_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+      SNAPSHOT_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+    steps:
+      - name: Seed site from gh-pages
+        run: |
+          git config --global --add safe.directory '*'
+          git clone --depth 1 -b gh-pages "$REPO_URL" site || mkdir -p site
+
+      - name: Run market briefing & update snapshot top
+        env:
+          OUTPUT_DIR: site/briefing
+          SNAPSHOT_INDEX_HTML: site/index.html
+          ATTACH_URLS: ${{ inputs.attach_urls }}
+          SEND_TELEGRAM: ${{ (github.event_name != 'workflow_dispatch' || inputs.send_telegram) && '1' || '0' }}
+          ATTACH_JSON: ${{ (github.event_name == 'workflow_dispatch' && inputs.attach_json) && '1' || '0' }}
+        run: |
+          set -o pipefail
+          python3 /app/market_briefing.py 2>&1 | tee run.log || echo "RUN_FAILED=1" >> "$GITHUB_ENV"
+
+      - name: Upload briefing artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: market-briefing-${{ github.run_number }}
+          path: |
+            site/briefing/market_briefing.html
+            site/briefing/market_briefing.json
+          if-no-files-found: ignore
+
+      - name: Publish briefing & snapshot top to gh-pages
+        if: always()
+        working-directory: site
+        run: |
+          ts="$(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M:%S KST')"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          if [ ! -d .git ]; then
+            git init -q && git checkout -q -b gh-pages
+            git remote add origin "$REPO_URL"
+          fi
+          touch .nojekyll
+          git add -A
+          git commit -qm "briefing: ${ts}" || { echo "no briefing change"; exit 0; }
+          n=0
+          until [ "$n" -ge 5 ]; do
+            git pull --rebase -X theirs origin gh-pages && git push origin gh-pages && break
+            git rebase --abort 2>/dev/null || true
+            n=$((n+1))
+            sleep $((n*5))
+          done
+          [ "$n" -lt 5 ]
+
+      - name: Record CI log on main
+        if: always()
+        run: |
+          git clone --depth 1 "$REPO_URL" out
+          mkdir -p out/logs
+          ts="$(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M:%S KST')"
+          status="ok"; [ -n "${RUN_FAILED:-}" ] && status="FAILED"
+          {
+            echo ""
+            echo "## briefing @ ${ts} — ${status} (run #${GITHUB_RUN_NUMBER})"
+            echo '```'
+            tail -n 25 run.log 2>/dev/null || echo "(no output)"
+            echo '```'
+          } >> out/logs/ci-briefing.md
+          cd out
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add logs/ci-briefing.md
+          git commit -m "ci(briefing): ${ts} ${status} [skip ci]" || exit 0
+          n=0
+          until [ "$n" -ge 5 ]; do
+            git pull --rebase -X theirs origin main && git push origin main && break
+            git rebase --abort 2>/dev/null || true
+            n=$((n+1))
+            sleep $((n*5))
+          done
+          [ "$n" -lt 5 ]

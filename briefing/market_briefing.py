@@ -1,0 +1,956 @@
+# === FROM CELL 5 ===
+
+import html
+import json
+import re
+import os
+import urllib.request
+import xml.etree.ElementTree as ET
+from datetime import datetime
+from pathlib import Path
+import trafilatura
+
+# =========================
+# 1. 2단계 선행 필터형 대시보드 설정
+# =========================
+RSS_FEEDS = [
+    {"source": "연합뉴스 경제", "url": "https://www.yna.co.kr/rss/economy.xml"},
+    {"source": "연합뉴스 마켓+", "url": "https://www.yna.co.kr/rss/market.xml"},
+    {"source": "한국경제 증권", "url": "https://www.hankyung.com/feed/finance"},
+    {"source": "한국경제 경제", "url": "https://www.hankyung.com/feed/economy"},
+    {"source": "매일경제 이코노미", "url": "https://www.mk.co.kr/rss/50000001/"},
+    {"source": "서울경제 마켓시그널", "url": "https://m.sedaily.com/rss/market"},
+    {"source": "서울경제 금융", "url": "https://m.sedaily.com/rss/finance"},
+    {"source": "이데일리 주식/펀드", "url": "http://rss.edaily.co.kr/stock_news.xml"},
+    {"source": "이데일리 경제/정책", "url": "http://rss.edaily.co.kr/economy_news.xml"},
+    {"source": "파이낸셜뉴스 속보", "url": "https://www.fnnews.com/rss/r20/fn_realnews_all.xml"},
+]
+
+ITEMS_PER_FEED = 3          # RSS 피드당 수집 후보 수 (필터 전단계이므로 넉넉히 수집)
+MIN_KEEP_SCORE = 0.5        # 1차 선행 필터 통과 최소 임계치 점수
+MAX_KEPT_ARTICLES = 12      # 본 분석으로 유동적으로 넘길 최대 기사 제한
+MAX_BODY_CHARS = 1800       # LLM 컨텍스트 방어용 최대 기사 글자수
+OUTPUT_DIR = Path(os.environ.get("OUTPUT_DIR", "."))
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+OUTPUT_JSON_PATH = OUTPUT_DIR / "market_briefing.json"
+OUTPUT_HTML_PATH = OUTPUT_DIR / "market_briefing.html"
+
+BROWSER_HEADERS = {
+    "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36"
+}
+
+VALID_SENTIMENTS = {"bullish", "bearish", "neutral", "mixed"}
+VALID_AXES = {"supply_flow", "policy_rates", "earnings", "sector_theme"}
+VALID_HORIZONS = {"intraday", "swing", "structural"}
+VALID_ACTORS = {"foreign", "institution", "retail", "policy_maker", "corporate"}
+
+FILTER_SYSTEM_PROMPT = """당신은 시장·경제 뉴스 선행 필터링 분류기입니다.
+제공된 기사의 제목과 요약문만 분석하여, 주식·채권·외환·거시경제·실적·정책 등의 관점에서 시장 영향력이 있거나 분석 가치가 있는 기사인지 판정하세요.
+반드시 마크다운 코드 블록 등이 없는 순수한 하나의 JSON 객체만 출력하십시오."""
+
+MULTI_VIEW_SYSTEM_PROMPT = """당신은 한국 주식시장 뉴스를 다중 뷰(View)·다중 축(Axis) 기반 HTML 대시보드용 JSON으로 변환하는 분석기입니다.
+제공된 뉴스만 근거로 작성하고, 입력에 없는 수치·종목·원인·감성 판단을 지어내지 마세요.
+반드시 마크다운 포맷이 배제된 순수한 JSON 객체만 출력하십시오."""
+
+DEFAULT_MULTI_VIEW_DATA = {
+    "generated_at": "",
+    "market_sentiment": "neutral",
+    "sentiment_reason": "",
+    "market_headline": "",
+    "one_line_summary": "",
+    "default_view": "executive",
+    "available_views": ["executive", "flow_radar", "policy_rate", "earnings_watch"],
+    "views": {
+        "executive": {"title": "종합 브리핑", "lead": "", "focus_axis": "all"},
+        "flow_radar": {"title": "수급·외국인/기관 뷰", "lead": "", "focus_axis": "supply_flow"},
+        "policy_rate": {"title": "정책·금리·거시 뷰", "lead": "", "focus_axis": "policy_rates"},
+        "earnings_watch": {"title": "실적·업황 모멘텀 뷰", "lead": "", "focus_axis": "earnings"},
+    },
+    "top_themes": [],
+    "flows": {
+        "sentiment": "neutral",
+        "market_supply": "",
+        "foreign": "",
+        "institution": "",
+        "supply_takeaway": "",
+    },
+    "policy_and_rates": {
+        "sentiment": "neutral",
+        "rates_and_fx": "",
+        "policy_and_industry": "",
+    },
+    "earnings_momentum": {
+        "sentiment": "neutral",
+        "highlights": "",
+    },
+    "checkpoints": [],
+}
+
+# =========================
+# 2. 크롤링 및 파싱 유틸리티 (Forbidden 우회 보완)
+# =========================
+def clean_html_text(raw: str | None) -> str:
+    if not raw:
+        return ""
+    no_tags = re.sub(r"<[^>]+>", " ", raw)
+    unescaped = html.unescape(no_tags)
+    return re.sub(r"\s+", " ", unescaped).strip()
+
+def fetch_rss_xml(url: str, timeout: int = 12) -> str:
+    req = urllib.request.Request(url, headers=BROWSER_HEADERS)
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as response:
+            return response.read().decode("utf-8", errors="ignore")
+    except urllib.error.HTTPError as e:
+        if e.code in (403, 401):
+            alternative_headers = {
+                "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+                "Accept": "application/rss+xml, application/xml, text/xml, */*"
+            }
+            req_alt = urllib.request.Request(url, headers=alternative_headers)
+            with urllib.request.urlopen(req_alt, timeout=timeout) as response:
+                return response.read().decode("utf-8", errors="ignore")
+        raise e
+
+def parse_rss_candidates(xml_text: str, source_name: str, limit: int = 3) -> list[dict]:
+    items = []
+    try:
+        root = ET.fromstring(xml_text)
+    except ET.ParseError:
+        return items
+
+    candidates = root.findall(".//item")
+    if not candidates:
+        candidates = root.findall(".//{http://www.w3.org/2005/Atom}entry")
+
+    for node in candidates[:limit]:
+        title = clean_html_text(
+            node.findtext("title") or node.findtext("{http://www.w3.org/2005/Atom}title")
+        )
+        link = clean_html_text(
+            node.findtext("link") or node.findtext("{http://www.w3.org/2005/Atom}link")
+        )
+        if not link:
+            link_el = node.find("{http://www.w3.org/2005/Atom}link")
+            if link_el is not None:
+                link = clean_html_text(link_el.attrib.get("href", ""))
+
+        summary = clean_html_text(
+            node.findtext("description")
+            or node.findtext("summary")
+            or node.findtext("{http://www.w3.org/2005/Atom}summary")
+        )
+        if title or link:
+            items.append({
+                "source": source_name,
+                "title": title or "(제목 없음)",
+                "link": link,
+                "rss_summary": summary,
+            })
+    return items
+
+def fetch_rss_candidates(feeds: list[dict], per_feed: int = 3) -> list[dict]:
+    candidates = []
+    seen_links = set()
+    seen_titles = set()
+
+    for feed in feeds:
+        src = feed["source"]
+        url = feed["url"]
+        try:
+            xml_text = fetch_rss_xml(url, timeout=12)
+            parsed = parse_rss_candidates(xml_text, src, limit=per_feed)
+        except Exception as exc:
+            print(f"[RSS 수집 실패] {src}: {exc}")
+            continue
+
+        for item in parsed:
+            link = item["link"]
+            title = item["title"]
+            if (link and link in seen_links) or (title and title in seen_titles):
+                continue
+            if link:
+                seen_links.add(link)
+            if title:
+                seen_titles.add(title)
+            candidates.append(item)
+    return candidates
+
+# === FROM CELL 6 ===
+
+# =========================================
+# 3. LLM 데이터 정규화 및 선행 필터 구조 빌더
+# =========================================
+import json
+import re
+
+def normalize_sentiment(value: str | None) -> str:
+    if not value:
+        return "neutral"
+    v = str(value).strip().lower()
+    if v in VALID_SENTIMENTS:
+        return v
+    if any(k in v for k in ("bull", "pos", "호재", "긍정", "매수", "상승")):
+        return "bullish"
+    if any(k in v for k in ("bear", "neg", "악재", "부정", "매도", "하락", "우려")):
+        return "bearish"
+    if any(k in v for k in ("mix", "혼조", "엇갈", "양면")):
+        return "mixed"
+    return "neutral"
+
+def normalize_axis(value: str | None) -> str:
+    if not value:
+        return "sector_theme"
+    v = str(value).strip().lower()
+    if v in VALID_AXES:
+        return v
+    if any(k in v for k in ("flow", "supply", "foreign", "inst", "수급", "외국인", "기관")):
+        return "supply_flow"
+    if any(k in v for k in ("policy", "rate", "fx", "macro", "정책", "금리", "환율", "거시", "한은")):
+        return "policy_rates"
+    if any(k in v for k in ("earn", "profit", "order", "실적", "영업이익", "수주", "가이던스")):
+        return "earnings"
+    return "sector_theme"
+
+def normalize_horizon(value: str | None) -> str:
+    if not value:
+        return "swing"
+    v = str(value).strip().lower()
+    if v in VALID_HORIZONS:
+        return v
+    if any(k in v for k in ("intra", "day", "단기", "장중", "당일")):
+        return "intraday"
+    if any(k in v for k in ("struct", "long", "구조", "중장기", "정책")):
+        return "structural"
+    return "swing"
+
+def normalize_actors(values) -> list[str]:
+    if not isinstance(values, list):
+        return []
+    result = []
+    for item in values:
+        s = str(item).strip().lower()
+        mapped = None
+        if s in VALID_ACTORS:
+            mapped = s
+        elif any(k in s for k in ("foreign", "외국인")):
+            mapped = "foreign"
+        elif any(k in s for k in ("inst", "기관", "연기금", "투신")):
+            mapped = "institution"
+        elif any(k in s for k in ("retail", "개인")):
+            mapped = "retail"
+        elif any(k in s for k in ("policy", "gov", "bok", "정부", "당국", "한은", "정책")):
+            mapped = "policy_maker"
+        elif any(k in s for k in ("corp", "company", "기업", "실적")):
+            mapped = "corporate"
+        if mapped and mapped not in result:
+            result.append(mapped)
+    return result
+
+def build_filter_prompt(candidate: dict) -> str:
+    source = candidate.get("source", "출처미상")
+    title = candidate.get("title", "")
+    summary = (candidate.get("rss_summary") or "")[:600]
+    return f"""다음 기사의 제목과 요약문만 보고, 증시·수급·정책·금리·거시·산업·실적 분석에 의미 있는지 판정해 JSON만 출력하세요.
+
+[통과(keep=true)]
+- 증시 수급동향, 기관/외국인 매매, 기준금리/환율 변동, 통화 재정 정책, 매크로 지표
+- 주요 산업 트렌드, 기업 분기 실적 및 가이던스, 신규 대규모 수주, 투자 및 설비증설, 인수합병, 규제 및 공급망 이슈
+
+[탈락(keep=false)]
+- 인사 동정, 단순 부고, 시상식, 이벤트 안내, 시장 영향이 미미한 통상적 홍보 단신
+
+[출력 JSON 형식]
+{{
+  "keep": true,
+  "score": 0.0,
+  "axis": "supply_flow|policy_rates|earnings|sector_theme|none",
+  "reason": "판정 이유 15자 내외"
+}}
+
+[기사 정보]
+출처: {source}
+제목: {title}
+요약문: {summary}
+"""
+
+def parse_filter_result(raw_text: str) -> dict:
+    cleaned = raw_text.strip()
+    cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\s*```$", "", cleaned)
+    match = re.search(r"\{.*\}", cleaned, flags=re.DOTALL)
+    json_str = match.group(0) if match else cleaned
+    try:
+        data = json.loads(json_str)
+    except Exception:
+        data = {}
+
+    keep = bool(data.get("keep", False))
+    try:
+        score = float(data.get("score", 0.6 if keep else 0.2))
+    except (TypeError, ValueError):
+        score = 0.6 if keep else 0.2
+    score = max(0.0, min(1.0, score))
+    return {
+        "keep": keep,
+        "score": round(score, 2),
+        "axis": str(data.get("axis") or "none"),
+        "reason": str(data.get("reason") or ""),
+    }
+
+def parse_multiview_json(raw_text: str, ts: str) -> dict:
+    cleaned = raw_text.strip()
+    cleaned = re.sub(r"^```(?:json)?\s*", "", cleaned, flags=re.IGNORECASE)
+    cleaned = re.sub(r"\s*```$", "", cleaned)
+    match = re.search(r"\{.*\}", cleaned, flags=re.DOTALL)
+    json_str = match.group(0) if match else cleaned
+    try:
+        parsed = json.loads(json_str)
+    except Exception as e:
+        print(f"⚠️ JSON 파싱 실패 ({e}). 기본 구조를 복원합니다.")
+        parsed = {}
+
+    merged = json.loads(json.dumps(DEFAULT_MULTI_VIEW_DATA))
+    merged["generated_at"] = ts
+    for k, v in parsed.items():
+        if k in merged:
+            if isinstance(merged[k], dict) and isinstance(v, dict):
+                for sub_k, sub_v in v.items():
+                    if sub_k in merged[k] and isinstance(merged[k][sub_k], dict) and isinstance(sub_v, dict):
+                        merged[k][sub_k].update(sub_v)
+                    else:
+                        merged[k][sub_k] = sub_v
+            else:
+                merged[k] = v
+
+    merged["market_sentiment"] = normalize_sentiment(merged.get("market_sentiment"))
+    for sec_key in ("flows", "policy_and_rates", "earnings_momentum"):
+        if isinstance(merged.get(sec_key), dict):
+            merged[sec_key]["sentiment"] = normalize_sentiment(merged[sec_key].get("sentiment"))
+
+    normalized_themes = []
+    if isinstance(merged.get("top_themes"), list):
+        for i, theme in enumerate(merged["top_themes"], start=1):
+            if not isinstance(theme, dict):
+                continue
+            axes = theme.get("axes") if isinstance(theme.get("axes"), dict) else {}
+            p_axis = normalize_axis(axes.get("primary_axis"))
+            sec_axes = [normalize_axis(a) for a in (axes.get("secondary_axes") or []) if normalize_axis(a) != p_axis]
+            normalized_themes.append({
+                "id": str(theme.get("id") or f"theme_{i}"),
+                "title": str(theme.get("title") or ""),
+                "sentiment": normalize_sentiment(theme.get("sentiment")),
+                "axes": {
+                    "primary_axis": p_axis,
+                    "secondary_axes": sec_axes,
+                    "horizon": normalize_horizon(axes.get("horizon")),
+                    "actors": normalize_actors(axes.get("actors")),
+                    "markets": [str(m) for m in (axes.get("markets") or []) if str(m).strip()],
+                    "sectors": [str(s) for s in (axes.get("sectors") or []) if str(s).strip()],
+                    "tickers": [str(t) for t in (axes.get("tickers") or []) if str(t).strip()],
+                },
+                "fact": str(theme.get("fact") or ""),
+                "insight": str(theme.get("insight") or ""),
+                "sources": [str(src) for src in (theme.get("sources") or []) if str(src).strip()],
+            })
+    merged["top_themes"] = normalized_themes
+
+    normalized_cps = []
+    if isinstance(merged.get("checkpoints"), list):
+        for cp in merged["checkpoints"]:
+            if isinstance(cp, dict):
+                normalized_cps.append({
+                    "text": str(cp.get("text") or ""),
+                    "axis": normalize_axis(cp.get("axis")),
+                    "horizon": normalize_horizon(cp.get("horizon")),
+                })
+            elif isinstance(cp, str) and cp.strip():
+                normalized_cps.append({
+                    "text": cp.strip(),
+                    "axis": "supply_flow",
+                    "horizon": "swing",
+                })
+    merged["checkpoints"] = normalized_cps
+    return merged
+
+# === FROM CELL 7 ===
+
+# =========================================
+# 4. 2단계 이중 추론 엔진 (로컬 DeepSeek-R1 연동)
+# =========================================
+import json
+import urllib.request
+import re
+
+def load_local_llm(model_path="/content/DeepSeek-R1-Distill-Qwen-7B-Q4_K_M.gguf", context_size=16384):
+    import os
+    if not os.path.exists(model_path):
+        model_path = "DeepSeek-R1-Distill-Qwen-7B-Q4_K_M.gguf"
+    if not os.path.exists(model_path):
+        return None
+
+    if 'llm' in globals():
+        instance = globals()['llm']
+        try:
+            if instance.n_ctx() < context_size:
+                print(f"    🔄 로컬 LLM 컨텍스트 크기를 {context_size}로 확장하여 재설정합니다.")
+                from llama_cpp import Llama
+                instance = Llama(model_path=model_path, n_ctx=context_size, n_gpu_layers=-1, verbose=False)
+                globals()['llm'] = instance
+            return instance
+        except AttributeError:
+            pass
+
+    from llama_cpp import Llama
+    print(f"    🔄 로컬 LLM 엔진을 활성화합니다 (n_ctx={context_size})...")
+    instance = Llama(model_path=model_path, n_ctx=context_size, n_gpu_layers=-1, verbose=False)
+    globals()['llm'] = instance
+    return instance
+
+def prefilter_candidates(candidates: list[dict], min_score: float = 0.5, max_kept: int = 12) -> tuple[list[dict], list[dict]]:
+
+    kept = []
+    rejected = []
+    has_remote = bool((os.environ.get("LLM_API_KEY") or os.environ.get("GROQ_API_KEY") or "").strip())
+    local_llm = None if has_remote else load_local_llm(context_size=8192)
+
+    for i, cand in enumerate(candidates):
+        if len(kept) >= max_kept:
+            rejected.append({**cand, "prefilter": {"keep": False, "score": 0.0, "axis": "none", "reason": "상한 초과"}})
+            continue
+
+        prompt_content = build_filter_prompt(cand)
+        verdict_raw = ""
+
+        # 0안: 원격 LLM API (Groq / OpenAI 호환)
+        if has_remote:
+            verdict_raw = call_remote_llm(FILTER_SYSTEM_PROMPT, prompt_content, max_tokens=180, temperature=0.0)
+
+        # 1안: 백그라운드 API 서버 호환 시도
+        api_url = "http://localhost:8000/v1/generate"
+        payload = json.dumps({
+            "prompt": f"{FILTER_SYSTEM_PROMPT}\n\n{prompt_content}",
+            "max_tokens": 150,
+            "temperature": 0.0
+        }).encode('utf-8')
+        try:
+            req = urllib.request.Request(api_url, data=payload, headers={'Content-Type': 'application/json'})
+            with urllib.request.urlopen(req, timeout=5) as resp:
+                res_data = json.loads(resp.read().decode('utf-8'))
+                verdict_raw = res_data['text'].strip()
+        except Exception:
+            pass
+
+        # 2안: 로컬 GGUF 추론
+        if not verdict_raw and local_llm:
+            formatted_prompt = f"<｜User｜>{FILTER_SYSTEM_PROMPT}\n\n{prompt_content}<｜Assistant｜>"
+            response = local_llm(
+                formatted_prompt,
+                max_tokens=150,
+                temperature=0.1,
+                stop=["<｜User｜>", "<｜Assistant｜>"],
+                echo=False
+            )
+            verdict_raw = response['choices'][0]['text'].strip()
+            if "</think>" in verdict_raw:
+                verdict_raw = verdict_raw.split("</think>")[-1].strip()
+
+        if verdict_raw:
+            verdict = parse_filter_result(verdict_raw)
+        else:
+            # 기본값 우회 완화
+            verdict = {"keep": True, "score": 0.6, "axis": "sector_theme", "reason": "기본 매칭(폴백)"}
+
+        enriched = {**cand, "prefilter": verdict}
+        # 점수 기준이 지나치게 수동 판정 시 누락되는 경우를 방지하기 위해 느슨하게 적용
+        if (verdict["keep"] and verdict["score"] >= min_score) or verdict["score"] >= 0.4:
+            kept.append(enriched)
+        else:
+            rejected.append(enriched)
+
+    # 만약 통과된 기사가 하나도 없다면, 상위 3개를 강제로 패스시킵니다 (시스템 백다운 방지)
+    if not kept and candidates:
+        print("    ⚠️ 필터링 기준 미달로 모든 기사가 탈락하여 완화 로직(상위 3개 자동 구제)을 실행합니다.")
+        sorted_candidates = sorted(rejected, key=lambda x: x.get("prefilter", {}).get("score", 0), reverse=True)
+        kept = sorted_candidates[:3]
+        rejected = sorted_candidates[3:]
+        for item in kept:
+            item["prefilter"]["keep"] = True
+            item["prefilter"]["score"] = max(0.5, item["prefilter"].get("score", 0.5))
+
+    return kept, rejected
+
+def enrich_with_trafilatura(passed_articles: list[dict], max_body_chars: int = 1800) -> list[dict]:
+    import trafilatura
+    enriched_list = []
+    for art in passed_articles:
+        link = art.get("link", "")
+        body_text = art.get("rss_summary", "")
+        extracted_ok = False
+        if link:
+            try:
+                downloaded = trafilatura.fetch_url(link)
+                if downloaded:
+                    extracted = trafilatura.extract(downloaded, include_comments=False, include_tables=True, favor_recall=True)
+                    if extracted and len(extracted.strip()) > 80:
+                        body_text = re.sub(r"\n{3,}", "\n\n", extracted.strip())
+                        extracted_ok = True
+            except Exception:
+                pass
+        if len(body_text) > max_body_chars:
+            body_text = body_text[:max_body_chars] + " ..."
+
+        enriched_list.append({
+            "source": art.get("source", "출처미상"),
+            "title": art.get("title", "(제목 없음)"),
+            "link": link,
+            "content": body_text,
+            "body_extracted": extracted_ok,
+            "prefilter": art.get("prefilter", {})
+        })
+    return enriched_list
+
+def generate_multiview_json_local(articles: list[dict], ts: str) -> dict:
+
+    shortened_articles = []
+    for art in articles:
+        content = art.get("content", "")
+        if len(content) > 700:
+            content = content[:700] + " ... (본문 축소)"
+        shortened_articles.append({
+            "source": art.get("source", ""),
+            "title": art.get("title", ""),
+            "content": content
+        })
+
+    full_prompt = build_prompt(shortened_articles, ts)
+    json_raw = call_remote_llm(MULTI_VIEW_SYSTEM_PROMPT, full_prompt, max_tokens=2400, temperature=0.1)
+
+    api_url = "http://localhost:8000/v1/generate"
+    payload = json.dumps({
+        "prompt": f"{MULTI_VIEW_SYSTEM_PROMPT}\n\n{full_prompt}",
+        "max_tokens": 1800,
+        "temperature": 0.1
+    }).encode('utf-8')
+    try:
+        req = urllib.request.Request(api_url, data=payload, headers={'Content-Type': 'application/json'})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            res_data = json.loads(resp.read().decode('utf-8'))
+            json_raw = res_data['text'].strip()
+    except Exception:
+        pass
+
+    if not json_raw:
+        local_llm = load_local_llm(context_size=16384)
+        if local_llm:
+            formatted_prompt = f"<｜User｜>{MULTI_VIEW_SYSTEM_PROMPT}\n\n{full_prompt}<｜Assistant｜>"
+            response = local_llm(
+                formatted_prompt,
+                max_tokens=1800,
+                temperature=0.1,
+                stop=["<｜User｜>", "<｜Assistant｜>"],
+                echo=False
+            )
+            json_raw = response['choices'][0]['text'].strip()
+            if "</think>" in json_raw:
+                json_raw = json_raw.split("</think>")[-1].strip()
+        else:
+            print("    ⚠️ 원격/로컬 LLM을 모두 사용할 수 없어 RSS 기사 기반 폴백 대시보드를 생성합니다.")
+            fallback = parse_multiview_json("", ts)
+            fallback["market_headline"] = articles[0]["title"] if articles else "시장 브리핑"
+            fallback["one_line_summary"] = f"총 {len(articles)}건의 경제 뉴스/첨부자료를 수집해 정리했습니다."
+            return fallback
+
+    return parse_multiview_json(json_raw, ts)
+
+# === FROM CELL 8 ===
+
+# =========================================
+# 5. 프롬프트 정의 및 이중 필터링 HTML 대시보드 빌더
+# =========================================
+import json
+
+def build_prompt(articles: list[dict], ts: str) -> str:
+    blocks = []
+    for i, art in enumerate(articles, start=1):
+        blocks.append(f"[{i}] ({art['source']}) {art['title']}\n{art['content']}")
+    news_text = "\n\n".join(blocks)
+    return f"""아래 국내 시장·경제 뉴스를 분석해 센티 태그와 뷰·축 메타데이터가 포함된 HTML 대시보드용 JSON만 출력하세요.
+기준 시각("generated_at"): "{ts}"
+
+[허용 코드값]
+- sentiment: "bullish" | "bearish" | "neutral" | "mixed"
+- primary_axis / secondary_axes / axis: "supply_flow" | "policy_rates" | "earnings" | "sector_theme"
+- horizon: "intraday" | "swing" | "structural"
+- actors: "foreign" | "institution" | "retail" | "policy_maker" | "corporate"
+
+[출력 JSON 스키마]
+{{
+  "generated_at": "{ts}",
+  "market_sentiment": "bullish|bearish|neutral|mixed",
+  "sentiment_reason": "전체 센티 판단 근거 1문장",
+  "market_headline": "시장 핵심 헤드라인 1문장",
+  "one_line_summary": "전체 요약 1문장",
+  "default_view": "executive",
+  "available_views": ["executive", "flow_radar", "policy_rate", "earnings_watch"],
+  "views": {{
+    "executive": {{"title": "종합 브리핑", "lead": "전체 시장 관점 요약 1문장", "focus_axis": "all"}},
+    "flow_radar": {{"title": "수급·외국인/기관 뷰", "lead": "수급·외국인·기관 관점 요약 1문장", "focus_axis": "supply_flow"}},
+    "policy_rate": {{"title": "정책·금리·거시 뷰", "lead": "금리·환율·정책 관점 요약 1문장", "focus_axis": "policy_rates"}},
+    "earnings_watch": {{"title": "실적·업황 모멘텀 뷰", "lead": "실적·수주·업황 관점 요약 1문장", "focus_axis": "earnings"}}
+  }},
+  "top_themes": [
+    {{
+      "id": "theme_1",
+      "title": "테마명",
+      "sentiment": "bullish|bearish|neutral|mixed",
+      "axes": {{
+        "primary_axis": "supply_flow|policy_rates|earnings|sector_theme",
+        "secondary_axes": ["sector_theme"],
+        "horizon": "intraday|swing|structural",
+        "actors": ["foreign"],
+        "markets": ["KOSPI"],
+        "sectors": ["반도체"],
+        "tickers": []
+      }},
+      "fact": "핵심 사실 1문장",
+      "insight": "증시 수급·업종·주가 함의 1문장",
+      "sources": ["언론사명"]
+    }}
+  ],
+  "flows": {{
+    "sentiment": "bullish|bearish|neutral|mixed",
+    "market_supply": "증시 수급 및 지수·업종 쏠림 요약",
+    "foreign": "외국인 매수/매도 및 대상 업종·환율 연계",
+    "institution": "기관 매매 동향 및 특징",
+    "supply_takeaway": "수급 시사점 1문장"
+  }},
+  "policy_and_rates": {{
+    "sentiment": "bullish|bearish|neutral|mixed",
+    "rates_and_fx": "기준금리·채권금리·환율 동향",
+    "policy_and_industry": "정부 정책·규제·산업 지원 이슈"
+  }},
+  "earnings_momentum": {{
+    "sentiment": "bullish|bearish|neutral|mixed",
+    "highlights": "실적 발표·수주·업황 모멘텀 요약"
+  }},
+  "checkpoints": [
+    {{
+      "text": "확인할 지표·일정·리스크 1줄",
+      "axis": "supply_flow|policy_rates|earnings|sector_theme",
+      "horizon": "intraday|swing|structural"
+    }}
+  ]
+}}
+
+[뉴스 목록]
+{news_text}
+"""
+
+def build_html_dashboard(data: dict, kept_articles: list[dict], rejected_articles: list[dict]) -> str:
+    safe_json = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
+    safe_kept = json.dumps(kept_articles, ensure_ascii=False).replace("</", "<\\/")
+    safe_rejected = json.dumps(rejected_articles, ensure_ascii=False).replace("</", "<\\/")
+
+    return f"""<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>국내 시장·경제 다중 뷰 브리핑</title>
+<style>
+  :root {{
+    --bg: #0f172a; --panel: #1e293b; --panel-2: #162033;
+    --text: #f1f5f9; --muted: #94a3b8; --border: #334155; --accent: #38bdf8;
+  }}
+  * {{ box-sizing: border-box; }}
+  body {{
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }}
+  .wrap {{ max-width: 1180px; margin: 0 auto; padding: 24px 16px 48px; }}
+  .hero, .card {{ background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }}
+  .badge {{ display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }}
+  .s-bullish {{ background: rgba(22,163,74,.18); color: #4ade80; }}
+  .s-bearish {{ background: rgba(220,38,38,.18); color: #f87171; }}
+  .s-mixed   {{ background: rgba(217,119,6,.18); color: #fbbf24; }}
+  .s-neutral {{ background: rgba(100,116,139,.2); color: #cbd5e1; }}
+  .tabs {{ display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }}
+  .tab-btn {{ background: var(--panel); color: var(--text); border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; }}
+  .tab-btn.active {{ background: var(--accent); color: #082f49; border-color: var(--accent); }}
+  .filters {{ display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 16px; font-size: 12px; }}
+  select, .chip {{ background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 12px; }}
+  .grid-2 {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }}
+  .tag {{ display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 6px; background: rgba(148,163,184,.15); color: #e2e8f0; margin-right: 6px; margin-top: 4px; }}
+  .insight {{ margin-top: 8px; padding-left: 10px; border-left: 3px solid var(--accent); color: #e2e8f0; font-size: 13px; }}
+  .muted {{ color: var(--muted); font-size: 12px; }}
+  a {{ color: var(--accent); text-decoration: none; }}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+       <h2>이중 필터 기반 다중 뷰 대시보드</h2>
+       <span id="market-sentiment-badge" class="badge s-neutral">NEUTRAL</span>
+    </div>
+    <p id="market-headline" style="font-size:18px; font-weight:bold; margin:10px 0;"></p>
+    <p id="one-line-summary" style="color:var(--muted);"></p>
+  </section>
+  <nav class="tabs" id="view-tabs"></nav>
+  <section class="grid-2" id="themes-container"></section>
+</div>
+<script id="briefing-json" type="application/json">{safe_json}</script>
+<script>
+  const data = JSON.parse(document.getElementById("briefing-json").textContent);
+  document.getElementById("market-headline").textContent = data.market_headline || "대시보드 준비 완료";
+  document.getElementById("one-line-summary").textContent = data.one_line_summary || "데이터 분석 대기 중";
+  const badge = document.getElementById("market-sentiment-badge");
+  badge.className = "badge s-" + (data.market_sentiment || "neutral");
+  badge.textContent = (data.market_sentiment || "neutral").toUpperCase();
+</script>
+</body>
+</html>"""
+
+# =========================================
+# 6. 원격 LLM(Groq/OpenAI 호환) + 첨부파일 입출력 + 액션러너 엔트리포인트
+# =========================================
+import requests
+
+def call_remote_llm(system_prompt: str, user_prompt: str, max_tokens: int = 1800, temperature: float = 0.1) -> str:
+    api_key = os.environ.get("LLM_API_KEY") or os.environ.get("GROQ_API_KEY") or ""
+    if not api_key.strip():
+        return ""
+    api_url = os.environ.get("LLM_API_URL", "https://api.groq.com/openai/v1/chat/completions").strip()
+    model = os.environ.get("LLM_MODEL", "llama-3.3-70b-versatile").strip()
+    headers = {
+        "Authorization": f"Bearer {api_key.strip()}",
+        "Content-Type": "application/json",
+    }
+    body = {
+        "model": model,
+        "messages": [
+            {"role": "system", "content": system_prompt},
+            {"role": "user", "content": user_prompt},
+        ],
+        "temperature": temperature,
+        "max_tokens": max_tokens,
+        "response_format": {"type": "json_object"},
+    }
+    try:
+        resp = requests.post(api_url, headers=headers, json=body, timeout=60)
+        if resp.status_code == 400 and "response_format" in resp.text:
+            body.pop("response_format", None)
+            resp = requests.post(api_url, headers=headers, json=body, timeout=60)
+        resp.raise_for_status()
+        text = resp.json()["choices"][0]["message"]["content"].strip()
+        if "</think>" in text:
+            text = text.split("</think>")[-1].strip()
+        return text
+    except Exception as e:
+        print(f"    ⚠️ 원격 LLM 호출 실패({model}): {e}")
+        return ""
+
+
+def _extract_file_text(path: Path, max_chars: int = 4000) -> str:
+    suf = path.suffix.lower()
+    if suf == ".pdf":
+        from pypdf import PdfReader
+        reader = PdfReader(str(path))
+        pages = [p.extract_text() or "" for p in reader.pages[:15]]
+        return "\n".join(pages).strip()[:max_chars]
+    raw = path.read_text(encoding="utf-8", errors="replace")
+    if suf in (".html", ".htm"):
+        extracted = trafilatura.extract(raw, include_comments=False, include_tables=True) or ""
+        return (extracted or clean_html_text(raw))[:max_chars]
+    return raw.strip()[:max_chars]
+
+
+def load_attachments(max_chars: int = 4000) -> list[dict]:
+    items = []
+    raw_paths = os.environ.get("ATTACH_PATHS", "").replace("\n", ",")
+    for p_str in [x.strip() for x in raw_paths.split(",") if x.strip()]:
+        p = Path(p_str)
+        if not p.exists() or not p.is_file():
+            print(f"    ⚠️ 첨부파일 경로 없음: {p}")
+            continue
+        try:
+            text = _extract_file_text(p, max_chars=max_chars)
+            if text:
+                items.append({
+                    "source": "첨부파일",
+                    "title": f"[첨부] {p.name}",
+                    "link": "",
+                    "content": text,
+                    "rss_summary": text[:300],
+                    "body_extracted": True,
+                    "is_attachment": True,
+                    "prefilter": {"keep": True, "score": 1.0, "axis": "sector_theme", "reason": "사용자 첨부파일"},
+                })
+        except Exception as e:
+            print(f"    ⚠️ 첨부파일 읽기 실패({p.name}): {e}")
+
+    raw_urls = os.environ.get("ATTACH_URLS", "").replace("\n", ",")
+    for u in [x.strip() for x in raw_urls.split(",") if x.strip()]:
+        try:
+            downloaded = trafilatura.fetch_url(u)
+            text = trafilatura.extract(downloaded, include_comments=False, include_tables=True) if downloaded else ""
+            if not text:
+                r = requests.get(u, headers=BROWSER_HEADERS, timeout=15)
+                r.raise_for_status()
+                text = clean_html_text(r.text)
+            if text:
+                items.append({
+                    "source": "첨부URL",
+                    "title": f"[첨부URL] {u[:80]}",
+                    "link": u,
+                    "content": text[:max_chars],
+                    "rss_summary": text[:300],
+                    "body_extracted": True,
+                    "is_attachment": True,
+                    "prefilter": {"keep": True, "score": 1.0, "axis": "sector_theme", "reason": "사용자 첨부URL"},
+                })
+        except Exception as e:
+            print(f"    ⚠️ 첨부URL 읽기 실패({u}): {e}")
+    return items
+
+
+def send_telegram_attachments(briefing_data: dict, html_path: Path, json_path: Path) -> bool:
+    if os.environ.get("SEND_TELEGRAM", "0") not in ("1", "true", "TRUE", "yes"):
+        return False
+    token = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+    chat_id = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
+    if not token or not chat_id:
+        print("    ⚠️ TELEGRAM_BOT_TOKEN 또는 TELEGRAM_CHAT_ID가 없어 첨부 전송을 건너뜁니다.")
+        return False
+
+    sentiment = str(briefing_data.get("market_sentiment", "neutral")).upper()
+    headline = briefing_data.get("market_headline", "국내 시장 브리핑")
+    summary = briefing_data.get("one_line_summary", "")
+    snap_url = os.environ.get("SNAPSHOT_URL", "https://junghh21.github.io/SNAPSHOT/")
+    caption = (
+        f"📊 [Market Briefing] {briefing_data.get('generated_at', '')}\n"
+        f"• 센티: {sentiment}\n"
+        f"• {headline}\n"
+        f"{summary}\n"
+        f"🔗 Snapshot: {snap_url}"
+    )[:1000]
+
+    url = f"https://api.telegram.org/bot{token}/sendDocument"
+    ok = True
+    files_to_send = [html_path]
+    if os.environ.get("ATTACH_JSON", "0") in ("1", "true", "TRUE", "yes"):
+        files_to_send.append(json_path)
+
+    for idx, fpath in enumerate(files_to_send):
+        if not fpath.exists():
+            continue
+        with open(fpath, "rb") as fh:
+            data = {"chat_id": chat_id}
+            if idx == 0:
+                data["caption"] = caption
+            resp = requests.post(url, data=data, files={"document": (fpath.name, fh)}, timeout=30)
+            if not resp.ok:
+                print(f"    ⚠️ Telegram sendDocument 실패({fpath.name}): {resp.status_code} {resp.text[:200]}")
+                ok = False
+            else:
+                print(f"✓ Telegram 첨부파일 전송 완료: {fpath.name}")
+    return ok
+
+
+def inject_snapshot_top(index_path: Path, data: dict, briefing_rel_url: str = "./briefing/market_briefing.html") -> bool:
+    if not index_path.exists():
+        print(f"    ⚠️ 스냅샷 index.html 없음 (건너뜀): {index_path}")
+        return False
+    raw = index_path.read_text(encoding="utf-8", errors="replace")
+    start_m = "<!-- MARKET_BRIEFING_TOP_START -->"
+    end_m = "<!-- MARKET_BRIEFING_TOP_END -->"
+
+    sent = str(data.get("market_sentiment", "neutral")).lower()
+    badge_bg = {"bullish": "#163b2d", "bearish": "#3b1822", "mixed": "#3b3016"}.get(sent, "#1a2533")
+    badge_fg = {"bullish": "#37d39a", "bearish": "#ff6b81", "mixed": "#f5b942"}.get(sent, "#8aa0b6")
+
+    themes = [t.get("name", "") for t in (data.get("top_themes") or [])[:4] if isinstance(t, dict) and t.get("name")]
+    themes_html = "".join(
+        f'<span style="background:#16202e;border:1px solid #27374a;border-radius:999px;padding:3px 10px;font-size:12px;color:#cfe0f0;">#{html.escape(t)}</span>'
+        for t in themes
+    )
+    cps = [c.get("text", "") for c in (data.get("checkpoints") or [])[:3] if isinstance(c, dict) and c.get("text")]
+    cps_html = "".join(f'<li style="margin:3px 0;color:#c2d1e0;font-size:13px;">{html.escape(c)}</li>' for c in cps)
+
+    block = f"""{start_m}
+<section class="cat" id="news-briefing-top" style="margin:0 0 28px;">
+  <h2>
+    <span class="dot"></span>
+    <span>NEWS BRIEFING</span>
+    <span class="count">{html.escape(str(data.get("generated_at", "")))}</span>
+    <span style="margin-left:auto;display:flex;align-items:center;gap:8px;">
+      <span style="background:{badge_bg};color:{badge_fg};border:1px solid #27374a;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700;letter-spacing:.4px;">{html.escape(sent.upper())}</span>
+      <a href="{html.escape(briefing_rel_url)}" style="text-decoration:none;background:#16202e;color:#3aa0ff;border:1px solid #27374a;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:600;">상세 대시보드 ↗</a>
+    </span>
+  </h2>
+  <div style="background:#121a26;border:1px solid #1f2b3a;border-radius:14px;padding:16px 18px;box-shadow:0 8px 30px rgba(0,0,0,.35);">
+    <div style="font-size:16px;font-weight:700;color:#e6edf3;margin-bottom:6px;">{html.escape(str(data.get("market_headline", "")))}</div>
+    <div style="font-size:14px;color:#9fb2c7;margin-bottom:10px;">{html.escape(str(data.get("one_line_summary", "")))}</div>
+    {f'<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">{themes_html}</div>' if themes_html else ''}
+    {f'<ul style="margin:6px 0 0 18px;padding:0;">{cps_html}</ul>' if cps_html else ''}
+  </div>
+</section>
+{end_m}"""
+
+    if start_m in raw and end_m in raw:
+        updated = re.sub(re.escape(start_m) + r"[\s\S]*?" + re.escape(end_m), lambda _: block, raw, count=1)
+    elif "<main>" in raw:
+        updated = raw.replace("<main>", "<main>\n" + block, 1)
+    elif "<body" in raw:
+        updated = re.sub(r"(<body[^>]*>)", lambda m: m.group(1) + "\n" + block, raw, count=1)
+    else:
+        updated = block + "\n" + raw
+
+    index_path.write_text(updated, encoding="utf-8")
+    print(f"✓ 스냅샷 상단 뉴스 요약 반영 완료: {index_path}")
+    return True
+
+
+def main():
+    ts = datetime.now().strftime("%Y-%m-%d %H:%M")
+    print(f"[{ts}] ⏳ 1단계: 국내 주식시장 RSS + 첨부파일 수집 시작...")
+    attachments = load_attachments(max_chars=MAX_BODY_CHARS)
+    if attachments:
+        print(f"✓ 첨부파일/URL {len(attachments)}건 로드 완료")
+
+    candidates = fetch_rss_candidates(RSS_FEEDS, per_feed=ITEMS_PER_FEED)
+    print(f"✓ RSS 후보 기사 수집 완료: 총 {len(candidates)}개")
+
+    passed, rejected = prefilter_candidates(
+        candidates,
+        min_score=MIN_KEEP_SCORE,
+        max_kept=max(1, MAX_KEPT_ARTICLES - len(attachments)),
+    )
+    print(f"✓ 선행 필터 완료: 통과 {len(passed)}개 / 제외 {len(rejected)}개")
+
+    articles_with_body = attachments + enrich_with_trafilatura(passed, max_body_chars=MAX_BODY_CHARS)
+    if not articles_with_body:
+        raise RuntimeError("수집된 기사 및 첨부파일이 없습니다.")
+
+    briefing_data = generate_multiview_json_local(articles_with_body, ts)
+    briefing_data["snapshot_url"] = os.environ.get("SNAPSHOT_URL", "https://junghh21.github.io/SNAPSHOT/")
+    briefing_data["attachment_count"] = len(attachments)
+
+    OUTPUT_JSON_PATH.write_text(json.dumps(briefing_data, ensure_ascii=False, indent=2), encoding="utf-8")
+    html_doc = build_html_dashboard(briefing_data, articles_with_body, rejected)
+    OUTPUT_HTML_PATH.write_text(html_doc, encoding="utf-8")
+
+    print(f"✓ JSON 저장 완료: {OUTPUT_JSON_PATH.resolve()}")
+    print(f"✓ HTML 저장 완료: {OUTPUT_HTML_PATH.resolve()}")
+    snap_index = os.environ.get("SNAPSHOT_INDEX_HTML", "").strip()
+    if snap_index:
+        inject_snapshot_top(Path(snap_index), briefing_data)
+    send_telegram_attachments(briefing_data, OUTPUT_HTML_PATH, OUTPUT_JSON_PATH)
+
+
+if __name__ == "__main__":
+    main()
