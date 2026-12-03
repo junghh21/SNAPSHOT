@@ -36,6 +36,17 @@ RSS_FEEDS = [
     {"source": "Seeking Alpha Breaking", "url": "https://seekingalpha.com/market_currents.xml", "region": "us"},
     {"source": "Investing.com Stocks", "url": "https://www.investing.com/rss/news_25.rss", "region": "us"},
     {"source": "Nasdaq Stocks", "url": "https://www.nasdaq.com/feed/rssoutbound?category=Stocks", "region": "us"},
+    # 글로벌 에너지·원유·천연가스·LNG 뉴스 (10선)
+    {"source": "Oilprice.com", "url": "https://oilprice.com/rss/main", "region": "energy"},
+    {"source": "Oil & Gas Journal", "url": "https://www.ogj.com/__rss/website-scheduled-content.xml", "region": "energy"},
+    {"source": "RBN Energy", "url": "https://rbnenergy.com/rss.xml", "region": "energy"},
+    {"source": "U.S. EIA Today in Energy", "url": "https://www.eia.gov/rss/todayinenergy.xml", "region": "energy"},
+    {"source": "EIN Oil & Gas", "url": "https://oilandgas.einnews.com/all_rss", "region": "energy"},
+    {"source": "EC Energy", "url": "https://energy.ec.europa.eu/node/2/rss_en", "region": "energy"},
+    {"source": "EC Energy Publications", "url": "https://energy.ec.europa.eu/node/3/rss_en", "region": "energy"},
+    {"source": "European Gas Hub", "url": "https://europeangashub.com/category/lng/feed", "region": "energy"},
+    {"source": "LNG Industry", "url": "https://www.lngindustry.com/rss/lngindustry.xml", "region": "energy"},
+    {"source": "Natural Gas Intel", "url": "https://www.naturalgasintel.com/feed/", "region": "energy"},
 ]
 
 ITEMS_PER_FEED = 2          # RSS 피드당 수집 후보 수 (국내 10 + 미국 10 = 20개 피드)
@@ -180,6 +191,7 @@ def fetch_rss_candidates(feeds: list[dict], per_feed: int = 3) -> list[dict]:
             continue
 
         for item in parsed:
+            item["region"] = feed.get("region", "kr")
             link = item["link"]
             title = item["title"]
             if (link and link in seen_links) or (title and title in seen_titles):
@@ -439,13 +451,15 @@ def prefilter_candidates(candidates: list[dict], min_score: float = 0.5, max_kep
     filter_model = os.environ.get("FILTER_MODEL_PATH", "/models/qwen2.5-0.5b-instruct-q4_k_m.gguf")
     local_llm = None if has_remote else load_local_llm(filter_model if os.path.exists(filter_model) else None, context_size=2048)
 
-    kr_cands = [c for c in candidates if not any(u in str(c.get("link", "")) for u in ("cnbc.com", "dowjones.io", "marketwatch.com", "wsj.com", "bloomberg.com", "seekingalpha.com", "investing.com", "nasdaq.com"))]
-    us_cands = [c for c in candidates if c not in kr_cands]
+    kr_cands = [c for c in candidates if c.get("region", "kr") == "kr"]
+    us_cands = [c for c in candidates if c.get("region") == "us"]
+    en_cands = [c for c in candidates if c.get("region") == "energy"]
     interleaved = []
-    for k_i, u_i in zip(kr_cands, us_cands):
-        interleaved.extend([k_i, u_i])
-    interleaved.extend(kr_cands[len(us_cands):])
-    interleaved.extend(us_cands[len(kr_cands):])
+    max_len = max(len(kr_cands), len(us_cands), len(en_cands), 0)
+    for idx_r in range(max_len):
+        if idx_r < len(kr_cands): interleaved.append(kr_cands[idx_r])
+        if idx_r < len(us_cands): interleaved.append(us_cands[idx_r])
+        if idx_r < len(en_cands): interleaved.append(en_cands[idx_r])
 
     for i, cand in enumerate(interleaved):
         if len(kept) >= max_kept:
@@ -459,8 +473,8 @@ def prefilter_candidates(candidates: list[dict], min_score: float = 0.5, max_kep
         if has_remote:
             txt = f"{cand.get('title', '')} {cand.get('rss_summary', '')}"
             low_txt = txt.lower()
-            kr_hits = sum(1 for k in ("코스피", "코스닥", "증시", "주식", "외국인", "기관", "금리", "환율", "원/달러", "실적", "수출", "반도체", "연준", "한은", "수급", "채권", "매수", "매도") if k in txt)
-            us_hits = sum(1 for k in ("fed", "fomc", "cpi", "ppi", "payroll", "treasury", "yield", "nasdaq", "s&p", "dow", "earnings", "guidance", "inflation", "rate", "tariff", "rally", "selloff", "stock", "market", "bond", "dollar", "ai", "semiconductor") if k in low_txt)
+            kr_hits = sum(1 for k in ("코스피", "코스닥", "증시", "주식", "외국인", "기관", "금리", "환율", "원/달러", "실적", "수출", "반도체", "연준", "한은", "수급", "채권", "매수", "매도", "유가", "천연가스", "원유") if k in txt)
+            us_hits = sum(1 for k in ("fed", "fomc", "cpi", "ppi", "payroll", "treasury", "yield", "nasdaq", "s&p", "dow", "earnings", "guidance", "inflation", "rate", "tariff", "rally", "selloff", "stock", "market", "bond", "dollar", "ai", "semiconductor", "oil", "crude", "brent", "wti", "opec", "lng", "gas", "shale", "refinery", "pipeline", "energy", "eia", "storage") if k in low_txt)
             hits = kr_hits + us_hits
             score = min(1.0, 0.45 + hits * 0.12)
             verdict_raw = json.dumps({"keep": hits >= 1 or score >= min_score, "score": round(score, 2), "axis": "sector_theme", "reason": f"휴리스틱 매칭({hits})"}, ensure_ascii=False)
@@ -542,6 +556,7 @@ def enrich_with_trafilatura(passed_articles: list[dict], max_body_chars: int = 1
 
         enriched_list.append({
             "source": art.get("source", "출처미상"),
+            "region": art.get("region", "kr"),
             "title": art.get("title", "(제목 없음)"),
             "link": link,
             "content": body_text,
@@ -986,8 +1001,21 @@ def inject_snapshot_top(index_path: Path, data: dict, briefing_rel_url: str = ".
     if summary_items:
         cards = []
         for src, title, summ, link, s_tag in summary_items:
-            is_us = any(k in (src + " " + link).lower() for k in ("cnbc", "marketwatch", "wsj", "bloomberg", "seeking alpha", "investing.com", "nasdaq", "dowjones.io"))
-            reg_badge = '<span style="background:#19283a;color:#6eb6ff;border-radius:4px;padding:1px 5px;font-size:10px;font-weight:700;margin-right:4px;">US</span>' if is_us else '<span style="background:#172e28;color:#37d39a;border-radius:4px;padding:1px 5px;font-size:10px;font-weight:700;margin-right:4px;">KR</span>'
+            reg = str(art_map.get(title, {}).get("region", "")).lower()
+            low_sl = (src + " " + link).lower()
+            if not reg:
+                if any(k in low_sl for k in ("oilprice", "ogj.com", "rbnenergy", "eia.gov", "einnews", "energy.ec.europa", "europeangashub", "lngindustry", "naturalgasintel")):
+                    reg = "energy"
+                elif any(k in low_sl for k in ("cnbc", "marketwatch", "wsj", "bloomberg", "seekingalpha", "investing.com", "nasdaq", "dowjones.io")):
+                    reg = "us"
+                else:
+                    reg = "kr"
+            if reg == "energy":
+                reg_badge = '<span style="background:#332412;color:#f5b942;border-radius:4px;padding:1px 5px;font-size:10px;font-weight:700;margin-right:4px;">ENERGY</span>'
+            elif reg == "us":
+                reg_badge = '<span style="background:#19283a;color:#6eb6ff;border-radius:4px;padding:1px 5px;font-size:10px;font-weight:700;margin-right:4px;">US</span>'
+            else:
+                reg_badge = '<span style="background:#172e28;color:#37d39a;border-radius:4px;padding:1px 5px;font-size:10px;font-weight:700;margin-right:4px;">KR</span>'
             t_el = f'<a href="{html.escape(link)}" target="_blank" rel="noopener" style="color:#e6edf3;text-decoration:none;font-weight:600;font-size:13px;">{html.escape(title)}</a>' if link else f'<span style="color:#e6edf3;font-weight:600;font-size:13px;">{html.escape(title)}</span>'
             cards.append(
                 f'<div style="background:#0f1620;border:1px solid #1f2b3a;border-radius:10px;padding:10px 12px;">'
