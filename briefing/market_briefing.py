@@ -725,7 +725,7 @@ def call_remote_llm(system_prompt: str, user_prompt: str, max_tokens: int = 1800
     if not api_key.strip():
         return ""
     api_url = os.environ.get("LLM_API_URL", "https://api.groq.com/openai/v1/chat/completions").strip()
-    model = os.environ.get("LLM_MODEL", "llama-3.3-70b-versatile").strip()
+    model = os.environ.get("LLM_MODEL", "qwen3.8").strip()
     headers = {
         "Authorization": f"Bearer {api_key.strip()}",
         "Content-Type": "application/json",
@@ -745,7 +745,9 @@ def call_remote_llm(system_prompt: str, user_prompt: str, max_tokens: int = 1800
         if resp.status_code == 400 and "response_format" in resp.text:
             body.pop("response_format", None)
             resp = requests.post(api_url, headers=headers, json=body, timeout=60)
-        resp.raise_for_status()
+        if not resp.ok:
+            print(f"    ⚠️ 원격 LLM HTTP {resp.status_code} ({model}): {resp.text[:200]}")
+            return ""
         text = resp.json()["choices"][0]["message"]["content"].strip()
         if "</think>" in text:
             text = text.split("</think>")[-1].strip()
