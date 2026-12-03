@@ -14,19 +14,31 @@ import trafilatura
 # 1. 2단계 선행 필터형 대시보드 설정
 # =========================
 RSS_FEEDS = [
-    {"source": "연합뉴스 경제", "url": "https://www.yna.co.kr/rss/economy.xml"},
-    {"source": "연합뉴스 마켓+", "url": "https://www.yna.co.kr/rss/market.xml"},
-    {"source": "한국경제 증권", "url": "https://www.hankyung.com/feed/finance"},
-    {"source": "한국경제 경제", "url": "https://www.hankyung.com/feed/economy"},
-    {"source": "매일경제 이코노미", "url": "https://www.mk.co.kr/rss/50000001/"},
-    {"source": "서울경제 마켓시그널", "url": "https://m.sedaily.com/rss/market"},
-    {"source": "서울경제 금융", "url": "https://m.sedaily.com/rss/finance"},
-    {"source": "이데일리 주식/펀드", "url": "http://rss.edaily.co.kr/stock_news.xml"},
-    {"source": "이데일리 경제/정책", "url": "http://rss.edaily.co.kr/economy_news.xml"},
-    {"source": "파이낸셜뉴스 속보", "url": "https://www.fnnews.com/rss/r20/fn_realnews_all.xml"},
+    # 국내 시장·경제 뉴스 (10선)
+    {"source": "연합뉴스 경제", "url": "https://www.yna.co.kr/rss/economy.xml", "region": "kr"},
+    {"source": "연합뉴스 마켓+", "url": "https://www.yna.co.kr/rss/market.xml", "region": "kr"},
+    {"source": "한국경제 증권", "url": "https://www.hankyung.com/feed/finance", "region": "kr"},
+    {"source": "한국경제 경제", "url": "https://www.hankyung.com/feed/economy", "region": "kr"},
+    {"source": "매일경제 이코노미", "url": "https://www.mk.co.kr/rss/50000001/", "region": "kr"},
+    {"source": "서울경제 마켓시그널", "url": "https://m.sedaily.com/rss/market", "region": "kr"},
+    {"source": "서울경제 금융", "url": "https://m.sedaily.com/rss/finance", "region": "kr"},
+    {"source": "이데일리 주식/펀드", "url": "http://rss.edaily.co.kr/stock_news.xml", "region": "kr"},
+    {"source": "이데일리 경제/정책", "url": "http://rss.edaily.co.kr/economy_news.xml", "region": "kr"},
+    {"source": "파이낸셜뉴스 속보", "url": "https://www.fnnews.com/rss/r20/fn_realnews_all.xml", "region": "kr"},
+    # 미국 시장·경제 뉴스 (10선)
+    {"source": "CNBC Economy", "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=20910258", "region": "us"},
+    {"source": "CNBC Finance", "url": "https://search.cnbc.com/rs/search/combinedcms/view.xml?partnerId=wrss01&id=10000664", "region": "us"},
+    {"source": "MarketWatch Real-time", "url": "https://feeds.content.dowjones.io/public/rss/mw_realtimeheadlines", "region": "us"},
+    {"source": "MarketWatch MarketPulse", "url": "https://feeds.content.dowjones.io/public/rss/mw_marketpulse", "region": "us"},
+    {"source": "WSJ US Business", "url": "https://feeds.content.dowjones.io/public/rss/WSJcomUSBusiness", "region": "us"},
+    {"source": "Bloomberg Markets", "url": "https://feeds.bloomberg.com/markets/news.rss", "region": "us"},
+    {"source": "Bloomberg Economics", "url": "https://feeds.bloomberg.com/economics/news.rss", "region": "us"},
+    {"source": "Seeking Alpha Breaking", "url": "https://seekingalpha.com/market_currents.xml", "region": "us"},
+    {"source": "Investing.com Stocks", "url": "https://www.investing.com/rss/news_25.rss", "region": "us"},
+    {"source": "Nasdaq Stocks", "url": "https://www.nasdaq.com/feed/rssoutbound?category=Stocks", "region": "us"},
 ]
 
-ITEMS_PER_FEED = 3          # RSS 피드당 수집 후보 수 (필터 전단계이므로 넉넉히 수집)
+ITEMS_PER_FEED = 2          # RSS 피드당 수집 후보 수 (국내 10 + 미국 10 = 20개 피드)
 MIN_KEEP_SCORE = 0.5        # 1차 선행 필터 통과 최소 임계치 점수
 MAX_KEPT_ARTICLES = 12      # 본 분석으로 유동적으로 넘길 최대 기사 제한
 MAX_BODY_CHARS = 1800       # LLM 컨텍스트 방어용 최대 기사 글자수
@@ -48,9 +60,9 @@ FILTER_SYSTEM_PROMPT = """당신은 시장·경제 뉴스 선행 필터링 분�
 제공된 기사의 제목과 요약문만 분석하여, 주식·채권·외환·거시경제·실적·정책 등의 관점에서 시장 영향력이 있거나 분석 가치가 있는 기사인지 판정하세요.
 반드시 마크다운 코드 블록 등이 없는 순수한 하나의 JSON 객체만 출력하십시오."""
 
-MULTI_VIEW_SYSTEM_PROMPT = """당신은 한국 주식시장 뉴스를 다중 뷰(View)·다중 축(Axis) 기반 HTML 대시보드용 JSON으로 변환하는 분석기입니다.
+MULTI_VIEW_SYSTEM_PROMPT = """당신은 국내 및 미국 주식시장·경제 뉴스(영문 포함)를 다중 뷰(View)·다중 축(Axis) 기반 HTML 대시보드용 JSON으로 변환하는 분석기입니다.
 제공된 뉴스만 근거로 작성하고, 입력에 없는 수치·종목·원인·감성 판단을 지어내지 마세요.
-반드시 마크다운 포맷이 배제된 순수한 JSON 객체만 출력하십시오."""
+영문 기사의 제목/내용도 모두 한국어로 요약·번역해 출력하고, 마크다운 포맷이 배제된 순수한 JSON 객체만 출력하십시오."""
 
 DEFAULT_MULTI_VIEW_DATA = {
     "generated_at": "",
@@ -424,7 +436,15 @@ def prefilter_candidates(candidates: list[dict], min_score: float = 0.5, max_kep
     filter_model = os.environ.get("FILTER_MODEL_PATH", "/models/qwen2.5-0.5b-instruct-q4_k_m.gguf")
     local_llm = None if has_remote else load_local_llm(filter_model if os.path.exists(filter_model) else None, context_size=2048)
 
-    for i, cand in enumerate(candidates):
+    kr_cands = [c for c in candidates if not any(u in str(c.get("link", "")) for u in ("cnbc.com", "dowjones.io", "marketwatch.com", "wsj.com", "bloomberg.com", "seekingalpha.com", "investing.com", "nasdaq.com"))]
+    us_cands = [c for c in candidates if c not in kr_cands]
+    interleaved = []
+    for k_i, u_i in zip(kr_cands, us_cands):
+        interleaved.extend([k_i, u_i])
+    interleaved.extend(kr_cands[len(us_cands):])
+    interleaved.extend(us_cands[len(kr_cands):])
+
+    for i, cand in enumerate(interleaved):
         if len(kept) >= max_kept:
             rejected.append({**cand, "prefilter": {"keep": False, "score": 0.0, "axis": "none", "reason": "상한 초과"}})
             continue
@@ -435,7 +455,10 @@ def prefilter_candidates(candidates: list[dict], min_score: float = 0.5, max_kep
         # 0안: 원격 LLM API 시 ITPM 7000 절약을 위해 1차 선행 필터는 로컬 휴리스틱 점수 사용
         if has_remote:
             txt = f"{cand.get('title', '')} {cand.get('rss_summary', '')}"
-            hits = sum(1 for k in ("코스피", "코스닥", "증시", "주식", "외국인", "기관", "금리", "환율", "원/달러", "실적", "수출", "반도체", "연준", "한은", "수급", "채권", "매수", "매도") if k in txt)
+            low_txt = txt.lower()
+            kr_hits = sum(1 for k in ("코스피", "코스닥", "증시", "주식", "외국인", "기관", "금리", "환율", "원/달러", "실적", "수출", "반도체", "연준", "한은", "수급", "채권", "매수", "매도") if k in txt)
+            us_hits = sum(1 for k in ("fed", "fomc", "cpi", "ppi", "payroll", "treasury", "yield", "nasdaq", "s&p", "dow", "earnings", "guidance", "inflation", "rate", "tariff", "rally", "selloff", "stock", "market", "bond", "dollar", "ai", "semiconductor") if k in low_txt)
+            hits = kr_hits + us_hits
             score = min(1.0, 0.45 + hits * 0.12)
             verdict_raw = json.dumps({"keep": hits >= 1 or score >= min_score, "score": round(score, 2), "axis": "sector_theme", "reason": f"휴리스틱 매칭({hits})"}, ensure_ascii=False)
 
@@ -589,7 +612,7 @@ def build_prompt(articles: list[dict], ts: str) -> str:
     for i, art in enumerate(articles, start=1):
         blocks.append(f"[{i}] ({art['source']}) {art['title']}\n{art['content']}")
     news_text = "\n\n".join(blocks)
-    return f"""아래 국내 시장·경제 뉴스를 분석해 센티 태그와 뷰·축 메타데이터가 포함된 HTML 대시보드용 JSON만 출력하세요.
+    return f"""아래 국내 및 미국 시장·경제 뉴스를 분석해 센티 태그와 뷰·축 메타데이터가 포함된 HTML 대시보드용 JSON만 출력하세요. (영문 기사도 모두 한국어로 요약)
 기준 시각("generated_at"): "{ts}"
 
 [허용 코드값]
