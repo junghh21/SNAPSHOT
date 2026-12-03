@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>국내 시장·경제 다중 뷰 브리핑</title>
+<style>
+  :root {
+    --bg: #0f172a; --panel: #1e293b; --panel-2: #162033;
+    --text: #f1f5f9; --muted: #94a3b8; --border: #334155; --accent: #38bdf8;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans KR", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+  }
+  .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 16px 48px; }
+  .hero, .card { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+  .s-bullish { background: rgba(22,163,74,.18); color: #4ade80; }
+  .s-bearish { background: rgba(220,38,38,.18); color: #f87171; }
+  .s-mixed   { background: rgba(217,119,6,.18); color: #fbbf24; }
+  .s-neutral { background: rgba(100,116,139,.2); color: #cbd5e1; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+  .tab-btn { background: var(--panel); color: var(--text); border: 1px solid var(--border); padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; }
+  .tab-btn.active { background: var(--accent); color: #082f49; border-color: var(--accent); }
+  .filters { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; background: var(--panel-2); border: 1px solid var(--border); border-radius: 10px; padding: 10px 12px; margin-bottom: 16px; font-size: 12px; }
+  select, .chip { background: var(--panel); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 6px 10px; font-size: 12px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px; }
+  .tag { display: inline-block; font-size: 11px; padding: 2px 8px; border-radius: 6px; background: rgba(148,163,184,.15); color: #e2e8f0; margin-right: 6px; margin-top: 4px; }
+  .insight { margin-top: 8px; padding-left: 10px; border-left: 3px solid var(--accent); color: #e2e8f0; font-size: 13px; }
+  .muted { color: var(--muted); font-size: 12px; }
+  a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div style="display:flex; justify-content:space-between; align-items:center;">
+       <h2>이중 필터 기반 다중 뷰 대시보드</h2>
+       <span id="market-sentiment-badge" class="badge s-neutral">NEUTRAL</span>
+    </div>
+    <p id="market-headline" style="font-size:18px; font-weight:bold; margin:10px 0;"></p>
+    <p id="one-line-summary" style="color:var(--muted);"></p>
+  </section>
+  <nav class="tabs" id="view-tabs"></nav>
+  <section class="grid-2" id="themes-container"></section>
+</div>
+<script id="briefing-json" type="application/json">{"generated_at": "2026-12-03 22:49", "market_sentiment": "neutral", "sentiment_reason": "", "market_headline": "신세계그룹, 美투자법인 통해 프로메테우스 등 AI회사 지분 투자", "one_line_summary": "총 12건의 경제 뉴스/첨부자료를 수집해 정리했습니다.", "default_view": "executive", "available_views": ["executive", "flow_radar", "policy_rate", "earnings_watch"], "views": {"executive": {"title": "종합 브리핑", "lead": "", "focus_axis": "all"}, "flow_radar": {"title": "수급·외국인/기관 뷰", "lead": "", "focus_axis": "supply_flow"}, "policy_rate": {"title": "정책·금리·거시 뷰", "lead": "", "focus_axis": "policy_rates"}, "earnings_watch": {"title": "실적·업황 모멘텀 뷰", "lead": "", "focus_axis": "earnings"}}, "top_themes": [], "flows": {"sentiment": "neutral", "market_supply": "", "foreign": "", "institution": "", "supply_takeaway": ""}, "policy_and_rates": {"sentiment": "neutral", "rates_and_fx": "", "policy_and_industry": ""}, "earnings_momentum": {"sentiment": "neutral", "highlights": ""}, "checkpoints": [], "snapshot_url": "https://junghh21.github.io/SNAPSHOT/", "attachment_count": 0}</script>
+<script>
+  const data = JSON.parse(document.getElementById("briefing-json").textContent);
+  document.getElementById("market-headline").textContent = data.market_headline || "대시보드 준비 완료";
+  document.getElementById("one-line-summary").textContent = data.one_line_summary || "데이터 분석 대기 중";
+  const badge = document.getElementById("market-sentiment-badge");
+  badge.className = "badge s-" + (data.market_sentiment || "neutral");
+  badge.textContent = (data.market_sentiment || "neutral").toUpperCase();
+</script>
+</body>
+</html>
