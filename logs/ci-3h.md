@@ -54267,3 +54267,32 @@ Workflow completed with status: completed
 ============================================================
 [SITE] wrote index.html (16 images, 4 summaries)
 ```
+
+## 3h @ 2026-12-05 01:30:15 KST — FAILED (run #1895)
+```
+  File "/usr/local/lib/python3.10/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/usr/local/lib/python3.10/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/requests/adapters.py", line 711, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+{'ok': True, 'result': {'message_id': 264490, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1796401305, 'photo': [{'file_id': 'AgACAgUAAyEGAASPJ3n-AAEECSprEuiZuMAoaZTbS5IzmfxNHA1SpAACAhZrG2SgmFRRH1tAPnf_CgEAAwIAA3MAAz0E', 'file_unique_id': 'AQADAhZrG2SgmFR4', 'file_size': 1087, 'width': 90, 'height': 38}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEECSprEuiZuMAoaZTbS5IzmfxNHA1SpAACAhZrG2SgmFRRH1tAPnf_CgEAAwIAA20AAz0E', 'file_unique_id': 'AQADAhZrG2SgmFRy', 'file_size': 18567, 'width': 320, 'height': 135}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEECSprEuiZuMAoaZTbS5IzmfxNHA1SpAACAhZrG2SgmFRRH1tAPnf_CgEAAwIAA3gAAz0E', 'file_unique_id': 'AQADAhZrG2SgmFR9', 'file_size': 91066, 'width': 800, 'height': 337}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEECSprEuiZuMAoaZTbS5IzmfxNHA1SpAACAhZrG2SgmFRRH1tAPnf_CgEAAwIAA3kAAz0E', 'file_unique_id': 'AQADAhZrG2SgmFR-', 'file_size': 200283, 'width': 1280, 'height': 539}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEECSprEuiZuMAoaZTbS5IzmfxNHA1SpAACAhZrG2SgmFRRH1tAPnf_CgEAAwIAA3cAAz0E', 'file_unique_id': 'AQADAhZrG2SgmFR8', 'file_size': 290528, 'width': 1680, 'height': 708}]}}
+{'ok': True, 'result': {'message_id': 264491, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1796401306, 'text': '📊 te-us-stock-market'}}
+{'ok': True, 'result': {'message_id': 264492, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1796401307, 'text': 'AI 투자와 Nvidia 위기로 기술주 급락, S&P‑500·Nasdaq100 각각 하락  \n전통 섹터 상승, 다우 0.2%·월마트·비자·마스터카드 1.5% 상승  \n예상 외 11월 비농업 고용 감소로 채권 수익률 하락, 연준 금리 인상 기대 감소'}}
+{'ok': True, 'result': {'message_id': 264493, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1796401308, 'text': '📊 cnn-fear-greed'}}
+{'ok': True, 'result': {'message_id': 264494, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1796401310, 'photo': [{'file_id': 'AgACAgUAAyEGAASPJ3n-AAEECQNrEt2EXY6QjOuCRlaW7rrp81KXPAAC1hVrG2SgmFSdNYNkGY40oQEAAwIAA3MAAz0E', 'file_unique_id': 'AQAD1hVrG2SgmFR4', 'file_size': 852, 'width': 90, 'height': 48}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEECQNrEt2EXY6QjOuCRlaW7rrp81KXPAAC1hVrG2SgmFSdNYNkGY40oQEAAwIAA20AAz0E', 'file_unique_id': 'AQAD1hVrG2SgmFRy', 'file_size': 7958, 'width': 320, 'height': 170}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEECQNrEt2EXY6QjOuCRlaW7rrp81KXPAAC1hVrG2SgmFSdNYNkGY40oQEAAwIAA3gAAz0E', 'file_unique_id': 'AQAD1hVrG2SgmFR9', 'file_size': 19987, 'width': 650, 'height': 346}]}}
+[TELEGRAM] Error sending natgasweather-temp: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+{'ok': True, 'result': {'message_id': 264495, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1796401311, 'text': '📊 eia-grid-generation'}}
+{'ok': True, 'result': {'message_id': 264496, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1796401313, 'photo': [{'file_id': 'AgACAgUAAyEGAASPJ3n-AAEECTBrEuihKpaHkb7bREm84w8jcDKdvgACAxZrG2SgmFQgKuKvg0ZDvAEAAwIAA3MAAz0E', 'file_unique_id': 'AQADAxZrG2SgmFR4', 'file_size': 1691, 'width': 89, 'height': 90}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEECTBrEuihKpaHkb7bREm84w8jcDKdvgACAxZrG2SgmFQgKuKvg0ZDvAEAAwIAA20AAz0E', 'file_unique_id': 'AQADAxZrG2SgmFRy', 'file_size': 21551, 'width': 318, 'height': 320}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEECTBrEuihKpaHkb7bREm84w8jcDKdvgACAxZrG2SgmFQgKuKvg0ZDvAEAAwIAA3gAAz0E', 'file_unique_id': 'AQADAxZrG2SgmFR9', 'file_size': 30345, 'width': 425, 'height': 428}]}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 30', 'parameters': {'retry_after': 30}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 30', 'parameters': {'retry_after': 30}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 29', 'parameters': {'retry_after': 29}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 28', 'parameters': {'retry_after': 28}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 28', 'parameters': {'retry_after': 28}}
+[MAIN] Critical error: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 25', 'parameters': {'retry_after': 25}}
+[SITE] wrote index.html (16 images, 4 summaries)
+```
