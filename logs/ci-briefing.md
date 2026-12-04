@@ -523,3 +523,32 @@
 ✓ LPG JSON/HTML 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/lpg
 ✓ 스냅샷 구석 LPG 링크 반영 완료: site/index.html
 ```
+
+## briefing @ 2026-12-05 03:42:50 KST — ok (run #24)
+```
+  warnings.warn(
+[2026-12-05 03:41] ⏳ 1단계: 국내 주식시장 RSS + 첨부파일 수집 시작...
+[RSS 수집 실패] 한국경제 증권: HTTP Error 403: Forbidden
+[RSS 수집 실패] 한국경제 경제: HTTP Error 403: Forbidden
+[RSS 수집 실패] Oil & Gas Journal: HTTP Error 400: Bad Request
+[RSS 수집 실패] EIN Oil & Gas: HTTP Error 403: Forbidden
+[RSS 수집 실패] LNG Industry: HTTP Error 404: Not Found
+✓ RSS 후보 기사 수집 완료: 총 50개
+✓ 선행 필터 완료: 통과 12개 / 제외 38개
+✓ JSON 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/briefing/market_briefing.json
+✓ HTML 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/briefing/market_briefing.html
+✓ 스냅샷 상단 뉴스 요약 반영 완료: site/index.html
+✓ Telegram 첨부파일 전송 완료: market_briefing.html
+[2026-12-05 03:41] ⏳ LPG 전문매체 6곳 기사 수집 및 필터링 시작...
+    ✓ 가스신문: LPG 기사 6건
+    ✓ i-gas저널: LPG 기사 1건
+    ✓ 투데이에너지: LPG 기사 2건
+    ✓ 에너지데일리: LPG 기사 1건
+    ✓ 에너지신문: LPG 기사 1건
+    ✓ 한국에너지신문: LPG 기사 0건
+✓ LPG 필터링 완료: 총 11건
+⏳ 오피넷 전남·광주 최근 10주 LPG용기충전소 가격 수집 중...
+✓ 오피넷 10주 가격 수집 완료: 10 주
+✓ LPG JSON/HTML 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/lpg
+✓ 스냅샷 구석 LPG 링크 반영 완료: site/index.html
+```
