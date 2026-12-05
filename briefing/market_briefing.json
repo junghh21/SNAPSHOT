@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-05 21:54",
-  "market_sentiment": "mixed",
-  "sentiment_reason": "11월 고용 쇼크로 연준 금리 인상 기대가 재점화되며 금리 민감 자산에 매도 압력이 가해졌으나, OECD의 글로벌 성장률 상향 조정과 에너지 수급 안정화 소식이 리스크 오프를 완화하는 복합 레짐",
-  "market_headline": "고용 둔화 속 금리 인상 우려 재부상, AI 거버넌스 리스크와 에너지 수급 개선이 시장 방향성 분화 주도",
-  "one_line_summary": "미국 고용 지표 악화로 금리 경로 불확실성이 확대되는 가운데, OECD의 성장 전망 상향과 리튬 추출 기술 혁신·에너지 물류 완화 조치가 에너지·기술 섹터의 구조적 모멘텀을 지지하며 섹터 간 로테이션 심화",
+  "generated_at": "2026-12-06 07:35",
+  "market_sentiment": "neutral",
+  "sentiment_reason": "",
+  "market_headline": "'마약 밀반입 차단'…대구세관, 여행자 검사 체계 강화",
+  "one_line_summary": "총 12건의 경제 뉴스/첨부자료를 수집해 정리했습니다.",
   "default_view": "executive",
   "available_views": [
     "executive",
@@ -14,180 +14,44 @@
   "views": {
     "executive": {
       "title": "종합 브리핑",
-      "lead": "고용 쇼크로 인한 금리 인상 우려가 시장 전반의 밸류에이션 디레이팅 압력으로 작용하지만, OECD의 성장률 상향과 에너지 인프라 개선이 특정 섹터의 실적 방어력을 높여 선택적 매수 전략이 유효함",
+      "lead": "",
       "focus_axis": "all"
     },
     "flow_radar": {
       "title": "수급·외국인/기관 뷰",
-      "lead": "금리 민감주(엔비디아 등)에서의 매도 물량이 비트코인 등 고베타 자산으로 전이되며 위험자산 전반의 변동성을 키우지만, 에너지·유틸리티 등 방어적 섹터로의 자금 이동이 제한적으로 관찰됨",
+      "lead": "",
       "focus_axis": "supply_flow"
     },
     "policy_rate": {
       "title": "정책·금리·거시 뷰",
-      "lead": "11월 비농업 고용 6,000명 감소는 연준의 금리 인상 기조를 강화하는 신호로 해석되며, 이는 달러 강세 압력과 채권 금리 상승을 통해 글로벌 위험자산의 할인율을 높이는 경로로 전이됨",
+      "lead": "",
       "focus_axis": "policy_rates"
     },
     "earnings_watch": {
       "title": "실적·업황 모멘텀 뷰",
-      "lead": "MIT의 리튬 추출 기술 상용화 가능성과 조지아 항만 면제 연장 등 에너지 공급망 효율화 이슈가 관련 기업들의 원가 경쟁력과 마진 개선 기대감을 높이는 구조적 모멘텀으로 작용함",
+      "lead": "",
       "focus_axis": "earnings"
     }
   },
-  "top_themes": [
-    {
-      "id": "theme_1",
-      "title": "고용 쇼크와 연준 금리 인상 재점화",
-      "sentiment": "bearish",
-      "axes": {
-        "primary_axis": "policy_rates",
-        "secondary_axes": [
-          "supply_flow"
-        ],
-        "horizon": "swing",
-        "actors": [
-          "policy_maker",
-          "foreign"
-        ],
-        "markets": [
-          "US_Equity",
-          "US_Bond"
-        ],
-        "sectors": [
-          "기술주",
-          "금융"
-        ],
-        "tickers": [
-          "NVDA"
-        ]
-      },
-      "fact": "미국 11월 비농업 고용이 6,000명 감소하며 노동시장 둔화 신호가 나타나, 연준의 금리 인상 기대가 재부상함",
-      "insight": "금리 인상 확률 상승은 성장주 밸류에이션을 압박하고 채권 금리를 높여 위험자산 전반의 매도 압력을 강화하는 경로로 전이됨",
-      "sources": [
-        "CNBC Economy"
-      ]
-    },
-    {
-      "id": "theme_2",
-      "title": "OECD 글로벌 성장률 상향과 AI 거버넌스 리스크",
-      "sentiment": "mixed",
-      "axes": {
-        "primary_axis": "sector_theme",
-        "secondary_axes": [
-          "policy_rates"
-        ],
-        "horizon": "structural",
-        "actors": [
-          "institution",
-          "corporate"
-        ],
-        "markets": [
-          "Global"
-        ],
-        "sectors": [
-          "AI",
-          "반도체"
-        ],
-        "tickers": [
-          "NVDA"
-        ]
-      },
-      "fact": "OECD가 2026년 글로벌 성장률 전망을 3.2%로 상향 조정했으나, AI 매도세와 엔비디아 CEO의 의회 증언 리스크가 기술주 변동성을 확대함",
-      "insight": "거시 성장 개선 기대와 개별 기업 거버넌스 리스크가 공존하며, AI 섹터 내 차별화 매수세가 강화되고 시장 전반의 리스크 오프는 제한적임",
-      "sources": [
-        "CNBC Economy",
-        "연합뉴스 마켓+",
-        "CNBC Finance"
-      ]
-    },
-    {
-      "id": "theme_3",
-      "title": "에너지 수급 안정화와 기술 혁신",
-      "sentiment": "bullish",
-      "axes": {
-        "primary_axis": "supply_flow",
-        "secondary_axes": [
-          "earnings"
-        ],
-        "horizon": "structural",
-        "actors": [
-          "corporate",
-          "policy_maker"
-        ],
-        "markets": [
-          "Commodity",
-          "US_Equity"
-        ],
-        "sectors": [
-          "에너지",
-          "배터리",
-          "해운"
-        ],
-        "tickers": []
-      },
-      "fact": "MIT의 95% 이상 리튬 추출 기술 개발과 미국 조지아 항만 면제 연장, 참다랑어 쿼터 확대 등 에너지·자원 공급망 효율화 이슈가 부각됨",
-      "insight": "원자재 추출 비용 절감과 물류 규제 완화가 에너지 및 배터리 섹터의 마진 개선과 공급 안정성에 긍정적 영향을 미쳐 구조적 매수 요인으로 작용함",
-      "sources": [
-        "Oilprice.com",
-        "RBN Energy",
-        "연합뉴스 경제"
-      ]
-    }
-  ],
-  "articles": [
-    {
-      "index": 1,
-      "source": "연합뉴스 경제",
-      "title": "웅진씽크빅, 해킹으로 고객 자녀 이름 등 개인정보 212건 유출",
-      "summary": "웅진씽크빅에서 해킹 공격으로 고객 자녀 이름과 교사 정보 등 개인정보 212건이 유출되어 개인정보위와 KISA에 신고함",
-      "sentiment": "neutral",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 2,
-      "source": "CNBC Economy",
-      "title": "OECD, AI 매도세로 글로벌 성장 저해 우려 속 '완충장치 약화' 경고",
-      "summary": "OECD는 2026년 글로벌 경제의 완충장치가 약화되고 있다고 경고하며, 올해 성장률 전망을 3.2%로 상향 조정했으나 AI 매도세가 글로벌 성장을 저해할 수 있다고 지적함",
-      "sentiment": "mixed",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    }
-  ],
+  "top_themes": [],
+  "articles": [],
   "flows": {
-    "sentiment": "mixed",
-    "market_supply": "엔비디아 등 AI 대장주 매도세로 기술주 지수 하락 압력이 발생했으나, S&P 500은 주간 기준 보합을 기록하며 시장 전체의 패닉 셀링은 제한적",
-    "foreign": "금리 인상 우려로 인한 달러 강세 압력이 외국인 자금의 신흥국 및 고베타 자산 이탈을 유도할 수 있으나, OECD 성장률 상향으로 인한 글로벌 리스크 온 기대가 이를 부분적으로 상쇄",
-    "institution": "기관 투자자들은 고용 지표 악화로 인한 금리 경로 불확실성으로 인해 기술주 비중을 축소하고, 에너지·유틸리티 등 방어적 섹터로의 로테이션을 검토 중",
-    "supply_takeaway": "고베타 자산(비트코인, AI주)에서의 매도 물량이 방어적 자산으로 이동하는 선택적 수급 재편이 진행 중"
+    "sentiment": "neutral",
+    "market_supply": "",
+    "foreign": "",
+    "institution": "",
+    "supply_takeaway": ""
   },
   "policy_and_rates": {
-    "sentiment": "bearish",
-    "rates_and_fx": "11월 고용 감소로 연준의 금리 인상 가능성이 높아지며 채권 금리 상승 압력이 강화되고, 이는 달러 강세와 위험자산 할인율 상승으로 이어짐",
-    "policy_and_industry": "미국 조지아 항만 면제 연장이 에너지 물류 비용을 절감하고, OECD의 성장률 상향 조정이 글로벌 경기 회복 기대를 지지하는 정책적 호재로 작용"
+    "sentiment": "neutral",
+    "rates_and_fx": "",
+    "policy_and_industry": ""
   },
   "earnings_momentum": {
-    "sentiment": "bullish",
-    "highlights": "MIT의 리튬 추출 기술 혁신이 배터리 원가 경쟁력을 높이고, 참다랑어 쿼터 확대가 수산 어업 수익성을 개선하는 등 업종별 실적 모멘텀이 강화"
+    "sentiment": "neutral",
+    "highlights": ""
   },
-  "checkpoints": [
-    {
-      "text": "12월 9일 연준 FOMC 회의에서 금리 인상 결정 및 점도표 변경 여부",
-      "axis": "policy_rates",
-      "horizon": "swing"
-    },
-    {
-      "text": "엔비디아 CEO 의회 증언 후 거버넌스 리스크가 실적 발표에 미치는 영향",
-      "axis": "sector_theme",
-      "horizon": "intraday"
-    },
-    {
-      "text": "MIT 리튬 추출 기술의 상용화 일정 및 관련 기업 수주 현황",
-      "axis": "earnings",
-      "horizon": "structural"
-    }
-  ],
+  "checkpoints": [],
   "snapshot_url": "https://junghh21.github.io/SNAPSHOT/",
   "attachment_count": 0
 }
