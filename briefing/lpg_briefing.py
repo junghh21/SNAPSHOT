@@ -17,6 +17,7 @@ LPG_RSS_FEEDS = [
     {"source": "에너지신문", "url": "https://www.energy-news.co.kr/rss/allArticle.xml"},
     {"source": "한국에너지신문", "url": "https://www.koenergy.co.kr/rss/allArticle.xml"},
 ]
+KLPG_NEWS_URL = "https://www.klpg.or.kr/html/dh_board/lists/news01"
 
 FEED_HEADERS = {
     "User-Agent": "Mozilla/5.0 (compatible; FeedFetcher/1.0)",
@@ -85,6 +86,43 @@ def fetch_lpg_news(per_feed: int = 30) -> list[dict]:
             print(f"    ✓ {src}: LPG 기사 {count}건")
         except Exception as e:
             print(f"    ⚠️ RSS 예외({src}): {e}")
+
+    try:
+        r = requests.get(KLPG_NEWS_URL, headers={"User-Agent": FEED_HEADERS["User-Agent"]}, timeout=12, allow_redirects=True)
+        if not r.ok or not r.content:
+            print(f"    ⚠️ 대한LPG협회 실패: {r.status_code}")
+        else:
+            r.encoding = r.apparent_encoding or r.encoding or "utf-8"
+            soup = BeautifulSoup(r.text, "html.parser")
+            count = 0
+            for a in soup.find_all("a", href=True):
+                href = a["href"]
+                if "dh_board/views/" not in href:
+                    continue
+                title = clean_text(a.get_text(" ", strip=True))
+                if not title or title in seen:
+                    continue
+                cat = classify_lpg_category(title, "")
+                if not cat:
+                    continue
+                parent = a.find_parent(["li", "tr", "div"])
+                ptxt = parent.get_text(" ", strip=True) if parent else ""
+                m_dt = re.search(r"\d{4}-\d{2}-\d{2}", ptxt)
+                seen.add(title)
+                items.append({
+                    "source": "대한LPG협회",
+                    "category": cat,
+                    "title": title,
+                    "link": "https://www.klpg.or.kr" + href.rstrip("?"),
+                    "summary": "",
+                    "pub_date": m_dt.group(0) if m_dt else "",
+                })
+                count += 1
+                if count >= per_feed:
+                    break
+            print(f"    ✓ 대한LPG협회: LPG 기사 {count}건")
+    except Exception as e:
+        print(f"    ⚠️ 대한LPG협회 예외: {e}")
     return items
 
 
