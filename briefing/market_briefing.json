@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-08 13:47",
+  "generated_at": "2026-12-09 06:43",
   "market_sentiment": "mixed",
-  "sentiment_reason": "미 연준의 금리 인상(4.00~4.25%)이 확정적이나, 카타르 LNG 공급 차질 장기화(2029년)와 중동 지정학 리스크가 에너지 인플레이션 압력을 높여 자산 가격에 상반된 신호를 보내고 있음",
-  "market_headline": "연준 금리 인상 확정 속 카타르 LNG 공급 공백 장기화로 에너지 인플레 리스크 재부각",
-  "one_line_summary": "금리 인상이 금융 비용을 높이는 가운데, 카타르 LNG 증설 지연과 리비아 지정학 불안이 원유·가스 가격 하방 경직성을 만들어 에너지 섹터 마진 방어와 인플레이션 지속 가능성을 동시에 시험함",
+  "sentiment_reason": "호르무즈 해협 봉쇄 여파로 에너지발 인플레이션이 고착화되며 연준의 추가 금리 인상 기대가 강화되는 매크로 리스크와, AI 해킹 및 양자컴퓨팅 위협에 따른 사이버보안·방산 섹터의 구조적 수혜가 공존하는 레짐입니다.",
+  "market_headline": "에너지발 인플레 재점화로 연준 추가 인상 베팅 vs. AI·양자 보안 위협에 따른 사이버보안주 급반등",
+  "one_line_summary": "중동 지정학 리스크가 유가 및 물가 경로를 통해 금리 인상을 유도하는 매크로 압박과, AI 기반 사이버 공격 및 양자컴퓨팅 시대가 촉발하는 보안 인프라 교체 수요가 금융·IT 섹터의 실적 모멘텀을 재편하고 있습니다.",
   "default_view": "executive",
   "available_views": [
     "executive",
@@ -14,30 +14,93 @@
   "views": {
     "executive": {
       "title": "종합 브리핑",
-      "lead": "연준의 25bp 금리 인상이 시장 기대대로 진행되지만, 카타르 LNG 공급 차질 장기화(2029년)와 리비아 지정학 리스크가 에너지 가격 하방 경직성을 만들어 인플레이션 재점화 우려가 금리 인하 기대를 제한하는 구도",
+      "lead": "에너지 수급 불안정이 금리 인상을 촉발하는 매크로 리스크와, AI·양자 보안 위협이 사이버보안 및 금융 인프라 섹터의 구조적 성장을 견인하는 미시적 기회로 분화되어 있습니다.",
       "focus_axis": "all"
     },
     "flow_radar": {
       "title": "수급·외국인/기관 뷰",
-      "lead": "에너지 가격 상승 기대가 에너지 섹터로 자금 유입을 유도하는 반면, 금리 인상으로 성장주 밸류에이션 부담이 커지며 섹터 로테이션이 에너지·방산 등 실물 자산 중심으로 이동",
+      "lead": "매크로 불확실성 속에서도 AI 해킹 및 양자내성암호(PQC) 전환 수요가 확인된 사이버보안주(세일포인트 등)로 자금이 재배치되는 섹터 로테이션이 관찰됩니다.",
       "focus_axis": "supply_flow"
     },
     "policy_rate": {
       "title": "정책·금리·거시 뷰",
-      "lead": "연준의 금리 인상이 4.00~4.25%로 확정되며 달러 강세 압력이 지속되고, 카타르 LNG 공급 차질로 에너지 수입국 물가 안정화 지연이 향후 금리 인하 시점을 늦추는 구조적 제약 요인으로 작용",
+      "lead": "호르무즈 해협 봉쇄로 인한 에너지 가격 상승이 인플레이션을 고착화시켜, 12월 및 봄철 연준의 추가 금리 인상 가능성이 높아지는 매크로 경로가 형성되었습니다.",
       "focus_axis": "policy_rates"
     },
     "earnings_watch": {
-      "title": "실적·업황 모멘텀 뷰",
-      "lead": "LNG 공급 부족 장기화로 가스 생산·유통 기업 마진 방어력이 강화되고, 데이터센터 전력 수요 증가로 전력 제어·배전반 기업(케이티이 등)의 수주 모멘텀이 부각되는 이중 구조",
+      "title": "실적·업업 모멘텀 뷰",
+      "lead": "사이버보안 기업들의 ARR 성장세와 인터넷은행의 생산성 우위가 확인되는 반면, 에너지 비용 상승으로 인한 가계·기업 부담은 유틸리티 및 소비재 섹터의 마진 압박 요인으로 작용합니다.",
       "focus_axis": "earnings"
     }
   },
   "top_themes": [
     {
       "id": "theme_1",
-      "title": "카타르 LNG 공급 차질 장기화",
+      "title": "에너지발 인플레이션과 연준 추가 인상 베팅",
       "sentiment": "bearish",
+      "axes": {
+        "primary_axis": "policy_rates",
+        "secondary_axes": [
+          "sector_theme"
+        ],
+        "horizon": "swing",
+        "actors": [
+          "policy_maker"
+        ],
+        "markets": [
+          "US_Equity",
+          "US_Bond"
+        ],
+        "sectors": [
+          "에너지",
+          "유틸리티"
+        ],
+        "tickers": []
+      },
+      "fact": "호르무즈 해협 봉쇄 여파로 에너지 가격이 고공행진하며, CNBC 연준 설문 응답자의 다수가 12월 및 봄철 추가 금리 인상을 예상하고 있습니다.",
+      "insight": "에너지발 인플레가 금리 인하 기대를 상쇄하고 추가 인상 베팅을 강화시켜, 성장주 밸류에이션에 부담을 주고 채권금리 상승 압력을 높이는 매크로 리스크로 작용합니다.",
+      "sources": [
+        "CNBC Economy",
+        "Oilprice.com"
+      ]
+    },
+    {
+      "id": "theme_2",
+      "title": "AI 해킹 및 양자컴퓨팅 위협에 따른 보안 인프라 교체",
+      "sentiment": "bullish",
+      "axes": {
+        "primary_axis": "sector_theme",
+        "secondary_axes": [
+          "earnings"
+        ],
+        "horizon": "structural",
+        "actors": [
+          "corporate",
+          "institution"
+        ],
+        "markets": [
+          "US_Equity",
+          "KOSPI"
+        ],
+        "sectors": [
+          "사이버보안",
+          "금융"
+        ],
+        "tickers": [
+          "세일포인트"
+        ]
+      },
+      "fact": "AI 기반 해킹 공포와 양자컴퓨터 보안 위협으로 인해 세일포인트 등 미국 보안주가 급반등했으며, 국내 5대 은행도 양자내성암호(PQC) 도입 준비를 본격화하고 있습니다.",
+      "insight": "기존 암호 체계의 취약성이 드러나며 금융권 및 기업들의 보안 인프라 교체 수요가 구조적으로 확대되어, 사이버보안 솔루션 및 관련 하드웨어 섹터의 실적 모멘텀을 강화합니다.",
+      "sources": [
+        "연합뉴스 마켓+",
+        "연합뉴스 경제"
+      ]
+    },
+    {
+      "id": "theme_3",
+      "title": "사우디-서방 에너지 협력 강화 및 인프라 투자",
+      "sentiment": "neutral",
       "axes": {
         "primary_axis": "supply_flow",
         "secondary_axes": [
@@ -49,146 +112,74 @@
           "policy_maker"
         ],
         "markets": [
-          "Global Energy"
+          "Global_Energy"
         ],
         "sectors": [
           "에너지",
-          "가스"
+          "산업재"
         ],
         "tickers": []
       },
-      "fact": "카타르 에너지 장관은 북부 가스전(North Field) 증설 프로젝트 완료 및 생산 정상화에 2029년까지 소요될 것이라고 발표하며, 글로벌 LNG 공급 부족이 당분간 지속될 것임을 시사",
-      "insight": "LNG 공급 차질 장기화로 글로벌 가스 가격 하방 경직성이 강화되며, 에너지 수입국 인플레이션 압력이 지속되어 연준의 금리 인하 시점을 지연시키는 구조적 요인으로 작용",
+      "fact": "독일 지멘스 에너지와 사우디 간 15억 달러 규모 계약 체결로, 사우디가 중국·러시아에서 서방 구권으로의 에너지 협력 복귀를 시사하고 있습니다.",
+      "insight": "중동 에너지 공급망의 서방 편향 재편은 장기적으로 글로벌 에너지 수급 안정화에 기여할 수 있으나, 단기적으로는 지정학적 긴장 완화보다는 인프라 투자 확대에 초점이 맞춰져 있습니다.",
       "sources": [
         "Oilprice.com"
-      ]
-    },
-    {
-      "id": "theme_2",
-      "title": "연준 금리 인상 확정 및 후속 리스크",
-      "sentiment": "bearish",
-      "axes": {
-        "primary_axis": "policy_rates",
-        "secondary_axes": [
-          "supply_flow"
-        ],
-        "horizon": "swing",
-        "actors": [
-          "policy_maker"
-        ],
-        "markets": [
-          "US Equity",
-          "US Bond"
-        ],
-        "sectors": [
-          "금융",
-          "성장주"
-        ],
-        "tickers": []
-      },
-      "fact": "연준은 이번 주 FOMC 회의에서 기준금리를 25bp 인상하여 4.00~4.25% 범위로 조정할 것으로 시장이 완전히 가격 반영했으며, 이는 향후 통화정책 경로에서 가장 쉬운 결정이지만 후속 조치가 더 어려울 것임을 시사",
-      "insight": "금리 인상으로 달러 강세 압력이 지속되며 신흥국 자본 유출 리스크가 확대되고, 고금리 환경이 성장주 밸류에이션을 압박하여 에너지·방산 등 실물 자산 선호로 자금 이동",
-      "sources": [
-        "CNBC Finance"
-      ]
-    },
-    {
-      "id": "theme_3",
-      "title": "리비아 지정학 리스크 및 원유 공급 불안",
-      "sentiment": "bearish",
-      "axes": {
-        "primary_axis": "sector_theme",
-        "secondary_axes": [
-          "supply_flow"
-        ],
-        "horizon": "swing",
-        "actors": [
-          "foreign",
-          "policy_maker"
-        ],
-        "markets": [
-          "Global Energy"
-        ],
-        "sectors": [
-          "원유",
-          "방산"
-        ],
-        "tickers": []
-      },
-      "fact": "리비아의 칼리파 하프타르가 러시아와 터키 사이에서 균형을 맞추는 가운데, 튀르키예-아프리카 정상회의가 무기한 연기되며 리비아 동부에서의 러시아 영향력과 원유 생산 안정성에 대한 우려가 고조",
-      "insight": "리비아 지정학 불안으로 원유 공급 차질 리스크가 부각되며, 중동·북아프리카 에너지 인프라에 대한 지정학 프리미엄이 원유 가격에 반영되어 에너지 섹터 변동성 확대",
-      "sources": [
-        "Oilprice.com"
-      ]
-    },
-    {
-      "id": "theme_4",
-      "title": "데이터센터 전력 수요 증가 및 관련 기업 IPO",
-      "sentiment": "bullish",
-      "axes": {
-        "primary_axis": "earnings",
-        "secondary_axes": [
-          "sector_theme"
-        ],
-        "horizon": "structural",
-        "actors": [
-          "corporate"
-        ],
-        "markets": [
-          "KOSDAQ"
-        ],
-        "sectors": [
-          "전력기기",
-          "데이터센터"
-        ],
-        "tickers": [
-          "케이티이"
-        ]
-      },
-      "fact": "선박 전력제어 기업 케이티이가 데이터센터용 배전반 사업 확대를 발표하고, 12월 23일 코스닥 상장을 목표로 535억~648억원 규모의 공모를 진행하며 조선·방산 고도화 및 육상 전력 확대 전략을 추진",
-      "insight": "AI 데이터센터 확산으로 전력 인프라 수요가 급증하며, 전력 제어·배전반 기업들의 수주 모멘텀이 강화되어 관련 섹터 밸류에이션 재평가 기대",
-      "sources": [
-        "연합뉴스 마켓+"
       ]
     }
   ],
-  "articles": [],
+  "articles": [
+    {
+      "index": 1,
+      "source": "연합뉴스 경제",
+      "title": "인터넷은행 1인당 생산성, 5대 은행의 1.5배…격차는 축소",
+      "summary": "인터넷은행의 1인당 생산성이 5대 은행의 1.5배에 달하며, 인터넷은행은 채용 확대, 시중은행은 인력 축소로 생산성 격차가 축소되고 있습니다.",
+      "sentiment": "neutral",
+      "primary_axis": "sector_theme",
+      "horizon": "swing",
+      "actors": []
+    },
+    {
+      "index": 2,
+      "source": "CNBC Economy",
+      "title": "연준 설문: 12월 인상 후, 인플레 우려로 봄철 추가 인상 시사",
+      "summary": "유가 하락에도 불구하고, 응답자의 다수는 인플레이션 문제로 인해 연준이 12월에 금리를 인상하고 봄철에 한 번 더 인상할 것으로 예상하고 있습니다.",
+      "sentiment": "bearish",
+      "primary_axis": "sector_theme",
+      "horizon": "swing",
+      "actors": []
+    }
+  ],
   "flows": {
     "sentiment": "mixed",
-    "market_supply": "금리 인상 확정으로 성장주 매도 압력 지속, 에너지 섹터로 자금 이동",
-    "foreign": "달러 강세 압력으로 신흥국 주식시장에서 외국인 자금 유출 가능성, 에너지 자산 선호",
-    "institution": "에너지 가격 하방 경직성 기대에 따른 에너지·방산 섹터 비중 확대",
-    "supply_takeaway": "금리 인상과 에너지 공급 차질 장기화가 겹치며, 안전자산 선호와 에너지 섹터 실물 자산 선호가 공존하는 복합적 수급 구도"
+    "market_supply": "매크로 금리 인상 우려로 인한 성장주 매도 압력과, AI·보안 테마에 따른 선택적 매수세가 공존하며 지수 방향성보다 섹터 간 차별화가 두드러집니다.",
+    "foreign": "에너지발 인플레 우려로 인한 달러 강세 및 금리 상승 기대가 외국인 자금의 위험자산 선호도를 낮추는 요인으로 작용하고 있습니다.",
+    "institution": "양자내성암호 도입 및 AI 해킹 대응을 위한 보안 인프라 투자 확대가 기관 및 기업들의 Capex 배분 변화를 유도하고 있습니다.",
+    "supply_takeaway": "매크로 리스크 헤지 수요와 보안 인프라 교체 수요가 교차하는 구간으로, 방어적 성격의 보안주와 에너지 관련주에 자금이 쏠리는 양상입니다."
   },
   "policy_and_rates": {
     "sentiment": "bearish",
-    "rates_and_fx": "연준 기준금리 4.00~4.25%로 인상 확정, 달러 강세 압력 지속",
-    "policy_and_industry": "카타르 LNG 증설 지연으로 글로벌 에너지 공급 불안 지속, 리비아 지정학 리스크로 원유 공급 차질 우려"
+    "rates_and_fx": "호르무즈 해협 봉쇄로 인한 에너지 가격 상승이 인플레이션을 고착화시켜, 연준의 12월 및 봄철 추가 금리 인상 가능성이 높아지고 있습니다.",
+    "policy_and_industry": "사우디와 서방 간 에너지 협력 강화 및 미국 내 프로페인 수요 증가에 따른 인프라 확충 정책이 진행 중이며, 금융권은 양자컴퓨팅 시대에 대비한 보안 정책 전환을 가속화하고 있습니다."
   },
   "earnings_momentum": {
     "sentiment": "mixed",
-    "highlights": "LNG 공급 부족 장기화로 가스 기업 마진 방어력 강화, 데이터센터 전력 수요 증가로 전력기기 기업 수주 모멘텀 부각"
+    "highlights": "사이버보안 기업들의 ARR 성장세와 인터넷은행의 생산성 우위가 확인되는 반면, 에너지 비용 상승으로 인한 가계·기업 부담은 유틸리티 및 소비재 섹터의 마진 압박 요인으로 작용합니다."
   },
   "checkpoints": [
     {
-      "text": "연준 FOMC 회의 결과 및 파월 의장 기자회견에서 향후 금리 경로 시사점 확인",
+      "text": "연준 12월 FOMC 회의 결과 및 점도표 변경 여부",
       "axis": "policy_rates",
+      "horizon": "swing"
+    },
+    {
+      "text": "호르무즈 해협 봉쇄 해제 여부 및 국제 유가 변동",
+      "axis": "supply_flow",
       "horizon": "intraday"
     },
     {
-      "text": "카타르 북부 가스전 증설 프로젝트 진행 상황 및 2029년 생산 정상화 가능성 재확인",
-      "axis": "supply_flow",
-      "horizon": "structural"
-    },
-    {
-      "text": "리비아 튀르키예-아프리카 정상회의 재개 여부 및 러시아-터키 간 군사적 긴장 변화 모니터링",
+      "text": "국내 5대 은행 양자내성암호 시범 적용 일정 및 관련 보안주 수급",
       "axis": "sector_theme",
-      "horizon": "swing"
-    },
-    {
-      "text": "케이티이 IPO 수요 예측 결과 및 데이터센터 전력 인프라 관련 기업 수주 동향 확인",
-      "axis": "earnings",
-      "horizon": "swing"
+      "horizon": "structural"
     }
   ],
   "snapshot_url": "https://junghh21.github.io/SNAPSHOT/",
