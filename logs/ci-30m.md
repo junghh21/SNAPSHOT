@@ -237094,3 +237094,32 @@ Workflow completed with status: completed
 {'ok': True, 'result': {'message_id': 62202, 'from': {'id': 8490037832, 'is_bot': True, 'first_name': '🚀', 'username': 'Coin_vn1_bot'}, 'chat': {'id': -1003016231971, 'title': '코인그룹', 'type': 'supergroup'}, 'date': 1796833974, 'text': '3VqSS:  0H/s (268401)'}}
 [SITE] wrote index.html (16 images, 4 summaries)
 ```
+
+## 30m @ 2026-12-10 02:13:38 KST — ok (run #8251)
+```
+{'ok': True, 'result': {'message_id': 268454, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1796835747, 'text': '📊 cboe-vix'}}
+{'ok': True, 'result': {'message_id': 268455, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1796835749, 'photo': [{'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEGKdrGYml2WrLln27YNedbGPuxDTBlAACXhdrG58VyVRu0rRge6QjWAEAAwIAA3MAAz0E', 'file_unique_id': 'AQADXhdrG58VyVR4', 'file_size': 735, 'width': 90, 'height': 51}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEGKdrGYml2WrLln27YNedbGPuxDTBlAACXhdrG58VyVRu0rRge6QjWAEAAwIAA20AAz0E', 'file_unique_id': 'AQADXhdrG58VyVRy', 'file_size': 9046, 'width': 320, 'height': 180}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEGKdrGYml2WrLln27YNedbGPuxDTBlAACXhdrG58VyVRu0rRge6QjWAEAAwIAA3gAAz0E', 'file_unique_id': 'AQADXhdrG58VyVR9', 'file_size': 39042, 'width': 776, 'height': 437}]}}
+{'ok': True, 'result': {'message_id': 268456, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1796835751, 'photo': [{'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEGKhrGYmnTgN0VWhCPRE1PExDskpWdgACXxdrG58VyVRER8QIwkYiKAEAAwIAA3MAAz0E', 'file_unique_id': 'AQADXxdrG58VyVR4', 'file_size': 692, 'width': 90, 'height': 51}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEGKhrGYmnTgN0VWhCPRE1PExDskpWdgACXxdrG58VyVRER8QIwkYiKAEAAwIAA20AAz0E', 'file_unique_id': 'AQADXxdrG58VyVRy', 'file_size': 7964, 'width': 320, 'height': 180}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEGKhrGYmnTgN0VWhCPRE1PExDskpWdgACXxdrG58VyVRER8QIwkYiKAEAAwIAA3gAAz0E', 'file_unique_id': 'AQADXxdrG58VyVR9', 'file_size': 37889, 'width': 776, 'height': 437}]}}
+{'ok': True, 'result': {'message_id': 268457, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1796835752, 'text': '📊 vixcentral-term'}}
+{'ok': True, 'result': {'message_id': 268458, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1796835753, 'photo': [{'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEGKprGYmp-rakeFrXmSU1ofTnAAG2szkAAmAXaxufFclUOFh-KfXlpfQBAAMCAANzAAM9BA', 'file_unique_id': 'AQADYBdrG58VyVR4', 'file_size': 772, 'width': 90, 'height': 45}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEGKprGYmp-rakeFrXmSU1ofTnAAG2szkAAmAXaxufFclUOFh-KfXlpfQBAAMCAANtAAM9BA', 'file_unique_id': 'AQADYBdrG58VyVRy', 'file_size': 11411, 'width': 320, 'height': 160}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEGKprGYmp-rakeFrXmSU1ofTnAAG2szkAAmAXaxufFclUOFh-KfXlpfQBAAMCAAN5AAM9BA', 'file_unique_id': 'AQADYBdrG58VyVR-', 'file_size': 41380, 'width': 801, 'height': 401}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEGKprGYmp-rakeFrXmSU1ofTnAAG2szkAAmAXaxufFclUOFh-KfXlpfQBAAMCAAN4AAM9BA', 'file_unique_id': 'AQADYBdrG58VyVR9', 'file_size': 43681, 'width': 800, 'height': 400}]}}
+{'ok': True, 'result': {'message_id': 268459, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1796835754, 'text': '📊 tradingview-ng-futures'}}
+{'ok': True, 'result': {'message_id': 268460, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1796835756, 'photo': [{'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEGKxrGYmsIXHwYEzV04rvZZWmNp5hZgACYRdrG58VyVTG1IkEqm5BjgEAAwIAA3MAAz0E', 'file_unique_id': 'AQADYRdrG58VyVR4', 'file_size': 755, 'width': 90, 'height': 38}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEGKxrGYmsIXHwYEzV04rvZZWmNp5hZgACYRdrG58VyVTG1IkEqm5BjgEAAwIAA20AAz0E', 'file_unique_id': 'AQADYRdrG58VyVRy', 'file_size': 7759, 'width': 320, 'height': 136}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEGKxrGYmsIXHwYEzV04rvZZWmNp5hZgACYRdrG58VyVTG1IkEqm5BjgEAAwIAA3gAAz0E', 'file_unique_id': 'AQADYRdrG58VyVR9', 'file_size': 34035, 'width': 800, 'height': 339}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEGKxrGYmsIXHwYEzV04rvZZWmNp5hZgACYRdrG58VyVTG1IkEqm5BjgEAAwIAA3kAAz0E', 'file_unique_id': 'AQADYRdrG58VyVR-', 'file_size': 68278, 'width': 1280, 'height': 543}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEGKxrGYmsIXHwYEzV04rvZZWmNp5hZgACYRdrG58VyVTG1IkEqm5BjgEAAwIAA3cAAz0E', 'file_unique_id': 'AQADYRdrG58VyVR8', 'file_size': 96623, 'width': 1720, 'height': 730}]}}
+============================================================
+Workflow completed with status: completed
+============================================================
+[SITE] wrote index.html (16 images, 4 summaries)
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/__w/SNAPSHOT/SNAPSHOT/src/main.py", line 189, in job_coin
+    data = json.loads(decoded_line[6:])
+  File "/usr/local/lib/python3.10/json/__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+  File "/usr/local/lib/python3.10/json/decoder.py", line 337, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+  File "/usr/local/lib/python3.10/json/decoder.py", line 355, in raw_decode
+    raise JSONDecodeError("Expecting value", s, err.value) from None
+json.decoder.JSONDecodeError: Expecting value: line 1 column 1 (char 0)
+{'ok': True, 'result': {'message_id': 62203, 'from': {'id': 8490037832, 'is_bot': True, 'first_name': '🚀', 'username': 'Coin_vn1_bot'}, 'chat': {'id': -1003016231971, 'title': '코인그룹', 'type': 'supergroup'}, 'date': 1796835757, 'text': 'Bitcoin: $50,712.23'}}
+{'ok': True, 'result': {'message_id': 62204, 'from': {'id': 8490037832, 'is_bot': True, 'first_name': '🚀', 'username': 'Coin_vn1_bot'}, 'chat': {'id': -1003016231971, 'title': '코인그룹', 'type': 'supergroup'}, 'date': 1796835759, 'text': 'Ethereum: $1,508.42'}}
+[SITE] wrote index.html (16 images, 4 summaries)
+```
