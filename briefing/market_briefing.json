@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-10 09:34",
+  "generated_at": "2026-12-11 04:12",
   "market_sentiment": "mixed",
-  "sentiment_reason": "연준의 매파적 금리 인상과 중동 원유 수급 불안이 금리·에너지 리스크를 높이는 반면, CPI 둔화 기대와 에너지 인프라 규제 완화는 섹터별 차별화를 유도한다.",
-  "market_headline": "워시 연준의 0.25%p 인상과 중동 원유 물류 차질로 금리·유가 동시 상승 압력, 그러나 CPI 둔화 기대가 밸류에이션 방어선 역할",
-  "one_line_summary": "연준의 독립성 강화와 중동 지정학 리스크가 달러 강세 및 에너지 비용 상승을 유발하지만, 인플레이션 둔화 신호와 가스 파이프라인 규제 완화는 에너지·인프라 섹터의 구조적 수혜를 기대하게 한다.",
+  "sentiment_reason": "11월 CPI 3.7%로 인플레이션 지속이 확인되며 1월 금리 인상 베팅이 강화되었으나, 에너지 비용 하락과 브로드컴 실적 서프라이즈가 기술주 반등을 견인하며 시장이 혼조세를 보임",
+  "market_headline": "CPI 3.7%로 금리 인상 압력 고조 vs 브로드컴 실적 호조로 기술주 방어, 에너지 비용 하락이 물가 안정 요인으로 작용",
+  "one_line_summary": "미국 물가상승률(3.7%)이 금리 경로에 부담을 주지만, 에너지 가격 하락이 이를 상쇄하고 있으며, AI 반도체 실적 모멘텀이 시장 하방 경직성을 제공하고 있음",
   "default_view": "executive",
   "available_views": [
     "executive",
@@ -14,30 +14,93 @@
   "views": {
     "executive": {
       "title": "종합 브리핑",
-      "lead": "연준의 매파적 기조와 중동 원유 수급 불안이 금리 및 유가를 밀어올리지만, CPI 둔화 기대와 에너지 인프라 규제 완화로 에너지·인프라 섹터의 상대적 강세가 예상된다.",
+      "lead": "CPI 3.7%가 금리 인상 기대를 자극했으나, 에너지 비용 하락과 브로드컴 실적 호조가 시장 충격을 흡수하며 기술주 중심의 선택적 강세로 이어짐",
       "focus_axis": "all"
     },
     "flow_radar": {
       "title": "수급·외국인/기관 뷰",
-      "lead": "금리 인상과 지정학 리스크로 위험자산 회피 심리가 확산되며, 에너지 및 인프라 관련 자산으로의 자금 로테이션이 가속화될 가능성이 높다.",
+      "lead": "금리 인상 베팅 강화에도 불구하고 AI 반도체 실적 모멘텀이 외국인 자금의 기술주 매수세를 유지시키는 핵심 동인으로 작용",
       "focus_axis": "supply_flow"
     },
     "policy_rate": {
       "title": "정책·금리·거시 뷰",
-      "lead": "연준의 0.25%p 금리 인상과 트럼프 행정부의 압박 무력화는 달러 강세와 채권금리 상승을 견인하며, 중동 원유 물류 차질은 에너지 물가를 통해 인플레이션 기대를 재점화한다.",
+      "lead": "11월 CPI 3.7%와 재정 적자 확대(전년 대비 28% 증가)가 금리 상방 압력을 높이지만, 에너지 비용 하락이 물가 안정에 기여하며 정책 대응 여지를 확보",
       "focus_axis": "policy_rates"
     },
     "earnings_watch": {
       "title": "실적·업황 모멘텀 뷰",
-      "lead": "셰브런의 퍼미안 유전 생산량 동결과 아르헨티나·가이아나로의 투자 전환은 미국 셰일 오일 마진 압박 요인이지만, 가스 파이프라인 규제 완화는 인프라 건설사 및 가스 생산사의 장기 수익성 개선에 유리하다.",
+      "lead": "브로드컴의 실적 서프라이즈로 주가 8.69% 급등하며 AI 반도체 섹터의 이익 성장 기대가 재확인되고, E&P 기업들의 현금흐름 개선이 배당·자사주 매입 여력을 확대",
       "focus_axis": "earnings"
     }
   },
   "top_themes": [
     {
       "id": "theme_1",
-      "title": "연준 매파적 전환과 금리 상승 압력",
+      "title": "CPI 3.7%와 금리 인상 베팅 강화",
       "sentiment": "bearish",
+      "axes": {
+        "primary_axis": "policy_rates",
+        "secondary_axes": [
+          "supply_flow"
+        ],
+        "horizon": "swing",
+        "actors": [
+          "policy_maker",
+          "foreign"
+        ],
+        "markets": [
+          "US_Equity",
+          "US_Bond"
+        ],
+        "sectors": [
+          "기술주",
+          "채권"
+        ],
+        "tickers": []
+      },
+      "fact": "11월 미국 CPI는 전월 대비 0.1% 하락했으나 전년 대비 3.7% 상승하며, 시장에서는 1월 금리 인상 베팅이 강화됨",
+      "insight": "인플레이션 지속이 금리 상방 압력으로 작용하며 고금리 민감 자산인 기술주 밸류에이션에 부담을 주지만, 에너지 비용 하락이 이를 부분적으로 상쇄",
+      "sources": [
+        "CNBC Economy",
+        "연합뉴스 마켓+"
+      ]
+    },
+    {
+      "id": "theme_2",
+      "title": "브로드컴 실적 서프라이즈와 AI 반도체 모멘텀",
+      "sentiment": "bullish",
+      "axes": {
+        "primary_axis": "earnings",
+        "secondary_axes": [
+          "sector_theme"
+        ],
+        "horizon": "swing",
+        "actors": [
+          "corporate",
+          "foreign"
+        ],
+        "markets": [
+          "US_Equity"
+        ],
+        "sectors": [
+          "반도체",
+          "AI"
+        ],
+        "tickers": [
+          "AVGO"
+        ]
+      },
+      "fact": "브로드컴은 실적 서프라이즈를 기록하며 주가가 8.69% 급등했고, 이는 나스닥 지수의 상승 전환을 견인",
+      "insight": "AI 인프라 투자 지속성이 확인되며 반도체 섹터의 이익 성장 기대가 재확인되고, 금리 인상 우려에도 불구하고 기술주 내 선택적 매수세가 유입",
+      "sources": [
+        "연합뉴스 마켓+",
+        "한국경제 증권"
+      ]
+    },
+    {
+      "id": "theme_3",
+      "title": "에너지 비용 하락과 물가 안정 효과",
+      "sentiment": "bullish",
       "axes": {
         "primary_axis": "policy_rates",
         "secondary_axes": [
@@ -49,103 +112,74 @@
         ],
         "markets": [
           "US_Equity",
-          "US_Bond"
+          "Commodity"
         ],
         "sectors": [
-          "금융",
-          "테크"
+          "에너지",
+          "소비재"
         ],
         "tickers": []
       },
-      "fact": "케빈 워시 연준 의장은 주식 시장 매도세에도 불구하고 필요 시 금리 인상을 단행할 것이며, 트럼프 대통령의 금리 인하 압박을 무시하고 0.25%p 인상을 만장일치로 결정했다.",
-      "insight": "연준의 독립성 강화와 매파적 스탠스는 달러 강세와 채권금리 상승을 유발하여, 금리 민감형 자산(테크, 성장주)의 밸류에이션 부담을 높이고 안전자산 선호 심리를 자극한다.",
+      "fact": "11월 CPI 하락의 주요 원인은 에너지 비용 감소였으며, 이는 인플레이션 지속세를 완화하는 요인으로 작용",
+      "insight": "에너지 가격 하락이 소비자 물가 안정에 기여하며, 금리 인상 압력을 완화하는 긍정적 요인으로 작용하고 있음",
       "sources": [
-        "CNBC Economy",
+        "CNBC Economy"
+      ]
+    },
+    {
+      "id": "theme_4",
+      "title": "DL케미칼의 석유화학 공급과잉 해소 전략",
+      "sentiment": "neutral",
+      "axes": {
+        "primary_axis": "sector_theme",
+        "secondary_axes": [
+          "earnings"
+        ],
+        "horizon": "structural",
+        "actors": [
+          "corporate"
+        ],
+        "markets": [
+          "KOSPI"
+        ],
+        "sectors": [
+          "석유화학"
+        ],
+        "tickers": [
+          "003440"
+        ]
+      },
+      "fact": "DL케미칼은 여천NCC 지분율을 50%로 확대하기 위해 1조1,742억원을 추가 취득하며, 석유화학 공급과잉 해소와 경쟁력 강화를 목표로 함",
+      "insight": "석유화학 업계의 구조조정 및 공급 조절 움직임이 가속화되며, 장기적으로 업황 안정화에 기여할 것으로 보이나 단기적으로는 자본 지출 부담이 존재",
+      "sources": [
         "연합뉴스 경제"
       ]
     },
     {
-      "id": "theme_2",
-      "title": "중동 지정학 리스크와 원유 수급 불안",
-      "sentiment": "bullish",
+      "id": "theme_5",
+      "title": "미국 재정 적자 확대와 채무 부담",
+      "sentiment": "bearish",
       "axes": {
-        "primary_axis": "supply_flow",
+        "primary_axis": "policy_rates",
         "secondary_axes": [
-          "policy_rates"
-        ],
-        "horizon": "swing",
-        "actors": [
-          "foreign",
-          "corporate"
-        ],
-        "markets": [
-          "Global_Energy"
-        ],
-        "sectors": [
-          "정유",
-          "에너지"
-        ],
-        "tickers": []
-      },
-      "fact": "호르무즈 해협에서의 탱커 공격 지속으로 미국은 원유 트레이더들에게 중동 원유 유출 증대를 요청했으며, 이는 해군 봉쇄와 이란 시설 폭격이 수급 안정에 실패했음을 시사한다.",
-      "insight": "중동 원유 물류 차질은 단기적으로 국제 유가 상승 압력으로 작용하며, 에너지 비용 상승을 통해 인플레이션 기대를 재점화하고 정유·에너지 섹터의 마진 개선 기대를 높인다.",
-      "sources": [
-        "Oilprice.com"
-      ]
-    },
-    {
-      "id": "theme_3",
-      "title": "에너지 인프라 규제 완화와 가스 파이프라인 가속",
-      "sentiment": "bullish",
-      "axes": {
-        "primary_axis": "sector_theme",
-        "secondary_axes": [
-          "policy_rates"
+          "supply_flow"
         ],
         "horizon": "structural",
         "actors": [
           "policy_maker"
         ],
         "markets": [
+          "US_Bond",
           "US_Equity"
         ],
         "sectors": [
-          "인프라",
-          "에너지"
+          "채권",
+          "국채"
         ],
         "tickers": []
       },
-      "fact": "미국 의회는 수십 년 만에 최대 규모의 인허가 개혁 법안을 통과시켜 가스 파이프라인 건설을 가속화하고 태양광 프로젝트에는 시간 제한을 두었다.",
-      "insight": "가스 파이프라인 인허가 절차 간소화는 인프라 건설사 및 가스 생산사의 프로젝트 수익성 개선과 투자 회수 기간 단축을 유도하며, 장기적 에너지 안보 강화에 기여한다.",
-      "sources": [
-        "RBN Energy"
-      ]
-    },
-    {
-      "id": "theme_4",
-      "title": "CPI 둔화 기대와 에너지 가격 하락 영향",
-      "sentiment": "neutral",
-      "axes": {
-        "primary_axis": "policy_rates",
-        "secondary_axes": [
-          "earnings"
-        ],
-        "horizon": "intraday",
-        "actors": [
-          "policy_maker"
-        ],
-        "markets": [
-          "US_Equity",
-          "US_Bond"
-        ],
-        "sectors": [
-          "소비재",
-          "에너지"
-        ],
-        "tickers": []
-      },
-      "fact": "11월 CPI는 에너지 가격 완화로 헤드라인 기준 0.1% 하락이 예상되며, 연준의 물가 목표 달성은 아직 먼 상태지만 일부 호재가 포함될 것으로 보인다.",
-      "insight": "에너지 가격 하락은 소비자 물가 둔화에 기여하여 연준의 추가 긴축 압력을 완화할 수 있으나, 중동 지정학 리스크로 인한 유가 변동성은 인플레이션 기대를 불안정하게 만든다.",
+      "fact": "미국 11월 재정 적자는 1,826억 달러로, 회계연도 초기 2개월 만에 5,866억 달러에 달하며 전년 대비 28% 증가",
+      "insight": "채무 조달 부담이 커지며 장기 금리 상방 압력을 높이고, 이는 주식 시장 밸류에이션에 부담으로 작용할 수 있음",
       "sources": [
         "CNBC Economy"
       ]
@@ -154,35 +188,25 @@
   "articles": [],
   "flows": {
     "sentiment": "mixed",
-    "market_supply": "연준의 매파적 금리 인상과 중동 지정학 리스크로 위험자산 회피 심리가 확산되며, 에너지 및 인프라 섹터로의 자금 로테이션이 가속화될 가능성이 높다.",
-    "foreign": "달러 강세와 채권금리 상승으로 외국인 자금의 위험자산 이탈 압력이 커지며, 에너지 및 인프라 관련 자산으로의 이동이 예상된다.",
-    "institution": "기관 투자자들은 연준의 독립성 강화와 에너지 인프라 규제 완화를 반영하여 포트폴리오를 조정하며, 장기적 에너지 안보 강화에 기여하는 자산에 대한 배분을 확대할 것이다.",
-    "supply_takeaway": "금리 인상과 지정학 리스크로 인한 안전자산 선호 심리가 우세하지만, 에너지 및 인프라 섹터의 구조적 수혜 기대가 부분적 매수세를 견인한다."
+    "market_supply": "CPI 발표 후 금리 인상 베팅 강화로 시장 전반에 부담이 있었으나, 브로드컴 실적 호조로 기술주 중심으로 매수세가 유입되며 혼조세 형성",
+    "foreign": "금리 인상 우려에도 불구하고 AI 반도체 실적 모멘텀에 힘입어 외국인 자금이 기술주에 집중되는 양상",
+    "institution": "에너지 비용 하락과 물가 안정 기대가 기관의 방어적 포지셔닝을 완화시키는 요인으로 작용",
+    "supply_takeaway": "금리 인상 압력과 실적 모멘텀이 공존하는 상황에서 섹터별 차별화 매수가 지속될 것으로 보임"
   },
   "policy_and_rates": {
     "sentiment": "bearish",
-    "rates_and_fx": "연준의 0.25%p 금리 인상과 매파적 스탠스는 달러 강세와 채권금리 상승을 유발하며, 중동 원유 물류 차질은 에너지 물가를 통해 인플레이션 기대를 재점화한다.",
-    "policy_and_industry": "미국 의회의 에너지 인프라 인허가 개혁 법안 통과로 가스 파이프라인 건설이 가속화되며, DL이앤씨와 금호건설의 ESG 및 품질 인증 획득은 국내 건설사의 글로벌 경쟁력 강화에 기여한다."
+    "rates_and_fx": "11월 CPI 3.7%로 인플레이션 지속이 확인되며 1월 금리 인상 베팅이 강화되고, 재정 적자 확대(전년 대비 28% 증가)가 채권 금리 상방 압력을 높임",
+    "policy_and_industry": "에너지 비용 하락이 물가 안정에 기여하며 정책 대응 여지를 확보하고, 아제르바이잔의 전략적 파트너십 체결로 에너지 공급망 다변화 움직임이 관찰됨"
   },
   "earnings_momentum": {
-    "sentiment": "mixed",
-    "highlights": "셰브런의 퍼미안 유전 생산량 동결과 아르헨티나·가이아나로의 투자 전환은 미국 셰일 오일 마진 압박 요인이지만, 가스 파이프라인 규제 완화는 인프라 건설사 및 가스 생산사의 장기 수익성 개선에 유리하다."
+    "sentiment": "bullish",
+    "highlights": "브로드컴의 실적 서프라이즈로 주가 8.69% 급등하며 AI 반도체 섹터의 이익 성장 기대가 재확인되고, E&P 기업들의 현금흐름 개선이 배당·자사주 매입 여력을 확대"
   },
   "checkpoints": [
     {
-      "text": "11월 CPI 발표에서 에너지 가격 하락 폭과 헤드라인 물가 둔화 속도 확인",
+      "text": "1월 금리 인상 베팅 강화에 따른 채권 금리 변동성 확대 여부",
       "axis": "policy_rates",
-      "horizon": "intraday"
-    },
-    {
-      "text": "호르무즈 해협 탱커 공격 지속 여부 및 미국 원유 트레이더 개입 효과 모니터링",
-      "axis": "supply_flow",
       "horizon": "swing"
-    },
-    {
-      "text": "에너지 인프라 인허가 개혁 법안 통과 후 가스 파이프라인 프로젝트 수주 동향 추적",
-      "axis": "sector_theme",
-      "horizon": "structural"
     }
   ],
   "snapshot_url": "https://junghh21.github.io/SNAPSHOT/",
