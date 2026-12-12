@@ -853,8 +853,17 @@ def build_html_dashboard(data: dict, kept_articles: list[dict], rejected_article
 import requests
 import llm_chain
 
+def _json_object_ok(text: str) -> bool:
+    found = re.search(r"\{[\s\S]*\}", text)
+    try:
+        data = json.loads(found.group(0) if found else text)
+    except ValueError:
+        return False
+    return isinstance(data, dict) and bool(data)
+
+
 def call_remote_llm(system_prompt: str, user_prompt: str, max_tokens: int = 1800, temperature: float = 0.1) -> str:
-    return llm_chain.chat(system_prompt, user_prompt, max_tokens=max_tokens, temperature=temperature)
+    return llm_chain.chat(system_prompt, user_prompt, max_tokens=max_tokens, temperature=temperature, accept=_json_object_ok)
 
 
 def _extract_file_text(path: Path, max_chars: int = 4000) -> str:

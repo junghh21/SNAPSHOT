@@ -157,20 +157,22 @@ def chat(system: str, user: str, max_tokens: int = 1800, temperature: float = 0.
             return text
     url = fallback_url()
     if url and _wait_fallback_ready(url):
-        text = _post(
-            url,
-            "",
-            fallback_model(),
-            system,
-            user,
-            max_tokens,
-            temperature,
-            _int_env("LLM_FALLBACK_TIMEOUT_S", 900),
-            _extra("LLM_FALLBACK_EXTRA_BODY"),
-            "러너 폴백 LLM",
-        )
-        if text and ok(text):
-            LAST["model"] = fallback_model()
-            LAST["via"] = "runner"
-            return text
+        for attempt in range(max(1, _int_env("LLM_FALLBACK_TRIES", 3))):
+            text = _post(
+                url,
+                "",
+                fallback_model(),
+                system,
+                user,
+                max_tokens,
+                min(0.6, temperature + 0.15 * attempt),
+                _int_env("LLM_FALLBACK_TIMEOUT_S", 900),
+                _extra("LLM_FALLBACK_EXTRA_BODY"),
+                "러너 폴백 LLM",
+            )
+            if text and ok(text):
+                LAST["model"] = fallback_model()
+                LAST["via"] = "runner"
+                return text
+            print(f"    ⚠️ 러너 폴백 응답이 형식에 맞지 않아 재시도 ({attempt + 1})")
     return ""
