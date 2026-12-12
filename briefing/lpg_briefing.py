@@ -7,6 +7,8 @@ from datetime import datetime
 from pathlib import Path
 
 import requests
+
+import llm_chain
 from bs4 import BeautifulSoup
 
 LPG_RSS_FEEDS = [
@@ -228,21 +230,8 @@ def summarize_lpg_with_llm(articles: list[dict], opinet: dict) -> dict:
         "summary": "가스신문·i-gas저널·투데이에너지·에너지데일리·에너지신문·한국에너지신문에서 선별한 중요 LPG 이슈 5건입니다.",
         "top_articles": fallback_items,
     }
-    api_key = (os.environ.get("LLM_API_KEY") or os.environ.get("GROQ_API_KEY") or "").strip()
-    if not api_key or not articles:
+    if not llm_chain.available() or not articles:
         return fallback
-    api_url = os.environ.get("LLM_API_URL", "https://api.groq.com/openai/v1/chat/completions").strip()
-    model = os.environ.get("LLM_MODEL", "Qwen4-35B-A3B").strip()
-    try:
-        timeout_s = max(10, int(os.environ.get("LLM_TIMEOUT_S", "45")))
-    except ValueError:
-        timeout_s = 45
-    try:
-        extra_body = json.loads(os.environ.get("LLM_EXTRA_BODY", "") or "{}")
-    except ValueError:
-        extra_body = {}
-    if not isinstance(extra_body, dict):
-        extra_body = {}
     lines = [f"[{i+1}] ({a['category']} | {a['source']}) {a['title']} - {a['summary'][:140]}" for i, a in enumerate(articles[:12])]
     w_txt = ", ".join(f"{x['week']}: 프로판 {x['propane']} / 부탄 {x['butane']}" for x in opinet.get("weeks", []))
     prompt = (
@@ -256,32 +245,25 @@ def summarize_lpg_with_llm(articles: list[dict], opinet: dict) -> dict:
         f"다음 JSON 객체만 출력하세요:\n"
         f'{{"headline":"핵심 헤드라인 1문장","summary":"전체 요약 1~2문장","top_articles":[{{"index":1,"meaning":"해당 기사에서 무엇이 달라지며 현장·가격·안전에 어떤 의미가 있는지 1~2문장"}}]}}'
     )
+    system_prompt = "당신은 국내 LPG 산업·유통·용기·안전 전문 애널리스트입니다. 반드시 후보 기사의 index와 해당 기사의 의미(meaning)만 순수 JSON으로 출력하세요."
+
+    def parsed_ok(text: str) -> bool:
+        try:
+            found = re.search(r"\{.*\}", text, flags=re.DOTALL)
+            data = json.loads(found.group(0) if found else text)
+        except ValueError:
+            return False
+        return isinstance(data, dict) and bool(data.get("headline"))
+
+    model = llm_chain.primary_model()
     try:
-        resp = requests.post(
-            api_url,
-            headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
-            json={
-                "model": model,
-                "messages": [
-                    {"role": "system", "content": "당신은 국내 LPG 산업·유통·용기·안전 전문 애널리스트입니다. 반드시 후보 기사의 index와 해당 기사의 의미(meaning)만 순수 JSON으로 출력하세요."},
-                    {"role": "user", "content": prompt},
-                ],
-                "temperature": 0.1,
-                "max_tokens": 1100,
-                "response_format": {"type": "json_object"},
-                **extra_body,
-            },
-            timeout=timeout_s,
-        )
-        if resp.ok:
-            txt = resp.json()["choices"][0]["message"]["content"].strip()
-            txt = re.sub(r"<think>[\s\S]*?</think>", "", txt).strip()
-            if "</think>" in txt:
-                txt = txt.split("</think>")[-1].strip()
+        txt = llm_chain.chat(system_prompt, prompt, max_tokens=1100, temperature=0.1, accept=parsed_ok)
+        model = llm_chain.LAST["model"] or model
+        if txt:
             m = re.search(r"\{.*\}", txt, flags=re.DOTALL)
             parsed = json.loads(m.group(0) if m else txt)
             if isinstance(parsed, dict) and parsed.get("headline"):
-                LLM_USED.append({"purpose": "기사 선별·요약", "model": model, "via": os.environ.get("LLM_VIA", "remote")})
+                LLM_USED.append({"purpose": "기사 선별·요약", "model": model, "via": llm_chain.LAST["via"] or "remote"})
                 out_top = []
                 seen_idx: set[int] = set()
                 for item in (parsed.get("top_articles") or []):

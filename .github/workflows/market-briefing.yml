@@ -43,12 +43,13 @@ jobs:
     env:
       TZ: Asia/Seoul
       REPO_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
-      LLM_API_URL: http://127.0.0.1:18090/v1/chat/completions
-      LLM_API_KEY: runner
-      LLM_MODEL: Qwen4-35B-A3B
-      LLM_VIA: runner
-      LLM_TIMEOUT_S: '900'
-      LLM_EXTRA_BODY: '{"chat_template_kwargs":{"enable_thinking":false},"min_p":0.01,"presence_penalty":1.5,"repeat_penalty":1.05,"cache_prompt":true}'
+      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
+      LLM_MODEL: qwen/qwen3.8-27b
+      LLM_GAP_S: '180'
+      LLM_FALLBACK_URL: http://127.0.0.1:18090/v1/chat/completions
+      LLM_FALLBACK_MODEL: Qwen4-35B-A3B
+      LLM_FALLBACK_TIMEOUT_S: '900'
+      LLM_FALLBACK_EXTRA_BODY: '{"chat_template_kwargs":{"enable_thinking":false},"min_p":0.01,"presence_penalty":1.5,"repeat_penalty":1.05,"cache_prompt":true}'
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       SNAPSHOT_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
@@ -58,9 +59,9 @@ jobs:
           git config --global --add safe.directory '*'
           git clone --depth 1 -b gh-pages "$REPO_URL" site || mkdir -p site
 
-      - name: Start Qwen4-35B-A3B server on the runner
-        continue-on-error: true
+      - name: Start Qwen4-35B-A3B fallback server in the background
         run: |
+          cat > /tmp/start_llama.sh <<'SCRIPT'
           set -e
           B=b13171
           mkdir -p /tmp/llama /tmp/llama_ext /mnt/qwen4
@@ -84,10 +85,9 @@ jobs:
           done
           tail -n 30 /tmp/llama.log || true
           exit 1
-
-      - name: Disable runner LLM when the server did not start
-        if: failure()
-        run: echo "LLM_API_KEY=" >> "$GITHUB_ENV"
+          SCRIPT
+          chmod +x /tmp/start_llama.sh
+          nohup bash /tmp/start_llama.sh > /tmp/start_llama.log 2>&1 &
 
       - name: Run market briefing & update snapshot top
         env:

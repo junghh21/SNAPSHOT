@@ -19,5 +19,6 @@ WORKDIR /app
 COPY requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir -r /app/requirements.txt
 
+COPY llm_chain.py /app/llm_chain.py
 COPY market_briefing.py /app/market_briefing.py
 COPY lpg_briefing.py /app/lpg_briefing.py

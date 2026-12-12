@@ -440,29 +440,8 @@ def llm_usage_list() -> list[dict]:
     return list(LLM_USAGE.values())
 
 
-DEFAULT_LLM_MODEL = "Qwen4-35B-A3B"
-
-
 def remote_model_name() -> str:
-    return _RESOLVED_MODEL or os.environ.get("LLM_MODEL", DEFAULT_LLM_MODEL).strip()
-
-
-def llm_timeout_s(default: int = 60) -> int:
-    try:
-        return max(10, int(os.environ.get("LLM_TIMEOUT_S", str(default))))
-    except ValueError:
-        return default
-
-
-def llm_extra_body() -> dict:
-    raw = os.environ.get("LLM_EXTRA_BODY", "").strip()
-    if not raw:
-        return {}
-    try:
-        data = json.loads(raw)
-    except ValueError:
-        return {}
-    return data if isinstance(data, dict) else {}
+    return llm_chain.LAST["model"] or llm_chain.primary_model()
 
 
 def local_model_name(path: str) -> str:
@@ -530,7 +509,7 @@ def prefilter_candidates(candidates: list[dict], min_score: float = 0.5, max_kep
     kept = []
     rejected = []
     force_local = os.environ.get("FORCE_LOCAL_LLM", "0") in ("1", "true", "TRUE")
-    has_remote = (not force_local) and bool((os.environ.get("LLM_API_KEY") or os.environ.get("GROQ_API_KEY") or "").strip())
+    has_remote = (not force_local) and llm_chain.available()
     filter_model = os.environ.get("FILTER_MODEL_PATH", "/models/qwen2.5-0.5b-instruct-q4_k_m.gguf")
     local_llm = None if has_remote else load_local_llm(filter_model if os.path.exists(filter_model) else None, context_size=2048)
     if has_remote:
@@ -665,7 +644,7 @@ def generate_multiview_json_local(articles: list[dict], ts: str) -> dict:
     force_local = os.environ.get("FORCE_LOCAL_LLM", "0") in ("1", "true", "TRUE")
     json_raw = "" if force_local else call_remote_llm(MULTI_VIEW_SYSTEM_PROMPT, full_prompt, max_tokens=2400, temperature=0.1)
     if json_raw:
-        note_llm("본 요약·다중 관점", remote_model_name(), os.environ.get("LLM_VIA", "remote"))
+        note_llm("본 요약·다중 관점", remote_model_name(), llm_chain.LAST["via"] or "remote")
 
     api_url = "http://localhost:8000/v1/generate"
     payload = json.dumps({
@@ -872,84 +851,10 @@ def build_html_dashboard(data: dict, kept_articles: list[dict], rejected_article
 # 6. 원격 LLM(Groq/OpenAI 호환) + 첨부파일 입출력 + 액션러너 엔트리포인트
 # =========================================
 import requests
-
-_RESOLVED_MODEL: str | None = None
-
-def _discover_model(api_url: str, headers: dict) -> str:
-    models_url = api_url.rsplit("/chat/completions", 1)[0] + "/models"
-    try:
-        r = requests.get(models_url, headers=headers, timeout=15)
-        if not r.ok:
-            print(f"    ⚠️ /models 조회 실패: {r.status_code} {r.text[:160]}")
-            return ""
-        ids = [m.get("id", "") for m in r.json().get("data", []) if isinstance(m, dict) and m.get("id")]
-        print(f"    ℹ️ 사용 가능 모델({len(ids)}개): {', '.join(ids[:20])}")
-        for kw in ("qwen", "llama-3.3-70b", "llama-3.1-8b", "gpt-oss", "llama"):
-            for mid in ids:
-                if kw in mid.lower() and "whisper" not in mid.lower() and "guard" not in mid.lower():
-                    return mid
-        return ids[0] if ids else ""
-    except Exception as e:
-        print(f"    ⚠️ /models 조회 예외: {e}")
-        return ""
-
+import llm_chain
 
 def call_remote_llm(system_prompt: str, user_prompt: str, max_tokens: int = 1800, temperature: float = 0.1) -> str:
-    global _RESOLVED_MODEL
-    api_key = os.environ.get("LLM_API_KEY") or os.environ.get("GROQ_API_KEY") or ""
-    if not api_key.strip():
-        return ""
-    api_url = os.environ.get("LLM_API_URL", "https://api.groq.com/openai/v1/chat/completions").strip()
-    model = remote_model_name()
-    timeout_s = llm_timeout_s()
-    headers = {
-        "Authorization": f"Bearer {api_key.strip()}",
-        "Content-Type": "application/json",
-    }
-    for attempt in range(2):
-        body = {
-            "model": model,
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt},
-            ],
-            "temperature": temperature,
-            "max_tokens": max_tokens,
-            "response_format": {"type": "json_object"},
-            **llm_extra_body(),
-        }
-        try:
-            resp = requests.post(api_url, headers=headers, json=body, timeout=timeout_s)
-            if resp.status_code == 400 and "response_format" in resp.text:
-                body.pop("response_format", None)
-                resp = requests.post(api_url, headers=headers, json=body, timeout=timeout_s)
-            if resp.status_code == 404 and attempt == 0:
-                print(f"    ⚠️ 원격 LLM HTTP 404 ({model}): {resp.text[:160]}")
-                alt = _discover_model(api_url, headers)
-                if alt and alt != model:
-                    print(f"    🔄 대체 모델로 전환: {alt}")
-                    _RESOLVED_MODEL = alt
-                    model = alt
-                    continue
-                return ""
-            if resp.status_code == 429 and attempt == 0:
-                import time
-                wait_s = min(int(float(resp.headers.get("retry-after", "15") or 15)), 45)
-                print(f"    ⏳ 원격 LLM 429 ({model}), {wait_s}초 대기 후 재시도...")
-                time.sleep(wait_s)
-                continue
-            if not resp.ok:
-                print(f"    ⚠️ 원격 LLM HTTP {resp.status_code} ({model}): {resp.text[:200]}")
-                return ""
-            text = resp.json()["choices"][0]["message"]["content"].strip()
-            text = re.sub(r"<think>[\s\S]*?</think>", "", text).strip()
-            if "</think>" in text:
-                text = text.split("</think>")[-1].strip()
-            return text
-        except Exception as e:
-            print(f"    ⚠️ 원격 LLM 호출 실패({model}): {e}")
-            return ""
-    return ""
+    return llm_chain.chat(system_prompt, user_prompt, max_tokens=max_tokens, temperature=temperature)
 
 
 def _extract_file_text(path: Path, max_chars: int = 4000) -> str:
