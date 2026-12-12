@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-12 15:35",
+  "generated_at": "2026-12-12 15:50",
   "market_sentiment": "neutral",
   "sentiment_reason": "",
-  "market_headline": "",
-  "one_line_summary": "",
+  "market_headline": "전북대, '서울대 10개 만들기' 추가 선정 촉구 서명운동 나선다",
+  "one_line_summary": "총 12건의 경제 뉴스/첨부자료를 수집해 정리했습니다.",
   "default_view": "executive",
   "available_views": [
     "executive",
@@ -62,8 +62,8 @@
     },
     {
       "purpose": "본 요약·다중 관점",
-      "model": "Qwen4-35B-A3B",
-      "via": "runner"
+      "model": "LLM 없음(RSS 폴백)",
+      "via": "none"
     }
   ]
 }
