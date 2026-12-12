@@ -440,8 +440,29 @@ def llm_usage_list() -> list[dict]:
     return list(LLM_USAGE.values())
 
 
+DEFAULT_LLM_MODEL = "Qwen4-35B-A3B"
+
+
 def remote_model_name() -> str:
-    return _RESOLVED_MODEL or os.environ.get("LLM_MODEL", "qwen/qwen3.8-27b").strip()
+    return _RESOLVED_MODEL or os.environ.get("LLM_MODEL", DEFAULT_LLM_MODEL).strip()
+
+
+def llm_timeout_s(default: int = 60) -> int:
+    try:
+        return max(10, int(os.environ.get("LLM_TIMEOUT_S", str(default))))
+    except ValueError:
+        return default
+
+
+def llm_extra_body() -> dict:
+    raw = os.environ.get("LLM_EXTRA_BODY", "").strip()
+    if not raw:
+        return {}
+    try:
+        data = json.loads(raw)
+    except ValueError:
+        return {}
+    return data if isinstance(data, dict) else {}
 
 
 def local_model_name(path: str) -> str:
@@ -644,7 +665,7 @@ def generate_multiview_json_local(articles: list[dict], ts: str) -> dict:
     force_local = os.environ.get("FORCE_LOCAL_LLM", "0") in ("1", "true", "TRUE")
     json_raw = "" if force_local else call_remote_llm(MULTI_VIEW_SYSTEM_PROMPT, full_prompt, max_tokens=2400, temperature=0.1)
     if json_raw:
-        note_llm("본 요약·다중 관점", remote_model_name(), "remote")
+        note_llm("본 요약·다중 관점", remote_model_name(), os.environ.get("LLM_VIA", "remote"))
 
     api_url = "http://localhost:8000/v1/generate"
     payload = json.dumps({
@@ -879,7 +900,8 @@ def call_remote_llm(system_prompt: str, user_prompt: str, max_tokens: int = 1800
     if not api_key.strip():
         return ""
     api_url = os.environ.get("LLM_API_URL", "https://api.groq.com/openai/v1/chat/completions").strip()
-    model = _RESOLVED_MODEL or os.environ.get("LLM_MODEL", "qwen/qwen3.8-27b").strip()
+    model = remote_model_name()
+    timeout_s = llm_timeout_s()
     headers = {
         "Authorization": f"Bearer {api_key.strip()}",
         "Content-Type": "application/json",
@@ -894,12 +916,13 @@ def call_remote_llm(system_prompt: str, user_prompt: str, max_tokens: int = 1800
             "temperature": temperature,
             "max_tokens": max_tokens,
             "response_format": {"type": "json_object"},
+            **llm_extra_body(),
         }
         try:
-            resp = requests.post(api_url, headers=headers, json=body, timeout=60)
+            resp = requests.post(api_url, headers=headers, json=body, timeout=timeout_s)
             if resp.status_code == 400 and "response_format" in resp.text:
                 body.pop("response_format", None)
-                resp = requests.post(api_url, headers=headers, json=body, timeout=60)
+                resp = requests.post(api_url, headers=headers, json=body, timeout=timeout_s)
             if resp.status_code == 404 and attempt == 0:
                 print(f"    ⚠️ 원격 LLM HTTP 404 ({model}): {resp.text[:160]}")
                 alt = _discover_model(api_url, headers)
@@ -919,6 +942,7 @@ def call_remote_llm(system_prompt: str, user_prompt: str, max_tokens: int = 1800
                 print(f"    ⚠️ 원격 LLM HTTP {resp.status_code} ({model}): {resp.text[:200]}")
                 return ""
             text = resp.json()["choices"][0]["message"]["content"].strip()
+            text = re.sub(r"<think>[\s\S]*?</think>", "", text).strip()
             if "</think>" in text:
                 text = text.split("</think>")[-1].strip()
             return text

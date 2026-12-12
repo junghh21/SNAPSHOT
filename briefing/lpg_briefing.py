@@ -232,7 +232,17 @@ def summarize_lpg_with_llm(articles: list[dict], opinet: dict) -> dict:
     if not api_key or not articles:
         return fallback
     api_url = os.environ.get("LLM_API_URL", "https://api.groq.com/openai/v1/chat/completions").strip()
-    model = os.environ.get("LLM_MODEL", "qwen/qwen3.8-27b").strip()
+    model = os.environ.get("LLM_MODEL", "Qwen4-35B-A3B").strip()
+    try:
+        timeout_s = max(10, int(os.environ.get("LLM_TIMEOUT_S", "45")))
+    except ValueError:
+        timeout_s = 45
+    try:
+        extra_body = json.loads(os.environ.get("LLM_EXTRA_BODY", "") or "{}")
+    except ValueError:
+        extra_body = {}
+    if not isinstance(extra_body, dict):
+        extra_body = {}
     lines = [f"[{i+1}] ({a['category']} | {a['source']}) {a['title']} - {a['summary'][:140]}" for i, a in enumerate(articles[:12])]
     w_txt = ", ".join(f"{x['week']}: 프로판 {x['propane']} / 부탄 {x['butane']}" for x in opinet.get("weeks", []))
     prompt = (
@@ -259,17 +269,19 @@ def summarize_lpg_with_llm(articles: list[dict], opinet: dict) -> dict:
                 "temperature": 0.1,
                 "max_tokens": 1100,
                 "response_format": {"type": "json_object"},
+                **extra_body,
             },
-            timeout=45,
+            timeout=timeout_s,
         )
         if resp.ok:
             txt = resp.json()["choices"][0]["message"]["content"].strip()
+            txt = re.sub(r"<think>[\s\S]*?</think>", "", txt).strip()
             if "</think>" in txt:
                 txt = txt.split("</think>")[-1].strip()
             m = re.search(r"\{.*\}", txt, flags=re.DOTALL)
             parsed = json.loads(m.group(0) if m else txt)
             if isinstance(parsed, dict) and parsed.get("headline"):
-                LLM_USED.append({"purpose": "기사 선별·요약", "model": model, "via": "remote"})
+                LLM_USED.append({"purpose": "기사 선별·요약", "model": model, "via": os.environ.get("LLM_VIA", "remote")})
                 out_top = []
                 seen_idx: set[int] = set()
                 for item in (parsed.get("top_articles") or []):

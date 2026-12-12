@@ -32,17 +32,23 @@ concurrency:
 jobs:
   briefing:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 90
     container:
       image: ghcr.io/${{ github.repository_owner }}/market-briefing:latest
       credentials:
         username: ${{ github.actor }}
         password: ${{ secrets.PAT3 }}
+      volumes:
+        - /mnt/qwen4:/mnt/qwen4
     env:
       TZ: Asia/Seoul
       REPO_URL: https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git
-      GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
-      LLM_MODEL: qwen/qwen3.8-27b
+      LLM_API_URL: http://127.0.0.1:18090/v1/chat/completions
+      LLM_API_KEY: runner
+      LLM_MODEL: Qwen4-35B-A3B
+      LLM_VIA: runner
+      LLM_TIMEOUT_S: '900'
+      LLM_EXTRA_BODY: '{"chat_template_kwargs":{"enable_thinking":false},"min_p":0.01,"presence_penalty":1.5,"repeat_penalty":1.05,"cache_prompt":true}'
       TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
       TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
       SNAPSHOT_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
@@ -51,6 +57,37 @@ jobs:
         run: |
           git config --global --add safe.directory '*'
           git clone --depth 1 -b gh-pages "$REPO_URL" site || mkdir -p site
+
+      - name: Start Qwen4-35B-A3B server on the runner
+        continue-on-error: true
+        run: |
+          set -e
+          B=b13171
+          mkdir -p /tmp/llama /tmp/llama_ext /mnt/qwen4
+          curl -L --fail --retry 4 -o /tmp/llama.tar.gz "https://github.com/ggml-org/llama.cpp/releases/download/$B/llama-$B-bin-ubuntu-x64.tar.gz"
+          tar -xzf /tmp/llama.tar.gz -C /tmp/llama_ext
+          find /tmp/llama_ext \( -type f -o -type l \) \( -name 'llama-server' -o -name '*.so*' \) -exec cp -a {} /tmp/llama/ \;
+          chmod +x /tmp/llama/llama-server
+          R=https://huggingface.co/unsloth/Qwen4-35B-A3B-GGUF/resolve/main
+          Q=UD-IQ1_M/Qwen4-35B-A3B-UD-IQ1_M
+          for n in 1 2; do
+            ( curl -L --fail --retry 6 --retry-delay 5 -C - -o "/mnt/qwen4/part$n.gguf" "$R/$Q-0000$n-of-00002.gguf" ) &
+          done
+          wait
+          mv /mnt/qwen4/part1.gguf /mnt/qwen4/Qwen4-35B-A3B-UD-IQ1_M-00001-of-00002.gguf
+          mv /mnt/qwen4/part2.gguf /mnt/qwen4/Qwen4-35B-A3B-UD-IQ1_M-00002-of-00002.gguf
+          LD_LIBRARY_PATH=/tmp/llama nohup /tmp/llama/llama-server -m /mnt/qwen4/Qwen4-35B-A3B-UD-IQ1_M-00001-of-00002.gguf --host 127.0.0.1 --port 18090 -c 16384 --parallel 1 -t "$(nproc)" --jinja --load-mode mmap --lazy-mode on -ot per_layer_token_embd=CPU > /tmp/llama.log 2>&1 &
+          for i in $(seq 1 600); do
+            if curl -sf http://127.0.0.1:18090/health > /dev/null; then echo "llama-server ready after $((i*3))s"; exit 0; fi
+            if ! pgrep -x llama-server > /dev/null; then break; fi
+            sleep 3
+          done
+          tail -n 30 /tmp/llama.log || true
+          exit 1
+
+      - name: Disable runner LLM when the server did not start
+        if: failure()
+        run: echo "LLM_API_KEY=" >> "$GITHUB_ENV"
 
       - name: Run market briefing & update snapshot top
         env:
