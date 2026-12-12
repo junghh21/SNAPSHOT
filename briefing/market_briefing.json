@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-12 15:28",
-  "market_sentiment": "mixed",
-  "sentiment_reason": "미 연준 고위 인사들의 추가 금리 인상 시사 및 11월 재정적자 확대가 금리 부담을 높이는 반면, 에너지 인허가 규제 완화와 가상자산 제도화 기대가 섹터별 차별화를 유도하는 복합 레짐",
-  "market_headline": "연준 매파적 기조 강화와 재정적자 확대가 금리 상단을 지지하는 가운데, 에너지 규제 완화와 디지털자산 법제화가 특정 섹터의 구조적 모멘텀을 형성",
-  "one_line_summary": "거시적 금리 상승 압력과 재정 리스크가 전반적인 밸류에이션을 압박하지만, 에너지 인프라 투자 가속과 금융권 가상자산 진출은 개별 업종의 실적 개선 기대를 통해 시장 내 로테이션을 촉발",
+  "generated_at": "2026-12-12 15:35",
+  "market_sentiment": "neutral",
+  "sentiment_reason": "",
+  "market_headline": "",
+  "one_line_summary": "",
   "default_view": "executive",
   "available_views": [
     "executive",
@@ -14,181 +14,44 @@
   "views": {
     "executive": {
       "title": "종합 브리핑",
-      "lead": "연준의 인플레이션 재가속 우려와 재정적자 확대가 금리 민감 자산에 부담을 주나, 에너지 인허가 법안 통과와 가상자산 기본법 추진은 관련 섹터의 구조적 성장 스토리를 강화",
+      "lead": "",
       "focus_axis": "all"
     },
     "flow_radar": {
       "title": "수급·외국인/기관 뷰",
-      "lead": "금리 상승 우려로 방어적 자금 이동이 예상되나, 에너지 인프라 및 디지털자산 관련주로의 섹터 로테이션이 기관 및 외국인 자금의 새로운 유입처로 부상",
+      "lead": "",
       "focus_axis": "supply_flow"
     },
     "policy_rate": {
       "title": "정책·금리·거시 뷰",
-      "lead": "골즈비 연준 이사의 인플레 악화 경고와 월러 이사의 추가 인상 주장은 금리 경로 상방 리스크를 높이고, 이는 달러 강세 및 채권 금리 상승을 통해 주식시장 밸류에이션을 압박",
+      "lead": "",
       "focus_axis": "policy_rates"
     },
     "earnings_watch": {
       "title": "실적·업황 모멘텀 뷰",
-      "lead": "에너지 프로젝트 인허가 단축으로 발전사 및 EPC 업체들의 Capex 효율성이 개선되고, 금융권은 가상자산 사업 진출로 새로운 수익원 확보 기대가 주가에 반영될 가능성",
+      "lead": "",
       "focus_axis": "earnings"
     }
   },
-  "top_themes": [
-    {
-      "id": "theme_1",
-      "title": "연준 매파적 기조 강화 및 재정적자 확대",
-      "sentiment": "bearish",
-      "axes": {
-        "primary_axis": "policy_rates",
-        "secondary_axes": [
-          "supply_flow"
-        ],
-        "horizon": "swing",
-        "actors": [
-          "policy_maker"
-        ],
-        "markets": [
-          "US_Equity",
-          "US_Bond"
-        ],
-        "sectors": [
-          "채권",
-          "고배당"
-        ],
-        "tickers": []
-      },
-      "fact": "골즈비 연준 이사가 인플레이션이 악화되고 있다고 우려를 표명하고 월러 이사가 추가 금리 인상을 주장했으며, 미 11월 재정적자는 전년 대비 28% 증가한 1,826억 달러를 기록",
-      "insight": "금리 상단 재확인으로 성장주 밸류에이션 부담이 커지고, 재정적자 확대에 따른 국채 발행 증가가 장기 금리를 밀어올려 주식시장 전반의 위험 선호(Risk-On) 심리를 위축시킴",
-      "sources": [
-        "CNBC Economy",
-        "CNBC Finance"
-      ]
-    },
-    {
-      "id": "theme_2",
-      "title": "에너지 인허가 규제 완화 및 인프라 투자 가속",
-      "sentiment": "bullish",
-      "axes": {
-        "primary_axis": "sector_theme",
-        "secondary_axes": [
-          "policy_rates"
-        ],
-        "horizon": "structural",
-        "actors": [
-          "policy_maker",
-          "corporate"
-        ],
-        "markets": [
-          "US_Equity"
-        ],
-        "sectors": [
-          "에너지",
-          "인프라"
-        ],
-        "tickers": []
-      },
-      "fact": "미국 의회가 에너지 프로젝트 개발을 가속화하기 위한 인허가 개혁 법안을 통과시켜 관료적 절차를 간소화하고, AI 붐에 따른 전력 수요 증가에 대응",
-      "insight": "프로젝트 개발 기간 단축과 비용 절감으로 에너지 인프라 관련 기업들의 수익성 개선 기대가 높아지며, 전력 수요 증가에 따른 장기적 성장 스토리가 섹터 전반의 주가 재평가로 이어짐",
-      "sources": [
-        "Oilprice.com"
-      ]
-    },
-    {
-      "id": "theme_3",
-      "title": "가상자산 제도화 및 금융권 진출 가속",
-      "sentiment": "bullish",
-      "axes": {
-        "primary_axis": "sector_theme",
-        "secondary_axes": [
-          "earnings"
-        ],
-        "horizon": "structural",
-        "actors": [
-          "corporate",
-          "institution"
-        ],
-        "markets": [
-          "KOSPI",
-          "KOSDAQ"
-        ],
-        "sectors": [
-          "금융",
-          "핀테크"
-        ],
-        "tickers": []
-      },
-      "fact": "디지털자산기본법 제정을 앞두고 은행, 증권사, 핀테크 기업들이 스테이블코인 발행 및 위탁매매 사업 진출을 준비하며, 오픈에셋과 KG파이낸셜 등 신규 심사 진행",
-      "insight": "규제 명확화로 금융사들의 가상자산 관련 신규 수익원 확보 기대가 커지고, 이는 기존 금융주들의 밸류에이션 프리미엄 부여 및 핀테크 섹터로의 자금 유입을 촉진",
-      "sources": [
-        "연합뉴스 경제"
-      ]
-    },
-    {
-      "id": "theme_4",
-      "title": "텍사스 데이터센터 가스 수요 둔화 및 베네수엘라 원유 리스크",
-      "sentiment": "mixed",
-      "axes": {
-        "primary_axis": "supply_flow",
-        "secondary_axes": [
-          "sector_theme"
-        ],
-        "horizon": "swing",
-        "actors": [
-          "policy_maker",
-          "corporate"
-        ],
-        "markets": [
-          "US_Equity",
-          "Commodity"
-        ],
-        "sectors": [
-          "에너지",
-          "유틸리티"
-        ],
-        "tickers": []
-      },
-      "fact": "텍사스 주지사 당선인의 데이터센터 모라토리엄(일시중지) 정책으로 가스 수요 전망이 약 20% 하향 조정되고, 베네수엘라 원유 생산 회복은 공급 측면에서 가격 하락 압력으로 작용",
-      "insight": "데이터센터 관련 가스 수요 둔화로 에너지 유틸리티 및 가스 생산업체의 단기 실적 모멘텀이 약화되며, 베네수엘라 공급 증가는 원유 가격 안정화를 통해 정유·화학 섹터의 원가 부담을 완화",
-      "sources": [
-        "RBN Energy",
-        "Oilprice.com"
-      ]
-    }
-  ],
+  "top_themes": [],
   "articles": [],
   "flows": {
-    "sentiment": "mixed",
-    "market_supply": "금리 상승 우려로 고배당 및 방어주로의 자금 이동이 예상되나, 에너지 인프라 및 디지털자산 관련주로의 섹터 로테이션이 병행",
-    "foreign": "미 국채 금리 상승 및 달러 강세 압력으로 외국인 자금의 신흥국 주식시장 이탈 압력이 존재하나, 규제 완화 수혜 섹터에 대한 선별적 매수세 유입 가능",
-    "institution": "기관은 금리 민감 자산 비중을 축소하고, 에너지 인허가 법안 통과 및 가상자산 법제화 수혜를 받는 인프라 및 금융주에 대한 비중 확대 검토",
-    "supply_takeaway": "거시적 금리 부담과 섹터별 구조적 모멘텀이 공존하며, 수급은 금리 방어와 성장 스토리 확보를 위한 선택과 집중 양상"
+    "sentiment": "neutral",
+    "market_supply": "",
+    "foreign": "",
+    "institution": "",
+    "supply_takeaway": ""
   },
   "policy_and_rates": {
-    "sentiment": "bearish",
-    "rates_and_fx": "연준 고위 인사들의 매파적 발언과 재정적자 확대가 미 국채 금리 상승 및 달러 강세 압력으로 작용하며, 이는 글로벌 유동성 긴축 심리를 강화",
-    "policy_and_industry": "미국 에너지 인허가 개혁 법안 통과로 프로젝트 개발 가속화 기대, 한국 디지털자산기본법 추진으로 금융권 가상자산 사업 진출 규제 명확화"
+    "sentiment": "neutral",
+    "rates_and_fx": "",
+    "policy_and_industry": ""
   },
   "earnings_momentum": {
-    "sentiment": "mixed",
-    "highlights": "에너지 인프라 기업들의 Capex 효율성 개선 기대, 금융권 가상자산 사업 진출로 신규 수익원 확보 가능성, 텍사스 데이터센터 가스 수요 둔화로 유틸리티 실적 하방 압력"
+    "sentiment": "neutral",
+    "highlights": ""
   },
-  "checkpoints": [
-    {
-      "text": "미 연준 추가 금리 인상 가능성에 따른 국채 금리 및 달러 환율 변동성 모니터링",
-      "axis": "policy_rates",
-      "horizon": "swing"
-    },
-    {
-      "text": "에너지 인허가 법안 통과 후 주요 프로젝트 착공 일정 및 Capex 계획 발표 여부",
-      "axis": "sector_theme",
-      "horizon": "structural"
-    },
-    {
-      "text": "디지털자산기본법 세부 내용 및 금융권 가상자산 사업 진출 승인 현황",
-      "axis": "sector_theme",
-      "horizon": "structural"
-    }
-  ],
+  "checkpoints": [],
   "snapshot_url": "https://junghh21.github.io/SNAPSHOT/",
   "attachment_count": 0,
   "llm_usage": [
@@ -199,8 +62,8 @@
     },
     {
       "purpose": "본 요약·다중 관점",
-      "model": "qwen/qwen3.8-27b",
-      "via": "remote"
+      "model": "Qwen4-35B-A3B",
+      "via": "runner"
     }
   ]
 }

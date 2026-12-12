@@ -1,24 +1,16 @@
 {
-  "generated_at": "2026-12-12 15:29",
+  "generated_at": "2026-12-12 15:45",
   "llm": {
-    "headline": "LPG 할당관세 0% 유지 및 용기 수거·안전 캠페인 강화로 시장 안정과 선제적 사고예방 동시 추진",
-    "summary": "정부가 내년 1분기까지 LPG 할당관세를 0%로 유지해 가격 안정성을 확보하는 가운데, 가스안전공사의 방치 용기 수거 확대와 캠핑장 CO 중독 예방 활동이 강화되고 있다. 이는 LPG 유통 비용 부담 완화와 함께 현장 안전 리스크를 사전에 차단하는 이중 안전망 구축으로 평가된다.",
+    "headline": "가스안전공사, LPG용기 수거사업 및 사고예방 종합대책 강화…서울시 영세소상공인 LPG시설 개선 지원 확대",
+    "summary": "가스안전공사가 방치 LPG용기 수거·사고 데이터 분석 확대 등 선제적 안전관리에 나서는 가운데, 캠핑장 CO중독 예방과 내비게이션 가스안전수칙 안내 서비스도 개시됐다. 서울시 영세소상공인 대상 노후 LPG시설 개선사업이 예산 증액으로 내년에도 지속되며, 정부 LNG·LPG 할당관세 0% 유지 및 LPG 화물차 보조금 부활 논의 등 유통·정책 변화도 주목된다.",
     "top_articles": [
-      {
-        "index": 8,
-        "category": "LPG 일반",
-        "source": "대한LPG협회",
-        "title": "정부, 내년 1분기까지 LNG·LPG 할당관세 0% 유지",
-        "link": "https://www.klpg.or.kr/html/dh_board/views/5278",
-        "meaning": "내년 1분기까지 LNG·LPG 할당관세 0% 유지는 수입 원가 변동성을 최소화하여 국내 LPG 유통 가격의 안정적 관리에 기여한다."
-      },
       {
         "index": 1,
         "category": "LPG 안전",
         "source": "가스신문",
         "title": "가스안전공사, LPG용기 수거사업 통해 선제적 사고예방 평가",
         "link": "https://www.gasnews.com/news/articleView.html?idxno=128156",
-        "meaning": "가스안전공사가 방치 LPG용기 수거 사업을 확대하고 사고 데이터 분석 범위를 넓힘으로써, 용기 유실로 인한 2차 사고를 선제적으로 예방하는 체계가 강화된다."
+        "meaning": "가스안전공사가 사고 데이터 분석 범위를 확대하고 지자체와 협력해 방치 LPG용기를 선제적으로 수거하는 종합대책을 추진하며, 용기 관리 강화로 사고 예방 효과를 기대할 수 있다."
       },
       {
         "index": 5,
@@ -26,7 +18,7 @@
         "source": "가스신문",
         "title": "서울시 영세소상공인 LPG시설 개선사업 내년에도 지속",
         "link": "https://www.gasnews.com/news/articleView.html?idxno=128143",
-        "meaning": "서울시의 영세소상공인 LPG시설 개선 사업 예산 증액은 노후 시설의 안전 취약점을 해소하고, 지역 유통망의 안전 관리 수준을 높이는 데 실질적 도움을 준다."
+        "meaning": "서울시가 영세소상공인의 노후 LPG시설 개선을 지원하기 위해 예산을 전년 대비 4000만원 증액한 2억8000만원을 투입하며 내년에도 사업을 지속 추진할 예정이어서 취약 시설의 안전 수준 향상에 기여한다."
       },
       {
         "index": 7,
@@ -34,23 +26,31 @@
         "source": "i-gas저널",
         "title": "‘캠핑장 도착하면 내비게이션이 가스안전수칙 알려줘요’",
         "link": "https://www.igasnet.com/news/articleView.html?idxno=30912",
-        "meaning": "내비게이션 기반 가스안전수칙 음성 안내 서비스 도입은 캠핑 인구 증가에 따른 부탄캔 사용 중 CO 중독 및 화재를 사전에 경보하는 새로운 안전 인프라가 된다."
+        "meaning": "가스안전공사와 현대차·기아가 캠핑장 도착 시 내비게이션으로 가스안전수칙을 음성 안내하는 서비스를 선보여 부탄캔 사고 증가에 따른 디지털 기반 안전예방 체계를 구축하게 된다."
       },
       {
-        "index": 6,
-        "category": "LPG 안전",
-        "source": "i-gas저널",
-        "title": "가스안전公 대전광역본부·씨엔씨티에너지, 캠핑장 CO중독 예방 나서",
-        "link": "https://www.igasnet.com/news/articleView.html?idxno=30943",
-        "meaning": "가스안전공사와 판매사가 합동으로 캠핑장에서 CO 경보기를 보급하고 캠페인을 실시함으로써, 겨울철 난방기 사용 증가기에 따른 현장 안전 사고를 직접적으로 차단한다."
+        "index": 8,
+        "category": "LPG 일반",
+        "source": "대한LPG협회",
+        "title": "정부, 내년 1분기까지 LNG·LPG 할당관세 0% 유지",
+        "link": "https://www.klpg.or.kr/html/dh_board/views/5278",
+        "meaning": "정부가 내년 1분기까지 LNG·LPG 할당관세 0%를 유지하기로 결정하여 수입 원가 부담이 완화되고 LPG 유통가격 안정에 긍정적 영향을 미칠 것으로 기대된다."
+      },
+      {
+        "index": 12,
+        "category": "LPG 일반",
+        "source": "대한LPG협회",
+        "title": "[기고] LPG 화물차 보조금, 현실 맞게 부활해야",
+        "link": "https://www.klpg.or.kr/html/dh_board/views/5263",
+        "meaning": "LPG 화물차 보조금 현실화 필요성이 제기되며, 보조금 정책 조정이 LPG 연료 차량의 경쟁력과 시장 확대에 직접적인 영향을 줄 수 있는 핵심 현안이다."
       }
     ]
   },
   "llm_usage": [
     {
       "purpose": "기사 선별·요약",
-      "model": "qwen/qwen3.8-27b",
-      "via": "remote"
+      "model": "Qwen4-35B-A3B",
+      "via": "runner"
     }
   ],
   "opinet": {
