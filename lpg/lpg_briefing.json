@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-11 20:23",
+  "generated_at": "2026-12-12 13:56",
   "llm": {
-    "headline": "가스안전공사, LPG용기 수거 및 캠핑장 CO중독 예방 등 선제적 안전관리 강화",
-    "summary": "가스안전공사가 방치 LPG용기 수거와 캠핑장 일산화탄소(CO) 경보기 보급을 통해 사고 예방에 나서는 가운데, 서울시는 영세소상공인 LPG시설 개선 예산을 증액하며 안전 인프라 확충을 지속한다. 이는 LPG 유통 및 사용 현장의 안전 리스크를 사전에 차단하고 업계의 안전 관리 수준을 높이는 데 기여할 것으로 보인다.",
+    "headline": "LPG 핵심 기사 5선 및 전남·광주 용기충전소 10주 가격 추이",
+    "summary": "가스신문·i-gas저널·투데이에너지·에너지데일리·에너지신문·한국에너지신문에서 선별한 중요 LPG 이슈 5건입니다.",
     "top_articles": [
       {
         "index": 1,
@@ -10,42 +10,49 @@
         "source": "가스신문",
         "title": "가스안전공사, LPG용기 수거사업 통해 선제적 사고예방 평가",
         "link": "https://www.gasnews.com/news/articleView.html?idxno=128156",
-        "meaning": "가스안전공사가 방치 LPG용기 수거 사업을 통해 선제적 사고 예방에 나서며, 사고 데이터 분석 범위 확대를 통해 안전 정책의 실효성을 높이고 있다."
+        "meaning": "가스안전공사는 안전대책협의회를 갖고 올해 사고예방 정책과 내년도 운영방향을 논의했다. [가스신문 = 이경인 기자] 한국가스안전공사가 가스사고 예방 종합대책의 실효성을 높이기 위해 사고 데이터 분석 범위를 확대하고, 지방자치단체와 협력한 방치 LPG용기 수거사업도 대폭 강화하고 있다. 특히 2026년 방치 LPG용기 수거사업의 지자체 협업 물량이 전년 대비 7배 이상 증가하는 등 지역사회와 연계한 선제적 안전관리 활동이 확대되고 있다. 한국가스안전공사(사장 박경국"
       },
       {
-        "index": 5,
+        "index": 2,
         "category": "LPG 안전",
         "source": "가스신문",
         "title": "서울시 영세소상공인 LPG시설 개선사업 내년에도 지속",
         "link": "https://www.gasnews.com/news/articleView.html?idxno=128143",
-        "meaning": "서울시가 영세소상공인 노후 LPG시설 개선 사업 예산을 2억 8,000만 원으로 증액하며 내년에도 사업을 지속 추진하여 현장 안전 취약점을 보완한다."
+        "meaning": "서울가스판매조합 송년 오찬회에 참석한 관계자들이 기념사진을 찍고 있다. [가스신문 = 김재형 기자] 서울시가 영세소상공인의 노후 LPG시설 개선을 지원하는 사업을 내년에도 지속 추진한다. 특히 올해보다 4000만원 증액된 2억8000만원의 예산이 서울시의회를 통과하면서 보다 많은 소상공인이 안전한 가스시설을 이용할 수 있을 것으로 기대된다. 서울시가스판매업협동조합(이사장 홍충수)은 10일 서울 선릉역 인근 한 식당에서 회원들이 참석한 가운데 송년 오찬회를 개최하"
       },
       {
-        "index": 6,
+        "index": 3,
         "category": "LPG 안전",
         "source": "i-gas저널",
         "title": "가스안전公 대전광역본부·씨엔씨티에너지, 캠핑장 CO중독 예방 나서",
         "link": "https://www.igasnet.com/news/articleView.html?idxno=30943",
-        "meaning": "가스안전공사와 씨엔씨티에너지가 캠핑장에서 CO 경보기 보급 및 안전 캠페인을 실시하여, 겨울철 난방기 사용 증가에 따른 중독 사고를 예방한다."
+        "meaning": "한국가스안전공사 대전광역본부(본부장 이종대)는 27일 씨엔씨티에너지와 합동으로 상소오토캠핑장에서 일산화탄소(CO) 경보기 보급 및 가스안전 캠페인을 실시했다고 밝혔다.이번 캠페인은 기온 하강으로 난방기 및 가스용품 사용이 늘어남에 따라 CO중독, 부탄캔 폭발 등 캠핑장에서 발생하는 주요 가스사고를 예방하기 위해 마련됐다.한국가스안전공사에 따르면 최근 3년간(2023~2025년) 발생한 일산화탄소 중독사고는 총 16건이며, 이 중 11월부터 이듬해 3월까지 발생한"
       },
       {
-        "index": 7,
+        "index": 4,
         "category": "LPG 안전",
         "source": "i-gas저널",
         "title": "‘캠핑장 도착하면 내비게이션이 가스안전수칙 알려줘요’",
         "link": "https://www.igasnet.com/news/articleView.html?idxno=30912",
-        "meaning": "현대차·기아 내비게이션에 캠핑장 도착 시 가스안전수칙 음성 안내 서비스를 도입하여, 캠핑 인구 증가에 따른 부탄캔 사고를 사전에 차단한다."
+        "meaning": "한국가스안전공사와 현대차·기아는 현대차·기아·제네시스 순정 내비게이션 사용자가 캠핑장에 도착하면 가스안전수칙을 음성으로 안내하는 서비스를 11월부터 선보인다고 밝혔다.이번 서비스는 캠핑 인구 증가와 최근 늘고 있는 부탄캔 사고를 예방하고자 이용자가 안전수칙을 가장 필요로 하는 ‘캠핑장 도착 순간’에 맞춰 안전정보를 전달하기 위해 마련됐다. 음성 안내에는 ▲부탄캔은 화기에서 멀리 보관하기 ▲가스용품은 반드시 텐트 밖에서 사용하기 등 캠핑장에서 반드시 지켜야 할 수"
       },
       {
-        "index": 3,
+        "index": 5,
         "category": "LPG 유통",
         "source": "가스신문",
-        "title": "12월 11일 입찰정보",
-        "link": "https://www.gasnews.com/news/articleView.html?idxno=128160",
-        "meaning": "경상북도 보건환경연구원이 2027년 LPG 연간 구매 단가계약 입찰을 공고하여, 공공기관 LPG 수요의 안정적 공급 체계가 유지됨을 시사한다."
+        "title": "한국에너지공단, 열에너지 종합관리시스템(TEMS) 오픈",
+        "link": "https://www.gasnews.com/news/articleView.html?idxno=128148",
+        "meaning": "열에너지 종합관리시스템 메인 화면 [가스신문 = 양인범 기자] 한국에너지공단(이사장 최재관, 이하 ‘공단’)은 10일 전국의 미활용열 발생·잠재 정보와 열에너지 소비 현황을 지도 기반으로 제공하는 ‘열에너지 종합관리시스템(TEMS)’을 정식 오픈했다. 열에너지 종합관리시스템은 발전소나 소각시설 등에서 활용되지 못하고 버려지는 열과 하수처리장·취수장·댐의 수열 잠재량, 건축물·산업단지의 에너지 소비 정보를 한곳에 모아 지도와 통계로 제공하는 플랫폼이다. 이용자들은"
       }
     ]
   },
+  "llm_usage": [
+    {
+      "purpose": "기사 선별·요약",
+      "model": "LLM 없음(규칙 폴백)",
+      "via": "none"
+    }
+  ],
   "opinet": {
     "source_url": "https://www.opinet.co.kr/user/dopcsavsel/dopCsAvselSelect.do",
     "region": "전남광주",
@@ -162,12 +169,108 @@
       "pub_date": "2026-11-30 09:35:27"
     },
     {
-      "source": "투데이에너지",
-      "category": "LPG 안전",
-      "title": "[입찰 정보] 12월 11일자",
-      "link": "https://www.todayenergy.kr/news/articleView.html?idxno=306849",
-      "summary": "[투데이에너지] ◆ 2027년 액화석유가스 연간 구매 단가계약 소액수의 견적제출 안내 공고 발주처: 대구광역시교육청 대구교육해양수련원 마감일: 2026/12/17 14:00 ◆ 전기자동차 완속충전시설 구축시공사 선정_산운마을13단지아파트 발주처: 주식회사 에버온 마감일: 2026/12/21 15:00 ◆ 방위사업청 청사 신축공사 관급자재(자동제어(조명 및 전력제어)) 발주처: 조달청 서울지방조달청 마감일: 2026/12/16 12:00 ◆ 2027년 부생연료유 ",
-      "pub_date": "2026-12-11 14:31:17"
+      "source": "대한LPG협회",
+      "category": "LPG 일반",
+      "title": "정부, 내년 1분기까지 LNG·LPG 할당관세 0% 유지",
+      "link": "https://www.klpg.or.kr/html/dh_board/views/5278",
+      "summary": "",
+      "pub_date": "2026-12-02"
+    },
+    {
+      "source": "대한LPG협회",
+      "category": "LPG 일반",
+      "title": "美 재생 LPG(프로판), 수송용 넘어 난방·발전시장 확대 주목",
+      "link": "https://www.klpg.or.kr/html/dh_board/views/5277",
+      "summary": "",
+      "pub_date": "2026-11-26"
+    },
+    {
+      "source": "대한LPG협회",
+      "category": "LPG 일반",
+      "title": "LPG 사용 비율 '제주 41.8%' 전국 최고",
+      "link": "https://www.klpg.or.kr/html/dh_board/views/5271",
+      "summary": "",
+      "pub_date": "2026-11-26"
+    },
+    {
+      "source": "대한LPG협회",
+      "category": "LPG 일반",
+      "title": "LPG人 한마당 ‘제21회 LPG의 날’ 성료…유공자 22명 수상",
+      "link": "https://www.klpg.or.kr/html/dh_board/views/5265",
+      "summary": "",
+      "pub_date": "2026-11-24"
+    },
+    {
+      "source": "대한LPG협회",
+      "category": "LPG 일반",
+      "title": "[기고] LPG 화물차 보조금, 현실 맞게 부활해야",
+      "link": "https://www.klpg.or.kr/html/dh_board/views/5263",
+      "summary": "",
+      "pub_date": "2026-11-19"
+    },
+    {
+      "source": "대한LPG협회",
+      "category": "LPG 일반",
+      "title": "[시승기] 가솔린보다 조용하고 유지비는 저렴⋯ 현대차 그랜저 LPG의 매력",
+      "link": "https://www.klpg.or.kr/html/dh_board/views/5256",
+      "summary": "",
+      "pub_date": "2026-11-12"
+    },
+    {
+      "source": "대한LPG협회",
+      "category": "LPG 일반",
+      "title": "휘발유·경유·LPG 유류세 인하 내년 1월말까지 연장",
+      "link": "https://www.klpg.or.kr/html/dh_board/views/5260",
+      "summary": "",
+      "pub_date": "2026-11-11"
+    },
+    {
+      "source": "대한LPG협회",
+      "category": "LPG 일반",
+      "title": "“LPG로 달리는 풀 하이브리드”…르노코리아 내년 세계 최초 출시",
+      "link": "https://www.klpg.or.kr/html/dh_board/views/5255",
+      "summary": "",
+      "pub_date": "2026-11-11"
+    },
+    {
+      "source": "대한LPG협회",
+      "category": "LPG 일반",
+      "title": "2027년 1톤 트럭·하이브리드 신차 출시 기대감에 LPG ‘화색’",
+      "link": "https://www.klpg.or.kr/html/dh_board/views/5254",
+      "summary": "",
+      "pub_date": "2026-11-11"
+    },
+    {
+      "source": "대한LPG협회",
+      "category": "LPG 일반",
+      "title": "제21회 LPG의 날 기념행사 24일 개최",
+      "link": "https://www.klpg.or.kr/html/dh_board/views/5259",
+      "summary": "",
+      "pub_date": "2026-11-09"
+    },
+    {
+      "source": "대한LPG협회",
+      "category": "LPG 일반",
+      "title": "‘힘·승차감·정숙성’ 다 챙겼네…스타리아 LPG 시승기",
+      "link": "https://www.klpg.or.kr/html/dh_board/views/5250",
+      "summary": "",
+      "pub_date": "2026-11-08"
+    },
+    {
+      "source": "대한LPG협회",
+      "category": "LPG 일반",
+      "title": "[기자칼럼] 전기화에 쏠린 예산, LPG에도 관심을",
+      "link": "https://www.klpg.or.kr/html/dh_board/views/5246",
+      "summary": "",
+      "pub_date": "2026-11-05"
+    },
+    {
+      "source": "대한LPG협회",
+      "category": "LPG 유통",
+      "title": "의성 금성면 384세대에 LPG 배관망 구축…난방비 부담 던다",
+      "link": "https://www.klpg.or.kr/html/dh_board/views/5244",
+      "summary": "",
+      "pub_date": "2026-11-05"
     }
   ]
 }
