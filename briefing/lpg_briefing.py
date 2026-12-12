@@ -207,6 +207,9 @@ def _select_top_lpg(articles: list[dict], limit: int = 5) -> list[dict]:
     return ranked[:limit]
 
 
+LLM_USED: list[dict] = []
+
+
 def summarize_lpg_with_llm(articles: list[dict], opinet: dict) -> dict:
     top5 = _select_top_lpg(articles, 5)
     fallback_items = [
@@ -266,6 +269,7 @@ def summarize_lpg_with_llm(articles: list[dict], opinet: dict) -> dict:
             m = re.search(r"\{.*\}", txt, flags=re.DOTALL)
             parsed = json.loads(m.group(0) if m else txt)
             if isinstance(parsed, dict) and parsed.get("headline"):
+                LLM_USED.append({"purpose": "기사 선별·요약", "model": model, "via": "remote"})
                 out_top = []
                 seen_idx: set[int] = set()
                 for item in (parsed.get("top_articles") or []):
@@ -373,7 +377,7 @@ def build_lpg_html(payload: dict) -> str:
 </div>
 <script>
 const DATA = {safe_json};
-document.getElementById("gen-at").textContent = DATA.generated_at || "";
+document.getElementById("gen-at").textContent = (DATA.generated_at || "") + ((DATA.llm_usage || []).length ? " · " + DATA.llm_usage.map(function (u) {{ return u.purpose + " " + u.model; }}).join(" · ") : "");
 document.getElementById("headline").textContent = DATA.llm?.headline || "";
 document.getElementById("summary").textContent = DATA.llm?.summary || "";
 
@@ -498,6 +502,7 @@ def main():
     payload = {
         "generated_at": ts,
         "llm": llm_res,
+        "llm_usage": LLM_USED or [{"purpose": "기사 선별·요약", "model": "LLM 없음(규칙 폴백)", "via": "none"}],
         "opinet": opinet,
         "articles": articles,
     }

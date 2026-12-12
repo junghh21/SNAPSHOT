@@ -429,6 +429,25 @@ import re
 
 _LOCAL_LLMS: dict[str, object] = {}
 
+LLM_USAGE: dict[str, dict] = {}
+
+
+def note_llm(purpose: str, model: str, via: str) -> None:
+    LLM_USAGE[purpose] = {"purpose": purpose, "model": model, "via": via}
+
+
+def llm_usage_list() -> list[dict]:
+    return list(LLM_USAGE.values())
+
+
+def remote_model_name() -> str:
+    return _RESOLVED_MODEL or os.environ.get("LLM_MODEL", "qwen/qwen3.8-27b").strip()
+
+
+def local_model_name(path: str) -> str:
+    return os.path.basename(path or "").replace(".gguf", "") or "local"
+
+
 def load_local_llm(model_path: str | None = None, context_size: int = 8192):
     candidates = [
         model_path,
@@ -493,6 +512,12 @@ def prefilter_candidates(candidates: list[dict], min_score: float = 0.5, max_kep
     has_remote = (not force_local) and bool((os.environ.get("LLM_API_KEY") or os.environ.get("GROQ_API_KEY") or "").strip())
     filter_model = os.environ.get("FILTER_MODEL_PATH", "/models/qwen2.5-0.5b-instruct-q4_k_m.gguf")
     local_llm = None if has_remote else load_local_llm(filter_model if os.path.exists(filter_model) else None, context_size=2048)
+    if has_remote:
+        note_llm("선행 필터", "축별 키워드 점수(LLM 미사용)", "rules")
+    elif local_llm:
+        note_llm("선행 필터", local_model_name(filter_model), "local")
+    else:
+        note_llm("선행 필터", "기본 매칭(LLM 없음)", "none")
 
     kr_cands = [c for c in candidates if c.get("region", "kr") == "kr"]
     us_cands = [c for c in candidates if c.get("region") == "us"]
@@ -618,6 +643,8 @@ def generate_multiview_json_local(articles: list[dict], ts: str) -> dict:
     full_prompt = build_prompt(shortened_articles, ts)
     force_local = os.environ.get("FORCE_LOCAL_LLM", "0") in ("1", "true", "TRUE")
     json_raw = "" if force_local else call_remote_llm(MULTI_VIEW_SYSTEM_PROMPT, full_prompt, max_tokens=2400, temperature=0.1)
+    if json_raw:
+        note_llm("본 요약·다중 관점", remote_model_name(), "remote")
 
     api_url = "http://localhost:8000/v1/generate"
     payload = json.dumps({
@@ -645,9 +672,11 @@ def generate_multiview_json_local(articles: list[dict], ts: str) -> dict:
                 echo=False
             )
             json_raw = response['choices'][0]['text'].strip()
+            note_llm("본 요약·다중 관점", local_model_name(os.environ.get("MAIN_MODEL_PATH", "") or "DeepSeek-R1-Distill-Qwen-7B-Q4_K_M"), "local")
             if "</think>" in json_raw:
                 json_raw = json_raw.split("</think>")[-1].strip()
         else:
+            note_llm("본 요약·다중 관점", "LLM 없음(RSS 폴백)", "none")
             print("    ⚠️ 원격/로컬 LLM을 모두 사용할 수 없어 RSS 기사 기반 폴백 대시보드를 생성합니다.")
             fallback = parse_multiview_json("", ts)
             fallback["market_headline"] = articles[0]["title"] if articles else "시장 브리핑"
@@ -1103,6 +1132,10 @@ def inject_snapshot_top(index_path: Path, data: dict, briefing_rel_url: str = ".
             )
         cards_html = f'<div style="display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));margin-top:12px;">{"".join(cards)}</div>'
 
+    usage_html = ""
+    usage = [u for u in (data.get("llm_usage") or []) if isinstance(u, dict)]
+    if usage:
+        usage_html = '<div style="margin-top:10px;font-size:11px;color:#6b7f95;display:flex;flex-wrap:wrap;gap:4px 12px;">' + "".join(f'<span>{html.escape(str(u.get("purpose", "")))}: <b style="color:#8aa0b6;">{html.escape(str(u.get("model", "")))}</b></span>' for u in usage) + "</div>"
     block = f"""{start_m}
 <section class="cat" id="news-briefing-top" style="margin:0 0 28px;">
   <h2>
@@ -1120,6 +1153,7 @@ def inject_snapshot_top(index_path: Path, data: dict, briefing_rel_url: str = ".
     {f'<div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px;">{themes_html}</div>' if themes_html else ''}
     {views_html}
     {f'<ul style="margin:6px 0 0 18px;padding:0;">{cps_html}</ul>' if cps_html else ''}
+    {usage_html}
   </div>
 </section>
 {end_m}"""
@@ -1162,6 +1196,7 @@ def main():
     briefing_data = generate_multiview_json_local(articles_with_body, ts)
     briefing_data["snapshot_url"] = os.environ.get("SNAPSHOT_URL", "https://junghh21.github.io/SNAPSHOT/")
     briefing_data["attachment_count"] = len(attachments)
+    briefing_data["llm_usage"] = llm_usage_list()
 
     OUTPUT_JSON_PATH.write_text(json.dumps(briefing_data, ensure_ascii=False, indent=2), encoding="utf-8")
     html_doc = build_html_dashboard(briefing_data, articles_with_body, rejected)
