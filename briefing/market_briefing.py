@@ -1067,11 +1067,18 @@ def inject_snapshot_top(index_path: Path, data: dict, briefing_rel_url: str = ".
         usage_html = '<div style="margin-top:10px;font-size:11px;color:#6b7f95;display:flex;flex-wrap:wrap;gap:4px 12px;">' + "".join(f'<span>{html.escape(str(u.get("purpose", "")))}: <b style="color:#8aa0b6;">{html.escape(str(u.get("model", "")))}</b></span>' for u in usage) + "</div>"
     block = f"""{start_m}
 <section class="cat" id="news-briefing-top" style="margin:0 0 28px;">
+  <style>
+    #news-briefing-top h2 {{ flex-wrap:wrap; gap:6px 10px; }}
+    @media (max-width:600px) {{
+      #news-briefing-top h2 .nb-act {{ margin-left:0 !important; width:100%; justify-content:space-between; }}
+      #news-briefing-top h2 .count {{ margin-left:0; }}
+    }}
+  </style>
   <h2>
     <span class="dot"></span>
     <span>NEWS BRIEFING</span>
     <span class="count">{html.escape(str(data.get("generated_at", "")))}</span>
-    <span style="margin-left:auto;display:flex;align-items:center;gap:8px;">
+    <span class="nb-act" style="margin-left:auto;display:flex;align-items:center;gap:8px;">
       <span style="background:{badge_bg};color:{badge_fg};border:1px solid #27374a;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:700;letter-spacing:.4px;">{html.escape(sent.upper())}</span>
       <a href="{html.escape(briefing_rel_url)}" style="text-decoration:none;background:#16202e;color:#3aa0ff;border:1px solid #27374a;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:600;">상세 대시보드 ↗</a>
     </span>
