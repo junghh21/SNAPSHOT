@@ -1039,3 +1039,32 @@
 ✓ LPG JSON/HTML 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/lpg
 ✓ 스냅샷 구석 LPG 링크 반영 완료: site/index.html
 ```
+
+## briefing @ 2026-12-12 17:07:06 KST — ok (run #43)
+```
+[RSS 수집 실패] Oil & Gas Journal: HTTP Error 400: Bad Request
+[RSS 수집 실패] EIN Oil & Gas: HTTP Error 403: Forbidden
+[RSS 수집 실패] LNG Industry: HTTP Error 404: Not Found
+✓ RSS 후보 기사 수집 완료: 총 53개
+✓ 선행 필터 완료: 통과 12개 / 제외 41개
+✓ JSON 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/briefing/market_briefing.json
+✓ HTML 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/briefing/market_briefing.html
+✓ 스냅샷 상단 뉴스 요약 반영 완료: site/index.html
+✓ Telegram 첨부파일 전송 완료: market_briefing.html
+[2026-12-12 17:01] ⏳ LPG 전문매체 6곳 기사 수집 및 필터링 시작...
+    ✓ 가스신문: LPG 기사 5건
+    ✓ i-gas저널: LPG 기사 2건
+    ✓ 투데이에너지: LPG 기사 0건
+    ✓ 에너지데일리: LPG 기사 0건
+    ✓ 에너지신문: LPG 기사 0건
+    ✓ 한국에너지신문: LPG 기사 0건
+    ✓ 대한LPG협회: LPG 기사 13건
+✓ LPG 필터링 완료: 총 20건
+⏳ 오피넷 전남·광주 최근 10주 LPG용기충전소 가격 수집 중...
+✓ 오피넷 10주 가격 수집 완료: 10 주
+    ⏳ 원격 LLM 호출 간격 180초 — 156초 대기
+    ⏳ 원격 LLM 429 (qwen/qwen3.8-27b), 15초 대기 후 재시도...
+    ⚠️ 원격 LLM HTTP 429 (qwen/qwen3.8-27b): {"error":{"message":"Request too large for model `qwen/qwen3.8-27b` in organization `org_01jg48kcnwe4kb8nh98dy4n87t` service tier `on_demand` on output tokens per minute (OTPM): Limit 1000, Requested 
+✓ LPG JSON/HTML 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/lpg
+✓ 스냅샷 구석 LPG 링크 반영 완료: site/index.html
+```
