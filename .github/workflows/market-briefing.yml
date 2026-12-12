@@ -18,6 +18,10 @@ on:
         description: Also attach market_briefing.json to Telegram
         type: boolean
         default: false
+      force_fallback:
+        description: Skip the remote model and use the runner Qwen4 fallback
+        type: boolean
+        default: false
   repository_dispatch:
     types: [deploy-briefing]
 
@@ -46,6 +50,7 @@ jobs:
       GROQ_API_KEY: ${{ secrets.GROQ_API_KEY }}
       LLM_MODEL: qwen/qwen3.8-27b
       LLM_GAP_S: '180'
+      LLM_FORCE_FALLBACK: ${{ (github.event_name == 'workflow_dispatch' && inputs.force_fallback) && '1' || '0' }}
       LLM_FALLBACK_URL: http://127.0.0.1:18090/v1/chat/completions
       LLM_FALLBACK_MODEL: Qwen4-35B-A3B
       LLM_FALLBACK_TIMEOUT_S: '900'
@@ -100,6 +105,13 @@ jobs:
           set -o pipefail
           python3 /app/market_briefing.py 2>&1 | tee run.log || echo "RUN_FAILED=1" >> "$GITHUB_ENV"
           LPG_OUTPUT_DIR=site/lpg SNAPSHOT_INDEX_HTML=site/index.html python3 /app/lpg_briefing.py 2>&1 | tee -a run.log || true
+
+      - name: Show fallback server log
+        if: always()
+        run: |
+          cat /tmp/start_llama.log 2>/dev/null | tail -n 20 || true
+          tail -n 25 /tmp/llama.log 2>/dev/null || true
+          ls -la /mnt/qwen4 2>/dev/null || true
 
       - name: Upload briefing artifacts
         if: always()

@@ -136,7 +136,7 @@ def chat(system: str, user: str, max_tokens: int = 1800, temperature: float = 0.
     LAST["via"] = ""
     ok = accept or (lambda text: bool(text))
     key = primary_key()
-    if key:
+    if key and os.environ.get("LLM_FORCE_FALLBACK", "0") != "1":
         _wait_gap()
         text = _post(
             os.environ.get("LLM_API_URL", PRIMARY_URL).strip(),
