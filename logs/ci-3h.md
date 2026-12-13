@@ -56674,3 +56674,32 @@ Workflow completed with status: completed
 ============================================================
 [SITE] wrote index.html (16 images, 4 summaries)
 ```
+
+## 3h @ 2026-12-13 23:16:07 KST — FAILED (run #1984)
+```
+    resp = self.send(prep, **send_kwargs)
+  File "/usr/local/lib/python3.10/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/requests/adapters.py", line 711, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+{'ok': True, 'result': {'message_id': 271585, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1797170729, 'photo': [{'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEI5drHiC9CZBU-NOlfQFBK5gBIIAmYQACGBRrG0CI8FTAPQu_oH6bLgEAAwIAA3MAAz0E', 'file_unique_id': 'AQADGBRrG0CI8FR4', 'file_size': 797, 'width': 90, 'height': 38}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEI5drHiC9CZBU-NOlfQFBK5gBIIAmYQACGBRrG0CI8FTAPQu_oH6bLgEAAwIAA20AAz0E', 'file_unique_id': 'AQADGBRrG0CI8FRy', 'file_size': 8687, 'width': 320, 'height': 136}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEI5drHiC9CZBU-NOlfQFBK5gBIIAmYQACGBRrG0CI8FTAPQu_oH6bLgEAAwIAA3gAAz0E', 'file_unique_id': 'AQADGBRrG0CI8FR9', 'file_size': 36987, 'width': 800, 'height': 339}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEI5drHiC9CZBU-NOlfQFBK5gBIIAmYQACGBRrG0CI8FTAPQu_oH6bLgEAAwIAA3kAAz0E', 'file_unique_id': 'AQADGBRrG0CI8FR-', 'file_size': 75270, 'width': 1280, 'height': 543}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEI5drHiC9CZBU-NOlfQFBK5gBIIAmYQACGBRrG0CI8FTAPQu_oH6bLgEAAwIAA3cAAz0E', 'file_unique_id': 'AQADGBRrG0CI8FR8', 'file_size': 106913, 'width': 1720, 'height': 730}]}}
+{'ok': True, 'result': {'message_id': 271586, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1797170729, 'text': '📊 finviz-sec-map'}}
+{'ok': True, 'result': {'message_id': 271587, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1797170731, 'photo': [{'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEIx5rHfLCj0wJXCKcJEclYZ0-R6pX1AACvhJrG2CD8VQV4KsuKQ3fFgEAAwIAA3MAAz0E', 'file_unique_id': 'AQADvhJrG2CD8VR4', 'file_size': 1131, 'width': 90, 'height': 40}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEIx5rHfLCj0wJXCKcJEclYZ0-R6pX1AACvhJrG2CD8VQV4KsuKQ3fFgEAAwIAA20AAz0E', 'file_unique_id': 'AQADvhJrG2CD8VRy', 'file_size': 19076, 'width': 320, 'height': 142}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEIx5rHfLCj0wJXCKcJEclYZ0-R6pX1AACvhJrG2CD8VQV4KsuKQ3fFgEAAwIAA3gAAz0E', 'file_unique_id': 'AQADvhJrG2CD8VR9', 'file_size': 94050, 'width': 800, 'height': 356}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEIx5rHfLCj0wJXCKcJEclYZ0-R6pX1AACvhJrG2CD8VQV4KsuKQ3fFgEAAwIAA3kAAz0E', 'file_unique_id': 'AQADvhJrG2CD8VR-', 'file_size': 204297, 'width': 1280, 'height': 570}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEIx5rHfLCj0wJXCKcJEclYZ0-R6pX1AACvhJrG2CD8VQV4KsuKQ3fFgEAAwIAA3cAAz0E', 'file_unique_id': 'AQADvhJrG2CD8VR8', 'file_size': 299847, 'width': 1680, 'height': 748}]}}
+{'ok': True, 'result': {'message_id': 271588, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1797170732, 'text': '📊 te-us-stock-market'}}
+{'ok': True, 'result': {'message_id': 271589, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1797170736, 'text': '반등한 반도체 주가 상승으로 S&P500이 0.3% 올랐으나 다우는 하락했다.\n유가 하락으로 인플레이션 우려가 완화되며 신용 민감주에 숨통이 트였다.\n주간 기준 S&P500은 2.6% 하락하고 다우는 1,847포인트 빠졌다.'}}
+{'ok': True, 'result': {'message_id': 271590, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1797170737, 'text': '📊 cnn-fear-greed'}}
+{'ok': True, 'result': {'message_id': 271591, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1797170738, 'photo': [{'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEIyJrHfLHakUNz_WAEOXo1fX96f_3gwACvxJrG2CD8VT_69OUqvuIpQEAAwIAA3MAAz0E', 'file_unique_id': 'AQADvxJrG2CD8VR4', 'file_size': 873, 'width': 90, 'height': 48}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEIyJrHfLHakUNz_WAEOXo1fX96f_3gwACvxJrG2CD8VT_69OUqvuIpQEAAwIAA20AAz0E', 'file_unique_id': 'AQADvxJrG2CD8VRy', 'file_size': 8170, 'width': 320, 'height': 170}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEIyJrHfLHakUNz_WAEOXo1fX96f_3gwACvxJrG2CD8VT_69OUqvuIpQEAAwIAA3gAAz0E', 'file_unique_id': 'AQADvxJrG2CD8VR9', 'file_size': 20322, 'width': 650, 'height': 346}]}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 34', 'parameters': {'retry_after': 34}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 32', 'parameters': {'retry_after': 32}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 32', 'parameters': {'retry_after': 32}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 31', 'parameters': {'retry_after': 31}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 31', 'parameters': {'retry_after': 31}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 30', 'parameters': {'retry_after': 30}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 30', 'parameters': {'retry_after': 30}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 29', 'parameters': {'retry_after': 29}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 29', 'parameters': {'retry_after': 29}}
+[MAIN] Critical error: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 28', 'parameters': {'retry_after': 28}}
+[SITE] wrote index.html (16 images, 4 summaries)
+```
