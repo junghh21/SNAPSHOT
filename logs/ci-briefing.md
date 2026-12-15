@@ -1155,3 +1155,32 @@
 ✓ LPG JSON/HTML 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/lpg
 ✓ 스냅샷 구석 LPG 링크 반영 완료: site/index.html
 ```
+
+## briefing @ 2026-12-15 16:46:04 KST — ok (run #47)
+```
+    ⏳ 러너 폴백 서버 준비 대기
+    ⚠️ 러너 폴백 응답이 형식에 맞지 않아 재시도 (1)
+    ⚠️ 러너 폴백 응답이 형식에 맞지 않아 재시도 (2)
+    ⚠️ 러너 폴백 응답이 형식에 맞지 않아 재시도 (3)
+    ⚠️ 원격/로컬 LLM을 모두 사용할 수 없어 RSS 기사 기반 폴백 대시보드를 생성합니다.
+⚠️ JSON 파싱 실패 (Expecting value: line 1 column 1 (char 0)). 기본 구조를 복원합니다.
+✓ JSON 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/briefing/market_briefing.json
+✓ HTML 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/briefing/market_briefing.html
+✓ 스냅샷 상단 뉴스 요약 반영 완료: site/index.html
+✓ Telegram 첨부파일 전송 완료: market_briefing.html
+[2026-12-15 16:42] ⏳ LPG 전문매체 6곳 기사 수집 및 필터링 시작...
+    ✓ 가스신문: LPG 기사 4건
+    ✓ i-gas저널: LPG 기사 2건
+    ✓ 투데이에너지: LPG 기사 2건
+    ✓ 에너지데일리: LPG 기사 0건
+    ✓ 에너지신문: LPG 기사 0건
+    ✓ 한국에너지신문: LPG 기사 0건
+    ✓ 대한LPG협회: LPG 기사 13건
+✓ LPG 필터링 완료: 총 21건
+⏳ 오피넷 전남·광주 최근 10주 LPG용기충전소 가격 수집 중...
+✓ 오피넷 10주 가격 수집 완료: 10 주
+    ⚠️ 원격 LLM HTTP 400 (qwen/qwen3.8-27b): {"error":{"message":"Organization has been restricted. Please reach out to support if you believe this was in error.","type":"invalid_request_error","code":"organization_restricted"}}
+
+✓ LPG JSON/HTML 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/lpg
+✓ 스냅샷 구석 LPG 링크 반영 완료: site/index.html
+```
