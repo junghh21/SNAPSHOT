@@ -78,6 +78,9 @@ def _clean(text: str) -> str:
     text = re.sub(r"<think>[\s\S]*?</think>", "", text).strip()
     if "</think>" in text:
         text = text.split("</think>")[-1].strip()
+    m = re.match(r"^```(?:json)?\s*([\s\S]*?)\s*```$", text, flags=re.IGNORECASE)
+    if m:
+        text = m.group(1).strip()
     return text
 
 
@@ -174,5 +177,6 @@ def chat(system: str, user: str, max_tokens: int = 1800, temperature: float = 0.
                 LAST["model"] = fallback_model()
                 LAST["via"] = "runner"
                 return text
-            print(f"    ⚠️ 러너 폴백 응답이 형식에 맞지 않아 재시도 ({attempt + 1})")
+            preview = (text[:120] + " ... " + text[-80:]) if len(text) > 220 else text
+            print(f"    ⚠️ 러너 폴백 응답이 형식에 맞지 않아 재시도 ({attempt + 1}, len={len(text)}): {preview!r}")
     return ""

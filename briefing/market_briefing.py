@@ -642,7 +642,7 @@ def generate_multiview_json_local(articles: list[dict], ts: str) -> dict:
 
     full_prompt = build_prompt(shortened_articles, ts)
     force_local = os.environ.get("FORCE_LOCAL_LLM", "0") in ("1", "true", "TRUE")
-    json_raw = "" if force_local else call_remote_llm(MULTI_VIEW_SYSTEM_PROMPT, full_prompt, max_tokens=2400, temperature=0.1)
+    json_raw = "" if force_local else call_remote_llm(MULTI_VIEW_SYSTEM_PROMPT, full_prompt, max_tokens=4096, temperature=0.1)
     if json_raw:
         note_llm("본 요약·다중 관점", remote_model_name(), llm_chain.LAST["via"] or "remote")
 
