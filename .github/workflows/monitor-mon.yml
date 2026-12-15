@@ -6,8 +6,6 @@ name: SNAPSHOT MON monitor
 # a CI log on this repo.
 
 on:
-  schedule:
-    - cron: '*/30 * * * *'
   workflow_dispatch:
   repository_dispatch:
     types: [deploy-mon]

@@ -6,8 +6,6 @@ name: SNAPSHOT 30m capture
 # the gh-pages branch, and record a CI log on main.
 
 on:
-  schedule:
-    - cron: '*/30 * * * *'
   workflow_dispatch:
   repository_dispatch:
     types: [deploy-30m]

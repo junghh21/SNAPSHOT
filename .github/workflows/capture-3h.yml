@@ -6,8 +6,6 @@ name: SNAPSHOT 3h capture
 # gh-pages, logs to main.
 
 on:
-  schedule:
-    - cron: '0 1,4,7,10,13,16,19,22 * * *'
   workflow_dispatch:
   repository_dispatch:
     types: [deploy-3h]
