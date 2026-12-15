@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-14 18:50",
-  "market_sentiment": "mixed",
-  "sentiment_reason": "Fed 독립성 훼손 우려와 금리 인상 경고가 리스크 오프(Risk-Off)를 유발하는 반면, 아시아 LNG 수요 감소로 인한 유럽 가스 수급 개선과 국내 금 매입·자사주 소각 등 개별 호재가 공존하는 복합 레짐",
-  "market_headline": "Fed 독립성 위기 vs 에너지 수급 재편: 금리 변동성 확대 속 섹터 로테이션 가속",
-  "one_line_summary": "정책 불확실성(Fed 인사·규제)이 금리 민감 자산의 밸류에이션을 압박하는 가운데, 에너지(가스/유가) 수급 변화와 국내 자본시장 이벤트(금 매입·자사주)가 특정 섹터의 상대적 우위를 결정짓는 구조적 전환기",
+  "generated_at": "2026-12-15 16:17",
+  "market_sentiment": "neutral",
+  "sentiment_reason": "",
+  "market_headline": "미국 증시 하락·달러 강세에 환율 22.1원 급등…1,340원대로",
+  "one_line_summary": "총 12건의 경제 뉴스/첨부자료를 수집해 정리했습니다.",
   "default_view": "executive",
   "available_views": [
     "executive",
@@ -14,181 +14,44 @@
   "views": {
     "executive": {
       "title": "종합 브리핑",
-      "lead": "Fed 독립성 훼손 우려가 금리 경로 불확실성을 높여 성장주 밸류에이션을 압박하는 반면, 아시아 LNG 수요 둔화로 유럽 가스 수급이 개선되며 에너지 섹터 내 로테이션이 진행됨",
+      "lead": "",
       "focus_axis": "all"
     },
     "flow_radar": {
       "title": "수급·외국인/기관 뷰",
-      "lead": "정책 리스크로 인한 안전자산 선호와 함께, 자사주 소각(대신증권) 및 금 매입(한은) 등 국내 실물·주식 수급 이벤트가 개별 종목 및 금 가격에 직접적 매수 압력으로 작용",
+      "lead": "",
       "focus_axis": "supply_flow"
     },
     "policy_rate": {
       "title": "정책·금리·거시 뷰",
-      "lead": "Fed 고위 인사 관련 법적 분쟁과 금리 인상 경고가 채권 금리 상방 압력으로 전이되며, FERC 규제 판결은 미국 내 가스 파이프라인 수익성 구조에 장기적 영향을 미침",
+      "lead": "",
       "focus_axis": "policy_rates"
     },
     "earnings_watch": {
       "title": "실적·업황 모멘텀 뷰",
-      "lead": "아시아 LNG 수요 감소로 유럽 가스 가격 안정화 기대가 에너지 기업 마진에 긍정적이나, Fed 정책 불확실성은 고금리 지속 시 성장주 실적 가시성을 낮추는 요인으로 작용",
+      "lead": "",
       "focus_axis": "earnings"
     }
   },
-  "top_themes": [
-    {
-      "id": "theme_1",
-      "title": "Fed 독립성 훼손과 금리 경로 불확실성",
-      "sentiment": "bearish",
-      "axes": {
-        "primary_axis": "policy_rates",
-        "secondary_axes": [
-          "sector_theme"
-        ],
-        "horizon": "structural",
-        "actors": [
-          "policy_maker"
-        ],
-        "markets": [
-          "US_Equity",
-          "US_Bond"
-        ],
-        "sectors": [
-          "금융",
-          "성장주"
-        ],
-        "tickers": []
-      },
-      "fact": "백악관이 Fed 이사 리사 쿡의 해고 여부를 심리하는 이례적인 청문회를 진행하며, 케빈 워시 의장의 정책적 딜레마(시장 악화 속 금리 인상 압박)가 부각됨",
-      "insight": "중앙은행 독립성 훼손 우려는 장기 금리 프리미엄 상승과 달러화 변동성 확대를 유발하여, 금리 민감도가 높은 성장주 및 하이일드 채권 밸류에이션에 부정적 압력으로 전이",
-      "sources": [
-        "CNBC Economy"
-      ]
-    },
-    {
-      "id": "theme_2",
-      "title": "아시아 LNG 수요 둔화와 유럽 가스 수급 개선",
-      "sentiment": "bullish",
-      "axes": {
-        "primary_axis": "supply_flow",
-        "secondary_axes": [
-          "sector_theme"
-        ],
-        "horizon": "swing",
-        "actors": [
-          "corporate"
-        ],
-        "markets": [
-          "Global_Energy"
-        ],
-        "sectors": [
-          "에너지",
-          "가스"
-        ],
-        "tickers": []
-      },
-      "fact": "아시아 주요 소비 지역의 온난한 겨울과 고가 대비 저가 대체재 탐색으로 LNG 수요가 감소하며, 이는 유럽의 가스 수급 부족 해소에 기여",
-      "insight": "유럽 가스 가격 안정화는 유럽 내 에너지 비용 부담을 낮추고, 글로벌 LNG 트레이더의 물동량 재배치를 통해 특정 지역 가스 생산자 및 유통사의 마진 구조에 긍정적 영향을 미침",
-      "sources": [
-        "Oilprice.com"
-      ]
-    },
-    {
-      "id": "theme_3",
-      "title": "국내 금 매입 및 자본시장 이벤트",
-      "sentiment": "bullish",
-      "axes": {
-        "primary_axis": "supply_flow",
-        "secondary_axes": [
-          "policy_rates"
-        ],
-        "horizon": "intraday",
-        "actors": [
-          "institution",
-          "policy_maker"
-        ],
-        "markets": [
-          "KOSPI",
-          "KRX"
-        ],
-        "sectors": [
-          "금",
-          "증권"
-        ],
-        "tickers": [
-          "003540"
-        ]
-      },
-      "fact": "한국은행이 13년 만에 국내 생산 금 350kg을 원화로 매입하고, 대신증권은 550억원대 자사주 소각을 결정하여 애프터마켓에서 주가가 급등",
-      "insight": "한은의 금 매입은 원화 기반 금 보유량 증가와 환율 헤지 수단 다변화 신호로 해석되며, 자사주 소각은 유통 주식 수 감소로 인한 주당 가치 상승 기대를 자극하여 증권 섹터의 단기 수급 개선으로 연결",
-      "sources": [
-        "연합뉴스 마켓+"
-      ]
-    }
-  ],
-  "articles": [
-    {
-      "index": 1,
-      "source": "CNBC Economy",
-      "title": "Fed의 워시, 쿡 사건을 더 이상 피할 수 없다",
-      "summary": "백악관이 Fed 이사 리사 쿡의 모기지 사기 의혹을 심리하는 이례적인 청문회를 진행하며, 트럼프 대통령의 Fed 독립성 도전이 케빈 워시 의장의 책상까지 미칠 수 있음",
-      "sentiment": "bearish",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 2,
-      "source": "Oilprice.com",
-      "title": "이라크, 원유 생산 증대 추진 속 OPEC 잔류 의지 표명",
-      "summary": "이라크 석유장관은 OPEC이 자국 이익에 부합한다며 탈퇴 계획이 없음을 밝히면서도, 원유 수출량 증대를 목표로 함",
-      "sentiment": "neutral",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 3,
-      "source": "연합뉴스 경제",
-      "title": "GC녹십자 계열사 대표, 직원들에 폭언 논란…\"사실관계 확인중\"",
-      "summary": "GC녹십자MS 김연근 대표의 사내 회의 폭언 녹취가 외부로 유출되어 논란이 되자, GC녹십자가 긴급 이사회를 열어 사실관계를 확인 중",
-      "sentiment": "bearish",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    }
-  ],
+  "top_themes": [],
+  "articles": [],
   "flows": {
-    "sentiment": "mixed",
-    "market_supply": "정책 불확실성으로 인한 지수 전반의 변동성 확대 속, 자사주 소각 및 금 매입 등 개별 이벤트에 따른 섹터별 수급 쏠림 발생",
-    "foreign": "Fed 독립성 우려로 인한 달러화 변동성 확대가 외국인 자금의 위험자산 회피 성향을 강화하는 요인으로 작용",
-    "institution": "한국은행의 금 매입 및 대신증권의 자사주 소각 등 기관 및 기업 차원의 수급 이벤트가 특정 자산(금, 증권주)에 매수 압력으로 집중",
-    "supply_takeaway": "거시 정책 리스크는 지수 레벨을 제한하지만, 개별 기업/기관 이벤트는 섹터 로테이션의 촉매제로 기능"
+    "sentiment": "neutral",
+    "market_supply": "",
+    "foreign": "",
+    "institution": "",
+    "supply_takeaway": ""
   },
   "policy_and_rates": {
-    "sentiment": "bearish",
-    "rates_and_fx": "Fed 이사 해고 청문회 및 금리 인상 경고로 인해 장기 금리 상방 압력 및 달러화 변동성 확대 전망",
-    "policy_and_industry": "미국 FERC의 가스 파이프라인 요금제 판결이 Texas Permian 지역 가스 인프라 수익성에 영향을 미치고, 한국은행의 금 매입이 외환보유고 구성에 변화"
+    "sentiment": "neutral",
+    "rates_and_fx": "",
+    "policy_and_industry": ""
   },
   "earnings_momentum": {
-    "sentiment": "mixed",
-    "highlights": "아시아 LNG 수요 감소로 유럽 가스 수급 개선 기대가 에너지 업종 마진에 긍정적이나, Fed 정책 불확실성은 성장주 실적 가시성을 낮추는 요인"
+    "sentiment": "neutral",
+    "highlights": ""
   },
-  "checkpoints": [
-    {
-      "text": "백악관의 Fed 이사 리사 쿡 해고 여부 최종 결정 및 케빈 워시 의장의 대응",
-      "axis": "policy_rates",
-      "horizon": "structural"
-    },
-    {
-      "text": "아시아 LNG 수입량 추이 및 유럽 가스 가격(TTF) 변동성",
-      "axis": "supply_flow",
-      "horizon": "swing"
-    },
-    {
-      "text": "대신증권 자사주 소각 완료일 및 주가 반응 지속 여부",
-      "axis": "supply_flow",
-      "horizon": "intraday"
-    }
-  ],
+  "checkpoints": [],
   "snapshot_url": "https://junghh21.github.io/SNAPSHOT/",
   "attachment_count": 0,
   "llm_usage": [
@@ -199,8 +62,8 @@
     },
     {
       "purpose": "본 요약·다중 관점",
-      "model": "qwen/qwen3.8-27b",
-      "via": "remote"
+      "model": "LLM 없음(RSS 폴백)",
+      "via": "none"
     }
   ]
 }
