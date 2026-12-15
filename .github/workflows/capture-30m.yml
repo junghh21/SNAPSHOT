@@ -54,15 +54,18 @@ jobs:
       - name: Clone or update __GET source
         run: |
           git config --global --add safe.directory '*'
+          GET_URL="https://x-access-token:${{ secrets.PAT3 }}@github.com/junghh21/__GET.git"
           if [ -d src/.git ]; then
+            git -C src remote set-url origin "$GET_URL"
             git -C src fetch --depth 1 origin main && git -C src reset --hard origin/main
           else
-            git clone --depth 1 https://x-access-token:${{ secrets.PAT3 }}@github.com/junghh21/__GET.git src
+            git clone --depth 1 "$GET_URL" src
           fi
 
       - name: Seed or update dashboard from gh-pages
         run: |
           if [ -d src/site/.git ]; then
+            git -C src/site remote set-url origin "$REPO_URL"
             git -C src/site fetch --depth 1 origin gh-pages && git -C src/site reset --hard origin/gh-pages
           else
             git clone --depth 1 -b gh-pages "$REPO_URL" src/site || mkdir -p src/site/img
@@ -98,6 +101,8 @@ jobs:
           if [ ! -d .git ]; then
             git init -q && git checkout -q -b gh-pages
             git remote add origin "$REPO_URL"
+          else
+            git remote set-url origin "$REPO_URL"
           fi
           touch .nojekyll
           git add -A
@@ -167,6 +172,7 @@ jobs:
         run: |
           git config --global --add safe.directory '*'
           if [ -d src/.git ]; then
+            git -C src remote set-url origin "$MON_REPO_URL"
             git -C src fetch --depth 1 origin && git -C src reset --hard origin/HEAD
           else
             git clone --depth 1 "$MON_REPO_URL" src
