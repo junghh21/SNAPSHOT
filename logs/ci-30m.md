@@ -247360,3 +247360,32 @@ Workflow completed with status: completed
 {'ok': True, 'result': {'message_id': 63258, 'from': {'id': 8490037832, 'is_bot': True, 'first_name': '🚀', 'username': 'Coin_vn1_bot'}, 'chat': {'id': -1003016231971, 'title': '코인그룹', 'type': 'supergroup'}, 'date': 1797456780, 'text': '3VqSS:  0H/s (268401)'}}
 [SITE] wrote index.html (16 images, 4 summaries)
 ```
+
+## 30m @ 2026-12-17 07:13:05 KST — ok (run #8606)
+```
+{'ok': True, 'result': {'message_id': 274113, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1797459164, 'text': '📊 tradingview-ng-futures'}}
+{'ok': True, 'result': {'message_id': 274114, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1797459165, 'photo': [{'file_id': 'AgACAgUAAyEGAASPJ3n-AAEELsJrIwzdM-aWHm_3-2tF4ex88-q_5gACqxdrG9-nGFVNECvpKN-nCwEAAwIAA3MAAz0E', 'file_unique_id': 'AQADqxdrG9-nGFV4', 'file_size': 736, 'width': 90, 'height': 38}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEELsJrIwzdM-aWHm_3-2tF4ex88-q_5gACqxdrG9-nGFVNECvpKN-nCwEAAwIAA20AAz0E', 'file_unique_id': 'AQADqxdrG9-nGFVy', 'file_size': 7780, 'width': 320, 'height': 136}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEELsJrIwzdM-aWHm_3-2tF4ex88-q_5gACqxdrG9-nGFVNECvpKN-nCwEAAwIAA3gAAz0E', 'file_unique_id': 'AQADqxdrG9-nGFV9', 'file_size': 33979, 'width': 800, 'height': 339}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEELsJrIwzdM-aWHm_3-2tF4ex88-q_5gACqxdrG9-nGFVNECvpKN-nCwEAAwIAA3kAAz0E', 'file_unique_id': 'AQADqxdrG9-nGFV-', 'file_size': 68218, 'width': 1280, 'height': 543}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEELsJrIwzdM-aWHm_3-2tF4ex88-q_5gACqxdrG9-nGFVNECvpKN-nCwEAAwIAA3cAAz0E', 'file_unique_id': 'AQADqxdrG9-nGFV8', 'file_size': 95340, 'width': 1720, 'height': 730}]}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 24', 'parameters': {'retry_after': 24}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 22', 'parameters': {'retry_after': 22}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 22', 'parameters': {'retry_after': 22}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 21', 'parameters': {'retry_after': 21}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 21', 'parameters': {'retry_after': 21}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 20', 'parameters': {'retry_after': 20}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 19', 'parameters': {'retry_after': 19}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 19', 'parameters': {'retry_after': 19}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 18', 'parameters': {'retry_after': 18}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 18', 'parameters': {'retry_after': 18}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 17', 'parameters': {'retry_after': 17}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 17', 'parameters': {'retry_after': 17}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 17', 'parameters': {'retry_after': 17}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 16', 'parameters': {'retry_after': 16}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 16', 'parameters': {'retry_after': 16}}
+============================================================
+Workflow completed with status: completed
+============================================================
+[SITE] wrote index.html (16 images, 4 summaries)
+{'ok': True, 'result': {'message_id': 63259, 'from': {'id': 8490037832, 'is_bot': True, 'first_name': '🚀', 'username': 'Coin_vn1_bot'}, 'chat': {'id': -1003016231971, 'title': '코인그룹', 'type': 'supergroup'}, 'date': 1797459175, 'text': 'Bitcoin: $43,958.69'}}
+{'ok': True, 'result': {'message_id': 63260, 'from': {'id': 8490037832, 'is_bot': True, 'first_name': '🚀', 'username': 'Coin_vn1_bot'}, 'chat': {'id': -1003016231971, 'title': '코인그룹', 'type': 'supergroup'}, 'date': 1797459176, 'text': 'Ethereum: $1,349.72'}}
+{'ok': True, 'result': {'message_id': 63261, 'from': {'id': 8490037832, 'is_bot': True, 'first_name': '🚀', 'username': 'Coin_vn1_bot'}, 'chat': {'id': -1003016231971, 'title': '코인그룹', 'type': 'supergroup'}, 'date': 1797459178, 'text': '3VqSS:  0H/s (268401)'}}
+[SITE] wrote index.html (16 images, 4 summaries)
+```
