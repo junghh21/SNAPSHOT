@@ -249796,3 +249796,32 @@ Workflow completed with status: completed
 {'ok': True, 'result': {'message_id': 63508, 'from': {'id': 8490037832, 'is_bot': True, 'first_name': '🚀', 'username': 'Coin_vn1_bot'}, 'chat': {'id': -1003016231971, 'title': '코인그룹', 'type': 'supergroup'}, 'date': 1797607973, 'text': '3VqSS:  0H/s (268401)'}}
 [SITE] wrote index.html (16 images, 4 summaries)
 ```
+
+## 30m @ 2026-12-19 01:11:20 KST — FAILED (run #8690)
+```
+    telegram_send_message(error_msg)
+  File "/__w/SNAPSHOT/SNAPSHOT/src/__COMMON/telegram_req.py", line 33, in telegram_send_message
+    response = requests.post(url, data={'chat_id': c_id, 'text': message})
+  File "/usr/local/lib/python3.10/site-packages/requests/api.py", line 134, in post
+    return request("post", url, data=data, json=json, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/usr/local/lib/python3.10/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/requests/adapters.py", line 711, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+{'ok': True, 'result': {'message_id': 275318, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1797610264, 'photo': [{'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEM3ZrJVsYJeA_6FETD9H5WHm0gM1KXwACHRZrG_ZhKFUHkAy708MWBwEAAwIAA3MAAz0E', 'file_unique_id': 'AQADHRZrG_ZhKFV4', 'file_size': 1741, 'width': 89, 'height': 90}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEM3ZrJVsYJeA_6FETD9H5WHm0gM1KXwACHRZrG_ZhKFUHkAy708MWBwEAAwIAA20AAz0E', 'file_unique_id': 'AQADHRZrG_ZhKFVy', 'file_size': 21666, 'width': 318, 'height': 320}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEM3ZrJVsYJeA_6FETD9H5WHm0gM1KXwACHRZrG_ZhKFUHkAy708MWBwEAAwIAA3gAAz0E', 'file_unique_id': 'AQADHRZrG_ZhKFV9', 'file_size': 30758, 'width': 425, 'height': 428}]}}
+{'ok': True, 'result': {'message_id': 275319, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1797610265, 'text': '📊 coingecko-top'}}
+{'ok': True, 'result': {'message_id': 275320, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1797610266, 'photo': [{'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEM3hrJVsaw_tHl9-pbq13WshFY3-nFQACHhZrG_ZhKFVmkaICsBZzbwEAAwIAA3MAAz0E', 'file_unique_id': 'AQADHhZrG_ZhKFV4', 'file_size': 934, 'width': 90, 'height': 38}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEM3hrJVsaw_tHl9-pbq13WshFY3-nFQACHhZrG_ZhKFVmkaICsBZzbwEAAwIAA20AAz0E', 'file_unique_id': 'AQADHhZrG_ZhKFVy', 'file_size': 9356, 'width': 320, 'height': 134}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEM3hrJVsaw_tHl9-pbq13WshFY3-nFQACHhZrG_ZhKFVmkaICsBZzbwEAAwIAA3gAAz0E', 'file_unique_id': 'AQADHhZrG_ZhKFV9', 'file_size': 13059, 'width': 407, 'height': 170}]}}
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 24', 'parameters': {'retry_after': 24}}
+[MAIN] Critical error: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 22', 'parameters': {'retry_after': 22}}
+[SITE] wrote index.html (16 images, 4 summaries)
+{'ok': True, 'result': {'message_id': 63509, 'from': {'id': 8490037832, 'is_bot': True, 'first_name': '🚀', 'username': 'Coin_vn1_bot'}, 'chat': {'id': -1003016231971, 'title': '코인그룹', 'type': 'supergroup'}, 'date': 1797610270, 'text': 'Bitcoin: $45,029.86'}}
+{'ok': True, 'result': {'message_id': 63510, 'from': {'id': 8490037832, 'is_bot': True, 'first_name': '🚀', 'username': 'Coin_vn1_bot'}, 'chat': {'id': -1003016231971, 'title': '코인그룹', 'type': 'supergroup'}, 'date': 1797610271, 'text': 'Ethereum: $1,481.19'}}
+{'ok': True, 'result': {'message_id': 63511, 'from': {'id': 8490037832, 'is_bot': True, 'first_name': '🚀', 'username': 'Coin_vn1_bot'}, 'chat': {'id': -1003016231971, 'title': '코인그룹', 'type': 'supergroup'}, 'date': 1797610273, 'text': '3VqSS:  0H/s (268401)'}}
+[SITE] wrote index.html (16 images, 4 summaries)
+```
