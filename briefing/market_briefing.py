@@ -6,7 +6,7 @@ import re
 import os
 import urllib.request
 import xml.etree.ElementTree as ET
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 from pathlib import Path
 import trafilatura
 
@@ -1117,6 +1117,124 @@ def inject_snapshot_top(index_path: Path, data: dict, briefing_rel_url: str = ".
     return True
 
 
+TE_BRIEF_TARGETS = [
+    ("te-gold", "Gold", "https://tradingeconomics.com/commodity/gold"),
+    ("te-natural-gas", "Natural Gas (TE)", "https://tradingeconomics.com/commodity/natural-gas"),
+    ("te-us-bond-yield", "US 10Y Bond Yield", "https://tradingeconomics.com/united-states/government-bond-yield"),
+    ("te-us-stock-market", "US Stock Market", "https://tradingeconomics.com/united-states/stock-market"),
+]
+
+
+def update_te_briefings(index_path: Path) -> bool:
+    """Fetch TradingEconomics #description for the 4 macro/commodity items,
+    summarize via llm_chain into 3 Korean bullets each, update summaries.json,
+    and update the Briefing strip in index.html."""
+    import requests
+    from bs4 import BeautifulSoup
+
+    hdr = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36",
+        "Accept-Language": "en-US,en;q=0.9",
+    }
+    fetched: dict[str, tuple[str, str]] = {}
+    for slug, title, url in TE_BRIEF_TARGETS:
+        try:
+            r = requests.get(url, headers=hdr, timeout=15)
+            if not r.ok:
+                print(f"    ⚠️ TE 수집 실패({slug}): HTTP {r.status_code}")
+                continue
+            soup = BeautifulSoup(r.text, "html.parser")
+            el = soup.select_one("#description")
+            txt = re.sub(r"\s+", " ", el.get_text(" ", strip=True)).strip() if el else ""
+            if txt:
+                fetched[slug] = (title, txt[:1500])
+        except Exception as e:
+            print(f"    ⚠️ TE 예외({slug}): {e}")
+
+    sfile = index_path.parent / "summaries.json"
+    merged: dict = {}
+    try:
+        if sfile.exists():
+            merged = json.loads(sfile.read_text(encoding="utf-8"))
+    except Exception:
+        merged = {}
+
+    if fetched and llm_chain.available():
+        blocks = "\n\n".join(f"[{slug}] ({title})\n{txt}" for slug, (title, txt) in fetched.items())
+        prompt = (
+            "아래 4개 거시·원자재 항목의 영문 원문을 각각 한국어 3줄로 요약하세요.\n"
+            "규칙:\n"
+            "1. 각 줄은 50자 이내, 번호/불릿 기호 없이 순수 문장만 작성하세요.\n"
+            "2. 원문에 없는 수치나 사실을 추가하지 마세요.\n\n"
+            f"{blocks}\n\n"
+            '다음 JSON 객체만 출력하세요:\n'
+            '{"items":{"te-gold":["줄1","줄2","줄3"],"te-natural-gas":["줄1","줄2","줄3"],"te-us-bond-yield":["줄1","줄2","줄3"],"te-us-stock-market":["줄1","줄2","줄3"]}}'
+        )
+        sys_p = "당신은 글로벌 거시·원자재 시장 브리핑 요약기입니다. 반드시 순수 JSON만 출력하세요."
+
+        def _ok(text: str) -> bool:
+            try:
+                m = re.search(r"\{.*\}", text, flags=re.DOTALL)
+                d = json.loads(m.group(0) if m else text)
+                return isinstance(d, dict) and isinstance(d.get("items"), dict)
+            except ValueError:
+                return False
+
+        raw_llm = llm_chain.chat(sys_p, prompt, max_tokens=1200, temperature=0.2, accept=_ok)
+        if raw_llm:
+            try:
+                m = re.search(r"\{.*\}", raw_llm, flags=re.DOTALL)
+                parsed = json.loads(m.group(0) if m else raw_llm).get("items") or {}
+                kst_ts = datetime.now(timezone(timedelta(hours=9))).strftime("%m-%d %H:%M")
+                updated_cnt = 0
+                for slug, (title, _) in fetched.items():
+                    lines = parsed.get(slug)
+                    if isinstance(lines, list):
+                        clean_lines = [str(x).strip(" •-\t") for x in lines if str(x).strip()][:4]
+                        if clean_lines:
+                            merged[slug] = {"title": title, "lines": clean_lines, "ts": kst_ts}
+                            updated_cnt += 1
+                print(f"✓ TE 4종 요약 완료 ({updated_cnt}건, {llm_chain.LAST.get('model') or 'llm'})")
+            except Exception as e:
+                print(f"    ⚠️ TE 요약 파싱 실패: {e}")
+
+    if not merged:
+        return False
+
+    try:
+        sfile.write_text(json.dumps(merged, ensure_ascii=False, indent=1), encoding="utf-8")
+    except Exception as e:
+        print(f"    ⚠️ summaries.json 저장 실패: {e}")
+
+    if not index_path.exists():
+        return False
+
+    briefs = []
+    for slug in sorted(merged):
+        s = merged[slug]
+        lis = "".join(f"<li>{html.escape(str(x))}</li>" for x in s.get("lines", []))
+        briefs.append(
+            f'<article class="brief"><header><span class="bt">{html.escape(str(s.get("title", slug)))}</span>'
+            f'<time>{html.escape(str(s.get("ts", "")))} KST</time></header><ul>{lis}</ul></article>'
+        )
+    sec_html = (
+        f'<section class="cat" id="sec0"><h2><span class="dot brief-dot"></span>Briefing'
+        f'<span class="count">{len(briefs)}</span></h2>'
+        f'<div class="grid briefs">{"".join(briefs)}</div></section>'
+    )
+    raw = index_path.read_text(encoding="utf-8", errors="replace")
+    pat = r'<section class="cat"(?:\s+id="sec0")?><h2><span class="dot brief-dot"></span>Briefing[\s\S]*?</section>'
+    if re.search(pat, raw):
+        updated = re.sub(pat, lambda _: sec_html, raw, count=1)
+    elif "<!-- MARKET_BRIEFING_TOP_END -->" in raw:
+        updated = raw.replace("<!-- MARKET_BRIEFING_TOP_END -->", "<!-- MARKET_BRIEFING_TOP_END -->\n" + sec_html, 1)
+    else:
+        return False
+    index_path.write_text(updated, encoding="utf-8")
+    print(f"✓ 스냅샷 Briefing(4종) 반영 완료: {index_path}")
+    return True
+
+
 def main():
     ts = datetime.now().strftime("%Y-%m-%d %H:%M")
     print(f"[{ts}] ⏳ 1단계: 국내 주식시장 RSS + 첨부파일 수집 시작...")
@@ -1152,6 +1270,7 @@ def main():
     snap_index = os.environ.get("SNAPSHOT_INDEX_HTML", "").strip()
     if snap_index:
         inject_snapshot_top(Path(snap_index), briefing_data, articles=articles_with_body)
+        update_te_briefings(Path(snap_index))
     send_telegram_attachments(briefing_data, OUTPUT_HTML_PATH, OUTPUT_JSON_PATH)
 
 
