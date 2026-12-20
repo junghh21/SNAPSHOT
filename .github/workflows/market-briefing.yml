@@ -111,7 +111,16 @@ jobs:
         run: |
           set -o pipefail
           python3 /app/market_briefing.py 2>&1 | tee run.log || echo "RUN_FAILED=1" >> "$GITHUB_ENV"
-          LPG_OUTPUT_DIR=site/lpg SNAPSHOT_INDEX_HTML=site/index.html python3 /app/lpg_briefing.py 2>&1 | tee -a run.log || true
+          python3 -c '
+          from pathlib import Path
+          import re
+          p = Path("site/index.html")
+          if p.exists():
+              s = p.read_text(encoding="utf-8", errors="replace")
+              s2 = re.sub(r"href=\"\./lpg/\"", "href=\"https://gwangjeonsaneob.github.io/lpg-briefing/\"", s)
+              if s2 != s:
+                  p.write_text(s2, encoding="utf-8")
+          '
 
       - name: Show fallback server log
         if: always()
