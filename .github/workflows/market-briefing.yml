@@ -117,7 +117,7 @@ jobs:
           p = Path("site/index.html")
           if p.exists():
               s = p.read_text(encoding="utf-8", errors="replace")
-              s2 = re.sub(r"href=\"\./lpg/\"", "href=\"https://gwangjeonsaneob.github.io/lpg-briefing/\"", s)
+              s2 = re.sub(r"<!--\s*LPG_(?:BRIEFING|CORNER)_LINK_START\s*-->[\s\S]*?<!--\s*LPG_(?:BRIEFING|CORNER)_LINK_END\s*-->", "", s)
               if s2 != s:
                   p.write_text(s2, encoding="utf-8")
           '
