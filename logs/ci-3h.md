@@ -57399,3 +57399,32 @@ Workflow completed with status: completed
 ============================================================
 [SITE] wrote index.html (16 images, 4 summaries)
 ```
+
+## 3h @ 2026-12-22 04:32:05 KST — FAILED (run #2011)
+```
+[VALIDATE] te-gold: Capture failed, needs repair
+[DECIDE] Retry 2/2 for te-gold
+[REPAIR] Agent initialized with model: openai/gpt-oss-20b
+[REPAIR] openai/gpt-oss-20b failed: Error code: 400 - Organization has been restricted. Please reach out to support if you believe this was in error.
+[REPAIR] openai/gpt-oss-120b failed: Error code: 400 - Organization has been restricted. Please reach out to support if you believe this was in error.
+[REPAIR] qwen/qwen3.8-27b failed: Error code: 400 - Organization has been restricted. Please reach out to support if you believe this was in error.
+[REPAIR] llama-3.3-70b-versatile failed: Error code: 400 - Organization has been restricted. Please reach out to support if you believe this was in error.
+[LLM] model list lookup failed: HTTP Error 400: Bad Request
+[REPAIR] Analysis failed for te-gold: Error code: 400 - Organization has been restricted. Please reach out to support if you believe this was in error.
+[REPAIR] te-gold: no repair available, will plain-retry
+_shoot_xpath error: Locator.scroll_into_view_if_needed: Timeout 10000ms exceeded.
+Call log:
+  - waiting for locator("#UpdatePanelChart .highcharts-container").first
+
+[CAPTURE] Failed: te-gold - Failed to capture element with xpath: #UpdatePanelChart .highcharts-container
+[VALIDATE] te-gold: Capture failed, needs repair
+[DECIDE] Max retries (2) exhausted for te-gold, moving on
+[SELECT] Processing target 15/15: coingecko-top
+[CAPTURE] Success: coingecko-top - 1 image(s)
+[DECIDE] Success, moving to next target
+[SELECT] All 15 targets processed
+[FINALIZE] Workflow complete: 10/15 successful captures
+[MAIN] Critical error: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+{'ok': True, 'result': {'message_id': 277597, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1797880484, 'text': "❌ WORKFLOW FAILED: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"}}
+[SITE] wrote index.html (16 images, 4 summaries)
+```
