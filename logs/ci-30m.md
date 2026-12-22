@@ -255364,3 +255364,32 @@ coingecko ethereum error: ('Connection aborted.', ConnectionResetError(104, 'Con
 {'ok': True, 'result': {'message_id': 64080, 'from': {'id': 8490037832, 'is_bot': True, 'first_name': '🚀', 'username': 'Coin_vn1_bot'}, 'chat': {'id': -1003016231971, 'title': '코인그룹', 'type': 'supergroup'}, 'date': 1797957178, 'text': '3VqSS:  0H/s (268401)'}}
 [SITE] wrote index.html (16 images, 4 summaries)
 ```
+
+## 30m @ 2026-12-23 02:02:53 KST — FAILED (run #8884)
+```
+[INIT] Workflow initialized with 5 targets
+[SELECT] Processing target 1/5: tradingview-es-futures
+[CAPTURE] Success: tradingview-es-futures - 1 image(s)
+[DECIDE] Success, moving to next target
+[SELECT] Processing target 2/5: yahoo-finance-markets
+[CAPTURE] Success: yahoo-finance-markets - 1 image(s)
+[DECIDE] Success, moving to next target
+[SELECT] Processing target 3/5: cboe-vix
+[CAPTURE] Success: cboe-vix - 2 image(s)
+[DECIDE] Success, moving to next target
+[SELECT] Processing target 4/5: vixcentral-term
+[CAPTURE] Success: vixcentral-term - 1 image(s)
+[DECIDE] Success, moving to next target
+[SELECT] Processing target 5/5: tradingview-ng-futures
+[CAPTURE] Success: tradingview-ng-futures - 1 image(s)
+[DECIDE] Success, moving to next target
+[SELECT] All 5 targets processed
+[FINALIZE] Workflow complete: 5/5 successful captures
+[MAIN] Critical error: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+{'ok': True, 'result': {'message_id': 278333, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1797958959, 'text': "❌ WORKFLOW FAILED: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"}}
+[SITE] wrote index.html (16 images, 4 summaries)
+{'ok': True, 'result': {'message_id': 64081, 'from': {'id': 8490037832, 'is_bot': True, 'first_name': '🚀', 'username': 'Coin_vn1_bot'}, 'chat': {'id': -1003016231971, 'title': '코인그룹', 'type': 'supergroup'}, 'date': 1797958960, 'text': 'Bitcoin: $45,325.23'}}
+{'ok': True, 'result': {'message_id': 64082, 'from': {'id': 8490037832, 'is_bot': True, 'first_name': '🚀', 'username': 'Coin_vn1_bot'}, 'chat': {'id': -1003016231971, 'title': '코인그룹', 'type': 'supergroup'}, 'date': 1797958962, 'text': 'Ethereum: $1,468.46'}}
+{'ok': True, 'result': {'message_id': 64083, 'from': {'id': 8490037832, 'is_bot': True, 'first_name': '🚀', 'username': 'Coin_vn1_bot'}, 'chat': {'id': -1003016231971, 'title': '코인그룹', 'type': 'supergroup'}, 'date': 1797958965, 'text': '3VqSS:  0H/s (268401)'}}
+[SITE] wrote index.html (16 images, 4 summaries)
+```
