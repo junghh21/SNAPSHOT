@@ -1447,3 +1447,30 @@ requests.exceptions.ConnectionError: ('Connection aborted.', ConnectionResetErro
 ✓ 스냅샷 Briefing(4종) 반영 완료: site/index.html
 ✓ Telegram 첨부파일 전송 완료: market_briefing.html
 ```
+
+## briefing @ 2026-12-23 01:38:04 KST — ok (run #59)
+```
+/usr/local/lib/python3.11/site-packages/urllib3/contrib/socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+  warnings.warn(
+[2026-12-23 01:01] ⏳ 1단계: 국내 주식시장 RSS + 첨부파일 수집 시작...
+[RSS 수집 실패] 한국경제 증권: HTTP Error 403: Forbidden
+[RSS 수집 실패] 한국경제 경제: HTTP Error 403: Forbidden
+[RSS 수집 실패] Nasdaq Stocks: The read operation timed out
+[RSS 수집 실패] Oil & Gas Journal: HTTP Error 400: Bad Request
+[RSS 수집 실패] EIN Oil & Gas: HTTP Error 403: Forbidden
+[RSS 수집 실패] LNG Industry: HTTP Error 404: Not Found
+✓ RSS 후보 기사 수집 완료: 총 48개
+✓ 선행 필터 완료: 통과 12개 / 제외 36개
+    ⏳ 러너 폴백 서버 준비 대기
+    ⚠️ 러너 폴백 응답이 형식에 맞지 않아 재시도 (1, len=9657): '{\n  "generated_at": "2026-12-23 01:01",\n  "market_sentiment": "mixed",\n  "sentiment_reason": "미국 반도체 수출통제법 통과로 AI·반도체주 급 ...      "source": "CNBC Finance",\n      "title": "리스크의 가격: Hurricane·전쟁·엘니뇨 속 보험사 2'
+    ⚠️ 러너 폴백 응답이 형식에 맞지 않아 재시도 (2, len=9326): '{\n  "generated_at": "2026-12-23 01:01",\n  "market_sentiment": "mixed",\n  "sentiment_reason": "미국 반도체 수출통제법 통과로 AI·반도체주 급 ...  하락세를 기록, 강달러·이란 전쟁·프랑스 정치 불안이 복합 요인으로 작용하며 내년 Parity(1유로=1달러) 붕괴 전망도 제기되고 있다.",'
+    ⚠️ 러너 폴백 응답이 형식에 맞지 않아 재시도 (3, len=9518): '{\n  "generated_at": "2026-12-23 01:01",\n  "market_sentiment": "mixed",\n  "sentiment_reason": "미국 반도체 수출통제법 통과로 AI·반도체주 급 ... is": "policy_rates"\n    },\n    {\n      "index": 8,\n      "source": "CNBC Finance'
+    ⚠️ 원격/로컬 LLM을 모두 사용할 수 없어 RSS 기사 기반 폴백 대시보드를 생성합니다.
+⚠️ JSON 파싱 실패 (Expecting value: line 1 column 1 (char 0)). 기본 구조를 복원합니다.
+✓ JSON 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/briefing/market_briefing.json
+✓ HTML 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/briefing/market_briefing.html
+✓ 스냅샷 상단 뉴스 요약 반영 완료: site/index.html
+✓ TE 4종 요약 완료 (4건, Qwen4-35B-A3B)
+✓ 스냅샷 Briefing(4종) 반영 완료: site/index.html
+✓ Telegram 첨부파일 전송 완료: market_briefing.html
+```
