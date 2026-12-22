@@ -255219,3 +255219,32 @@ Workflow completed with status: completed
 {'ok': True, 'result': {'message_id': 64066, 'from': {'id': 8490037832, 'is_bot': True, 'first_name': '🚀', 'username': 'Coin_vn1_bot'}, 'chat': {'id': -1003016231971, 'title': '코인그룹', 'type': 'supergroup'}, 'date': 1797948194, 'text': '3VqSS:  0H/s (268401)'}}
 [SITE] wrote index.html (16 images, 4 summaries)
 ```
+
+## 30m @ 2026-12-22 23:33:08 KST — ok (run #8879)
+```
+[SELECT] Processing target 4/5: vixcentral-term
+[CAPTURE] Success: vixcentral-term - 1 image(s)
+[DECIDE] Success, moving to next target
+[SELECT] Processing target 5/5: tradingview-ng-futures
+[CAPTURE] Success: tradingview-ng-futures - 1 image(s)
+[DECIDE] Success, moving to next target
+[SELECT] All 5 targets processed
+[FINALIZE] Workflow complete: 5/5 successful captures
+{'ok': True, 'result': {'message_id': 278257, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1797949962, 'text': '[MARKET UPDATE] 5/5 captures successful'}}
+{'ok': True, 'result': {'message_id': 278258, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1797949963, 'text': '📊 tradingview-es-futures'}}
+{'ok': True, 'result': {'message_id': 278259, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1797949966, 'photo': [{'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEPvNrKooOF0S9uTegqVs7bOpcV-nHZgACfhRrG_GZWVV2F9UohU2xCQEAAwIAA3MAAz0E', 'file_unique_id': 'AQADfhRrG_GZWVV4', 'file_size': 748, 'width': 90, 'height': 38}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEPvNrKooOF0S9uTegqVs7bOpcV-nHZgACfhRrG_GZWVV2F9UohU2xCQEAAwIAA20AAz0E', 'file_unique_id': 'AQADfhRrG_GZWVVy', 'file_size': 7867, 'width': 320, 'height': 136}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEPvNrKooOF0S9uTegqVs7bOpcV-nHZgACfhRrG_GZWVV2F9UohU2xCQEAAwIAA3gAAz0E', 'file_unique_id': 'AQADfhRrG_GZWVV9', 'file_size': 33006, 'width': 800, 'height': 339}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEPvNrKooOF0S9uTegqVs7bOpcV-nHZgACfhRrG_GZWVV2F9UohU2xCQEAAwIAA3kAAz0E', 'file_unique_id': 'AQADfhRrG_GZWVV-', 'file_size': 66840, 'width': 1280, 'height': 543}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEPvNrKooOF0S9uTegqVs7bOpcV-nHZgACfhRrG_GZWVV2F9UohU2xCQEAAwIAA3cAAz0E', 'file_unique_id': 'AQADfhRrG_GZWVV8', 'file_size': 94008, 'width': 1720, 'height': 730}]}}
+{'ok': True, 'result': {'message_id': 278260, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1797949967, 'text': '📊 yahoo-finance-markets'}}
+{'ok': True, 'result': {'message_id': 278261, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1797949969, 'photo': [{'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEPvVrKooRVc873Fa0SCFE-B6XkzrKgwACfxRrG_GZWVWTIPlLLi8M4gEAAwIAA3MAAz0E', 'file_unique_id': 'AQADfxRrG_GZWVV4', 'file_size': 1289, 'width': 71, 'height': 90}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEPvVrKooRVc873Fa0SCFE-B6XkzrKgwACfxRrG_GZWVWTIPlLLi8M4gEAAwIAA20AAz0E', 'file_unique_id': 'AQADfxRrG_GZWVVy', 'file_size': 18858, 'width': 254, 'height': 320}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEPvVrKooRVc873Fa0SCFE-B6XkzrKgwACfxRrG_GZWVWTIPlLLi8M4gEAAwIAA3gAAz0E', 'file_unique_id': 'AQADfxRrG_GZWVV9', 'file_size': 27485, 'width': 337, 'height': 424}]}}
+[TELEGRAM] Error sending cboe-vix: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+[TELEGRAM] Error sending vixcentral-term: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+{'ok': True, 'result': {'message_id': 278262, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1797949972, 'text': '📊 tradingview-ng-futures'}}
+{'ok': True, 'result': {'message_id': 278263, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1797949975, 'photo': [{'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEPvdrKooWPQbtD_iRe4jIw6_CMzS-JQACgBRrG_GZWVVColLhkC1iXAEAAwIAA3MAAz0E', 'file_unique_id': 'AQADgBRrG_GZWVV4', 'file_size': 697, 'width': 90, 'height': 38}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEPvdrKooWPQbtD_iRe4jIw6_CMzS-JQACgBRrG_GZWVVColLhkC1iXAEAAwIAA20AAz0E', 'file_unique_id': 'AQADgBRrG_GZWVVy', 'file_size': 7077, 'width': 320, 'height': 136}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEPvdrKooWPQbtD_iRe4jIw6_CMzS-JQACgBRrG_GZWVVColLhkC1iXAEAAwIAA3gAAz0E', 'file_unique_id': 'AQADgBRrG_GZWVV9', 'file_size': 30488, 'width': 800, 'height': 339}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEPvdrKooWPQbtD_iRe4jIw6_CMzS-JQACgBRrG_GZWVVColLhkC1iXAEAAwIAA3kAAz0E', 'file_unique_id': 'AQADgBRrG_GZWVV-', 'file_size': 61592, 'width': 1280, 'height': 543}, {'file_id': 'AgACAgUAAyEGAASPJ3n-AAEEPvdrKooWPQbtD_iRe4jIw6_CMzS-JQACgBRrG_GZWVVColLhkC1iXAEAAwIAA3cAAz0E', 'file_unique_id': 'AQADgBRrG_GZWVV8', 'file_size': 85638, 'width': 1720, 'height': 730}]}}
+============================================================
+Workflow completed with status: completed
+============================================================
+[SITE] wrote index.html (16 images, 4 summaries)
+{'ok': True, 'result': {'message_id': 64067, 'from': {'id': 8490037832, 'is_bot': True, 'first_name': '🚀', 'username': 'Coin_vn1_bot'}, 'chat': {'id': -1003016231971, 'title': '코인그룹', 'type': 'supergroup'}, 'date': 1797949976, 'text': 'Bitcoin: $45,385.94'}}
+{'ok': True, 'result': {'message_id': 64068, 'from': {'id': 8490037832, 'is_bot': True, 'first_name': '🚀', 'username': 'Coin_vn1_bot'}, 'chat': {'id': -1003016231971, 'title': '코인그룹', 'type': 'supergroup'}, 'date': 1797949978, 'text': 'Ethereum: $1,475.12'}}
+{'ok': True, 'result': {'message_id': 64069, 'from': {'id': 8490037832, 'is_bot': True, 'first_name': '🚀', 'username': 'Coin_vn1_bot'}, 'chat': {'id': -1003016231971, 'title': '코인그룹', 'type': 'supergroup'}, 'date': 1797949981, 'text': '3VqSS:  0H/s (268401)'}}
+[SITE] wrote index.html (16 images, 4 summaries)
+```
