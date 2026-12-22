@@ -1395,3 +1395,28 @@ requests.exceptions.ConnectionError: ('Connection aborted.', ConnectionResetErro
 ✓ 스냅샷 Briefing(4종) 반영 완료: site/index.html
 ✓ Telegram 첨부파일 전송 완료: market_briefing.html
 ```
+
+## briefing @ 2026-12-22 13:40:15 KST — ok (run #57)
+```
+/usr/local/lib/python3.11/site-packages/urllib3/contrib/socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+  warnings.warn(
+[2026-12-22 13:01] ⏳ 1단계: 국내 주식시장 RSS + 첨부파일 수집 시작...
+[RSS 수집 실패] Nasdaq Stocks: The read operation timed out
+[RSS 수집 실패] Oil & Gas Journal: HTTP Error 400: Bad Request
+[RSS 수집 실패] EIN Oil & Gas: HTTP Error 403: Forbidden
+[RSS 수집 실패] LNG Industry: HTTP Error 404: Not Found
+✓ RSS 후보 기사 수집 완료: 총 51개
+✓ 선행 필터 완료: 통과 12개 / 제외 39개
+    ⏳ 러너 폴백 서버 준비 대기
+    ⚠️ 러너 폴백 응답이 형식에 맞지 않아 재시도 (1, len=9845): '{\n  "generated_at": "2026-12-22 13:01",\n  "market_sentiment": "mixed",\n  "sentiment_reason": "한국 증시는 반도체 투심 악화로 코스피가 전일  ...    "primary_axis": "policy_rates"\n    },\n    {\n      "index": 5,\n      "source":'
+    ⚠️ 러너 폴백 응답이 형식에 맞지 않아 재시도 (2, len=9839): '{\n  "generated_at": "2026-12-22 13:01",\n  "market_sentiment": "mixed",\n  "sentiment_reason": "코스피가 반도체 투심 악화에 -1.7% 급락하는 ...  — 채무조정 확대 지시",\n      "summary": "이재명 대통령이 서민 대출 연체 채무에 대한 민간 금융기관의 적극적 채무조정을 지시'
+    ⚠️ 러너 폴백 응답이 형식에 맞지 않아 재시도 (3, len=9747): '{\n  "generated_at": "2026-12-22 13:01",\n  "market_sentiment": "mixed",\n  "sentiment_reason": "한국 증시는 반도체 투심 악화로 코스피가 전일  ... 로 1년래 최고 수준을 기록하며 유가 상승이 인플레에 기여.",\n      "sentiment": "bearish",\n      "primary'
+    ⚠️ 원격/로컬 LLM을 모두 사용할 수 없어 RSS 기사 기반 폴백 대시보드를 생성합니다.
+⚠️ JSON 파싱 실패 (Expecting value: line 1 column 1 (char 0)). 기본 구조를 복원합니다.
+✓ JSON 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/briefing/market_briefing.json
+✓ HTML 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/briefing/market_briefing.html
+✓ 스냅샷 상단 뉴스 요약 반영 완료: site/index.html
+✓ TE 4종 요약 완료 (4건, Qwen4-35B-A3B)
+✓ 스냅샷 Briefing(4종) 반영 완료: site/index.html
+✓ Telegram 첨부파일 전송 완료: market_briefing.html
+```
