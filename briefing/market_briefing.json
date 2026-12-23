@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-23 07:01",
+  "generated_at": "2026-12-23 13:01",
   "market_sentiment": "mixed",
-  "sentiment_reason": "중동 무력충돌 격화로 국제유가가 5일 연속 급등하는 가운데, 미국 대중 반도체 수출통제 강화와 엔비디아 신용등급 강등이 나스닥을 끌어내리는 등 위험자산과 에너지 자산 사이에서 레짐 혼조 현상이 뚜렷하다",
-  "market_headline": "중동 사태 유가 급등 vs 미 반도체 수출규제 AI주 충격, 시장 양극화 심화",
-  "one_line_summary": "후티 반군 사우디 공격·유조선 피격으로 브렌트유 5일 연속 상승하며 에너지 섹터에 수급이 몰리는 반면, 미국 대중 수출통제 강화와 엔비디아 신용등급 강등은 AI 데이터센터·반도체 밸류체인 전반에 매도 압력을 가해 성장주와 원자재 간 로테이션이 가속되고 있다",
+  "sentiment_reason": "BOJ가 기준금리를 31년 최고치(1.5%)로 인상하고 중국 채권금리는 사상 최저(1.5%)로 하락하는 등 글로벌 금리 양극화가 심화되며, 국내에는 비메모리 반도체 파운드리 투자와 택배업 수익성 회복 기대가 유입되는 상반된 레짐",
+  "market_headline": "BOJ 긴축 가속·중국 Deflation 신호 속 국내 비메모리 반도체 Capex 확대 및 물류업 마진 개선이 교차하는 혼조 장세",
+  "one_line_summary": "일본 금리 인상으로 엔화 약인 유인이 확산되는 반면 중국 채권금리 하락은 글로벌 성장 둔화 시그널로 작용하며, 국내에서는 비메모리 파운드리 구축(KEC·경북도)과 택배업 수익성 회복 기대가 지수 내 구조적 알파를 제공하는 혼조형 레짐",
   "default_view": "executive",
   "available_views": [
     "executive",
@@ -14,171 +14,160 @@
   "views": {
     "executive": {
       "title": "종합 브리핑",
-      "lead": "중동 무력충돌 격화로 유가 급등→에너지·정유 섹터 수급 쏠림과 동시에 미국 대중 반도체 수출통제 강화→AI 인프라 밸류체인 매도세 확산이라는 이중 리스크가 공존하며, 포트폴리오 내 에너지 헤지 포지션 확대와 AI주 비중 축소가 교차하는 분기점",
+      "lead": "BOJ의 31년 최고 금리 인상은 엔화 약세·글로벌 유동성 긴장을 촉발하는 반면 중국 채권금리 사상 최저는 Deflation 리스크를 시사하며, 국내에서는 비메모리 반도체 파운드리 투자 확대(KEC 5천억)와 택배업 마진 회복 기대가 개별 테마 알파를 주도하는 혼조 장세",
       "focus_axis": "all"
     },
     "flow_radar": {
       "title": "수급·외국인/기관 뷰",
-      "lead": "뉴욕증시 나흘 랠리 후 나스닥 1.08% 하락 전환 시, AI 클라우드·광통신·냉각장비 관련주에 집중됐던 기관 자금 이탈이 반도체 전반으로 확산되는 반면 에너지 섹터로의 로테이션 유입이 감지됨",
+      "lead": "중국 Deflation 신호와 BOJ 긴축이 글로벌 위험자산 선호도를 분산시키면서, 국내 수급은 반도체 비메모리 섹터(KEC 파운드리 협약) 및 물류업(CJ대한통운 수익성 회복 기대)로의 구조적 로테이션에 집중될 가능성",
       "focus_axis": "supply_flow"
     },
     "policy_rate": {
       "title": "정책·금리·거시 뷰",
-      "lead": "일본은행이 정책금리를 31년 최고치인 1.5%로 인상하고 코어 인플레이션이 2.6%까지 치솟은 가운데, 중국 10년물 국채 금리가 사상 최저 1.5%까지 하락하며 글로벌 통화정책 분기(긴축 vs 완화)가 자산가격 재배열을 촉발",
+      "lead": "BOJ 25bp 인상(1.5%·31년 고점)으로 엔화 약인 유인이 확산되고, 중국 10년물 금리 1.5% 하락은 글로벌 성장 둔화를 시사하며, 한국은행의 대미 관세 대응과 에너지 수입가 변동이 국내 환율·금리 경로에 교차하는 구조",
       "focus_axis": "policy_rates"
     },
     "earnings_watch": {
       "title": "실적·업황 모멘텀 뷰",
-      "lead": "미국 신에너지 인허가 개혁법으로 유틸리티 transmission 비용 부담이 가중되는 반면, Utica 셰일 컨덴세이트 산유량 급증(전년비 50%↑)과 OPEC 공급 통제력 약화가 정유·에너지 생산 마진에 구조적 호재를 부여",
+      "lead": "비메모리 반도체 위탁생산 시설 가동(KEC 구미산단 월 3만매)과 택배업계 수익성 회복 전망이 개별 기업 마진 개선 시그널로 작동하며, 상장사 감사보고서상 손상평가·수익인식 비중 확대(62.5%)는 실적의 질적 변동을 시사",
       "focus_axis": "earnings"
     }
   },
   "top_themes": [
     {
       "id": "theme_1",
-      "title": "중동 무력충돌 격화·국제유가 급등",
+      "title": "KEC 비메모리 반도체 파운드리 구축",
       "sentiment": "bullish",
       "axes": {
-        "primary_axis": "supply_flow",
-        "secondary_axes": [
-          "sector_theme"
-        ],
-        "horizon": "swing",
-        "actors": [
-          "policy_maker",
-          "corporate"
-        ],
-        "markets": [
-          "WTI",
-          "Brent"
-        ],
-        "sectors": [
-          "에너지",
-          "정유",
-          "방산"
-        ],
-        "tickers": []
-      },
-      "fact": "후티 반군의 사우디 공격과 유조선 피격으로 브렌트유가 5일 연속 상승하며 WTI는 3.27% 급등, OPEC의 핵심 수출로 차단되며 공급 차질이 심화",
-      "insight": "중동발 공급 리스크 프리미엄이 에너지 섹터 주가를 직접 끌어올리는 동시에, 유가 인플레이션 재점화로 글로벌 금리 인상 압력이 가중될 가능성에 시장 전체 변동성이 확대됨",
-      "sources": [
-        "연합뉴스 경제",
-        "Oilprice.com"
-      ]
-    },
-    {
-      "id": "theme_2",
-      "title": "미국 대중 반도체 수출통제 강화·AI 인프라 충격",
-      "sentiment": "bearish",
-      "axes": {
-        "primary_axis": "policy_rates",
+        "primary_axis": "earnings",
         "secondary_axes": [
           "sector_theme"
         ],
         "horizon": "structural",
         "actors": [
-          "policy_maker",
-          "institution"
+          "corporate",
+          "policy_maker"
         ],
         "markets": [
-          "NASDAQ",
           "KOSPI"
         ],
         "sectors": [
-          "반도체",
-          "AI클라우드",
-          "광통신",
-          "냉각장비"
+          "반도체"
         ],
         "tickers": []
       },
-      "fact": "미국의 대중 수출통제 강화로 AI 클라우드(네오클라우드), 광통신, 냉각장비 관련주에 일제히 매도세가 확산되고 엔비디아까지 신용등급 강등이 겹침",
-      "insight": "AI 인프라 밸류체인 전반의 성장 기대치가 재평가되며 나스닥 1.08% 하락을 견인, 국내에서도 반도체·장비 섹터에 역풍이 전이될 가능성에 대비한 포지션 조정이 필요",
+      "fact": "경북도·구미시·KEC가 5천억원 규모 비메모리 반도체 위탁생산 시설 '이음 파운드리' 구축을 위한 협약 체결, 구미산단에 8인치 3라인·월 3만매 생산 계획",
+      "insight": "비메모리 팸(fabless) 수요 증가와 국내 공급망 자립화 정책이 맞물리며, KEC의 Capex 확대가 반도체 장비·소재 밸류체인에 파급효과를 발생시키는 구조적 성장 시그널",
       "sources": [
-        "연합뉴스 마켓+",
-        "CNBC Economy"
+        "연합뉴스"
       ]
     },
     {
-      "id": "theme_3",
-      "title": "일본은행 31년 최고 금리 인상·글로벌 통화정책 분기",
+      "id": "theme_2",
+      "title": "BOJ 금리 인상과 중국 Deflation 신호의 교차",
       "sentiment": "mixed",
       "axes": {
         "primary_axis": "policy_rates",
         "secondary_axes": [
           "supply_flow"
         ],
-        "horizon": "structural",
+        "horizon": "swing",
         "actors": [
-          "policy_maker"
+          "policy_maker",
+          "institution"
         ],
         "markets": [
-          "JGB",
-          "USD/JPY"
+          "Global"
         ],
         "sectors": [],
         "tickers": []
       },
-      "fact": "일본은행이 정책금리를 25bp 인상해 31년 최고치인 1.5%를 기록하며 코어 인플레이션은 2.6%로 1년래 최고, 반면 중국 10년물 금리는 사상 최저 1.5%까지 하락",
-      "insight": "일본 긴축 강화와 중국의 유화적 국채 랠리가 대치하면서 엔화 약세·달러 강세 압력이 재형성되고, 글로벌 자금 흐름이 아시아 신흥국에서 미국으로 재배열될 가능성에 주목",
+      "fact": "일본은행이 정책금리를 25bp 인상해 31년 최고치(1.5%)에 도달하고, 중국 10년물 채권수익률은 사상 최저(약 1.5%)로 하락",
+      "insight": "BOJ 긴축으로 엔화 약인 유인이 확산되는 반면 중국 Deflation 신호는 글로벌 성장 둔화를 시사하며, 아시아 증시 전반의 위험자산 선호도를 분산시키는 양면적 압력으로 작용",
       "sources": [
         "CNBC Economy"
       ]
     },
     {
-      "id": "theme_4",
-      "title": "Utica 셰일 컨덴세이트 산유량 급증·미국 원유 공급 다변화",
-      "sentiment": "bullish",
+      "id": "theme_3",
+      "title": "국제유가 지속성 전망과 이란 수출 우회",
+      "sentiment": "mixed",
       "axes": {
         "primary_axis": "supply_flow",
         "secondary_axes": [
-          "earnings"
+          "policy_rates"
         ],
         "horizon": "structural",
         "actors": [
-          "corporate"
+          "corporate",
+          "policy_maker"
         ],
         "markets": [
-          "WTI"
+          "Global"
         ],
         "sectors": [
-          "에너지 생산"
+          "에너지"
         ],
         "tickers": []
       },
-      "fact": "오하이오주 Utica 셰일에서 컨덴세이트 산유량이 분기 기준 사상 처음 일 150배럴/일을 돌파, 전년 동기 대비 50% 이상 증가",
-      "insight": "미국 내 비 conventional 원유 공급 증대가 중동 리스크에 대한 domestic 헤지 역할을 수행하며, 셰일 생산업체의 캐시플로우 개선과 에너지 안보 프리미엄이 재부각됨",
+      "fact": "사우디 원유 수출 16% 증가에도 불구하고 에너지 업계와 은행들은 유가 상승이 내년 이후까지 지속될 것으로 전망하며, 이란 원유는 미국 봉쇄에도 Iraq 경로를 통해 우회 수출 중",
+      "insight": "공급 증가 뉴스에 따른 단기 유가 하락과 구조적 공급 제약(이란 봉쇄의 실효성 한계)이 공존하며, 에너지 섹터 내에서는 생산자 중심 밸류체인 마진 지속성이 핵심 변수로 부상",
       "sources": [
-        "RBN Energy"
+        "Oilprice.com"
       ]
     },
     {
-      "id": "theme_5",
-      "title": "노후 산업단지 재생사업 국비 지원 확대",
+      "id": "theme_4",
+      "title": "택배업계 수익성 회복과 CJ대한통운 모멘텀",
       "sentiment": "bullish",
       "axes": {
-        "primary_axis": "policy_rates",
+        "primary_axis": "earnings",
         "secondary_axes": [
           "sector_theme"
         ],
-        "horizon": "structural",
+        "horizon": "swing",
         "actors": [
-          "policy_maker",
           "corporate"
         ],
         "markets": [
           "KOSPI"
         ],
         "sectors": [
-          "건설",
-          "부동산"
+          "물류·택배"
         ],
         "tickers": []
       },
-      "fact": "경주 외동2·대전 대덕·창원 마천 등 3곳이 노후 산업단지 재생사업지로 선정되며 국비 최대 500억 원이 기반시설 정비에 투입됨",
-      "insight": "지역 거점 산단 재생을 통한 건설사 수주 파이프라인 확대와 지역 부동산 가치 재평가 기대가 형성되나, 전국 단위 규모인 만큼 개별 기업 실적 기여는 제한적일 가능성",
+      "fact": "한국경제 보도에서 CJ대한통운 주식이 두 배 상승할 수 있다는 전망과 함께 택배업계 수익성 회복 기대가 부각",
+      "insight": "택배요금 인화와 비용 효율화 노력이 맞물리며, 물류업 마진 개선이 실적 모멘텀으로 이어질 경우 관련 기업 밸류에이션 리레이팅 여지가 존재",
       "sources": [
-        "연합뉴스 경제"
+        "한국경제"
+      ]
+    },
+    {
+      "id": "theme_5",
+      "title": "LNG 상품화·미국 공급 확대와 시장 구조 변화",
+      "sentiment": "neutral",
+      "axes": {
+        "primary_axis": "supply_flow",
+        "secondary_axes": [
+          "sector_theme"
+        ],
+        "horizon": "structural",
+        "actors": [
+          "corporate"
+        ],
+        "markets": [
+          "Global"
+        ],
+        "sectors": [
+          "에너지·LNG"
+        ],
+        "tickers": []
+      },
+      "fact": "RBN Energy 분석에 따르면 LNG의 상품화(commoditization)가 화물 결정과 시장 리스크 구조를 재편하고 있으며, 미국 신규 공급 파도의 출하 시점이 핵심 변수",
+      "insight": "국내·해외 천연가스 가격 스프레드가 개별 LNG 선적 수익을 좌우하는 구조에서, 미국 공급 확대 속도가 마진 압박 요인으로 작용할 가능성에 대한 모니터링 필요",
+      "sources": [
+        "RBN Energy"
       ]
     }
   ],
@@ -186,8 +175,8 @@
     {
       "index": 1,
       "source": "연합뉴스 경제",
-      "title": "국제유가, 중동 무력충돌 격화에 3%대↑…브렌트유 5일 연속 상승",
-      "summary": "후티 반군의 사우디 공격과 유조선 피격 등 중동 지역 무력 충돌이 격화되면서 국제유가가 급등, 브렌트유는 5거래일 연속 상승하고 WTI는 3.27% 올랐다.",
+      "title": "경북도·구미시·KEC, 5천억원 규모 반도체 파운드리 구축 협약",
+      "summary": "경북도·구미시·KEC가 비메모리 반도체 위탁생산 시설 '이음 파운드리'를 구축키로 하고 구미산단에 8인치 3라인·월 3만매 생산 계획을 확정했다.",
       "sentiment": "bullish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
@@ -196,8 +185,8 @@
     {
       "index": 2,
       "source": "CNBC Economy",
-      "title": "중국 사상 최저 금리 채권 랠리가 '일본식 침체' 우려를 자극",
-      "summary": "중국 기준 10년물 국채 금리가 약 1.5%로 사상 최저치를 기록하며 일부 시장 전망은 1.2%까지 추가 하락을 점하고 있다; 이는 세계 제2대 경제의 장기 침체 위험 신호로 해석되고 있다.",
+      "title": "중국의 사상 최저 채권수익률이 일본식 침체 우려를 자극",
+      "summary": "중국 10년물 국채금리가 약 1.5%로 사상 최저치를 기록했으며, 일부 전망은 1.2%까지 추가 하락을 점하고 있어 세계 제2대 경제의 장기 침체 리스크가 부각되고 있다.",
       "sentiment": "bearish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
@@ -206,8 +195,8 @@
     {
       "index": 3,
       "source": "Oilprice.com",
-      "title": "BAAJA 법안, 유틸리티 이익 엔진에 압박 가해",
-      "summary": "미국 신에너지 인허가 개혁법은 승인 기간 단축으로 유틸리티에 편의를 제공하지만, interstate 송전선 연방 통제 및 비용 절감 조항이 일부 유틸리티의 수익성을 위협하는 양날의 검 역할을 하고 있다.",
+      "title": "산업 조사들은 유가가 더 오래 높은 수준을 유지할 것으로 시사",
+      "summary": "사우디 원유 수출이 16% 증가하는 등 중동 수출 증가에 따른 공급 과잉 우려로 유가는 하락했으나, 에너지 업계와 은행들은 내년 이후까지 유가 상승이 지속될 것으로 전망하고 있다.",
       "sentiment": "mixed",
       "primary_axis": "sector_theme",
       "horizon": "swing",
@@ -216,9 +205,9 @@
     {
       "index": 4,
       "source": "연합뉴스 경제",
-      "title": "경주 외동2·대전 대덕·창원 마천 노후산단 재생사업지 선정",
-      "summary": "경주 외동2 일반산업단지, 대전 대덕 국가산업단지, 창원 마천 일반산업단지 등 3곳이 노후 산업단지 재생사업지로 신규 선정되며 국비 최대 500억 원이 기반시설 정비에 지원된다.",
-      "sentiment": "bullish",
+      "title": "상장사 감사위원회·외부감사인 소통 확대…작년 평균 3.95회",
+      "summary": "한국상장회사협의회가 상장사 786곳의 작년 감사보고서를 분석한 결과 감사위와 외부감인 간의 소통이 전년 대비 0.31회 늘어난 평균 3.95회로 핵심감사제 확대 이후 최대폭 증가했다.",
+      "sentiment": "neutral",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
@@ -226,8 +215,8 @@
     {
       "index": 5,
       "source": "CNBC Economy",
-      "title": "일본 금리 인상, 코어 인플레이션 1년래 최고치에 힘입어 31년 고점 경신",
-      "summary": "일본은행이 정책금리를 25bp 인상해 31년 최고인 1.5%로 끌어올렸으며, 이는 11월 코어 인플레이션이 2.6%까지 상승한 데다 유가 상승 압력이 반영된 결과이다; 찬성 7표 대 반대 2표로 결정됐다.",
+      "title": "일본, 코어 인플레이션 급등에 금리 31년 최고치로 인상",
+      "summary": "일본은행이 정책금리를 25bp 인상해 31년 만의 최고치인 1.5%를 기록했으며, 이는 11월 코어 인플레이션이 2.6%로 1년래 최고치를 기록한 데 따른 조치다.",
       "sentiment": "bearish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
@@ -236,9 +225,9 @@
     {
       "index": 6,
       "source": "Oilprice.com",
-      "title": "이란 전쟁 이후 OPEC의 석유 시장 통제력 상실",
-      "summary": "2026년 초 과잉 공급 속에서도 산출량 조절을 유지할 것으로 기대됐던 OPEC+가 이란 전쟁으로 급속히 상황이 반전되며, 핵심 수출로 차단 등 OPEC의 공급 영향력이 크게 약화되고 있다.",
-      "sentiment": "bearish",
+      "title": "이란 원유, 미국의 봉쇄에도 불구하고 11월 이라크를 통해 이동 계속",
+      "summary": "미국의 해군 봉쇄로 이란의 원유 수출이 차단됐다고 주장했으나, FGE에 따르면 이란산 원유는 여전히 이라크 경로를 통해 smuggle되고 있으며, 미 재무부는 이를 확인했다.",
+      "sentiment": "mixed",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
@@ -246,9 +235,9 @@
     {
       "index": 7,
       "source": "연합뉴스 마켓+",
-      "title": "美 수출통제 불똥, AI 데이터센터 관련주 강타",
-      "summary": "미국의 대중 반도체 수출통제 강화 충격이 22일(현지시간) AI 클라우드(네오클라우드), 광통신, 냉각장비 등 AI 인프라 전반에 매도세를 촉발했으며, 엔비디아 신용등급 강등까지 겹쳐 관련주 일제히 급락했다.",
-      "sentiment": "bearish",
+      "title": "쏘카, 자회사 나인투원 주식 250억원에 추가 취득…지분율 100%",
+      "summary": "코스피 상장사 쏘카(403550)는 전기자전거 공유 플랫폼 자회사 나인투원의 주식을 250억원에 추가 취득해 지분율 100%를 확보했으며, 목적은 자회사 재무구조 개선이다.",
+      "sentiment": "neutral",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
@@ -256,9 +245,9 @@
     {
       "index": 8,
       "source": "CNBC Finance",
-      "title": "리스크의 가격: 보험사들의 2027년 전망—허리케인·전쟁·엘니뇨 속에서도",
-      "summary": "일본 지진, 중국·태국 홍수, 중동 분쟁 등 2026년을 지배한 자연재해와 지정학 혼란 속에서 보험업계는 catastrophe 손실 감소와 전쟁 리스크 보험료 인상이 특징이었으며, 2027년에도 유사한 역풍이 예상된다고 전문가들이 분석했다.",
-      "sentiment": "neutral",
+      "title": "리스크의 가격: 보험사들의 2027년 전망—허리케인·전쟁·엘니뇨 속",
+      "summary": "2026년 일본 지진과 중국·태국 홍수, 중동 분쟁 등 자연재해와 지정학 혼란이 이어졌으며, 업계 전문가들은 재해 손실 감소와 전쟁 리스크 보험료 인상이 2027년 보험시장을 지배할 것으로 전망했다.",
+      "sentiment": "mixed",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
@@ -266,19 +255,19 @@
     {
       "index": 9,
       "source": "RBN Energy",
-      "title": "(Condy) 맨의 등장—오하이오 유티카 셰일의 초경질 원유 생산 급증",
-      "summary": "오하이오주 동부 Utica 셰일에서 컨덴세이트(초경질 원유) 산유량이 3분기 사상 처음으로 일 150배럴/일을 돌파했으며, 이는 전년 동기 대비 50% 이상 증가한 수치이다.",
-      "sentiment": "bullish",
+      "title": "황금광산 이후—LNG의 진화가 시장 리스크·화물 결정·미국 공급 파도를 재편",
+      "summary": "국내외 천연가스 가격 스프레드가 개별 LNG 선적 수익을 좌우하는 구조에서, LNG의 상품화가 화물 결정과 시장 리스크를 재편하고 있으며 미국 신규 공급 파도의 출하 시점이 핵심 변수다.",
+      "sentiment": "neutral",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
     },
     {
       "index": 10,
-      "source": "연합뉴스 마켓+",
-      "title": "뉴욕증시, 나흘 랠리 마감…美반도체 수출규제에 나스닥 1.1%↓",
-      "summary": "뉴욕증시가 나흘간 상승세를 보인 후 일제히 하락 전환했으며, 미국의 대중 반도체 수출규제와 엔비디아 신용등급 강등 여파로 나스닥은 1.08%, S&P500은 0.42% 내렸다.",
-      "sentiment": "bearish",
+      "source": "한국경제 증권",
+      "title": "\"CJ대한통운 주식이 두 배 된다\" 택배업계 수익성 회복 기대 이유는?",
+      "summary": "택배업계의 요금 인화와 비용 효율화 노력이 맞물리며 CJ대한통운을 포함한 물류 기업들의 수익성 회복이 주가 모멘텀으로 이어질 수 있다는 전망이 제기됐다.",
+      "sentiment": "bullish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
@@ -286,45 +275,40 @@
   ],
   "flows": {
     "sentiment": "mixed",
-    "market_supply": "뉴욕증시 나흘 랠리 후 나스닥 -1.08%, S&P500 -0.42%로 하락 전환; AI 인프라 관련주 집중 매도 versus 에너지 섹터 유입 현상 동시 진행",
-    "foreign": "미국 대중 수출통제 강화에 따른 반도체·AI 밸류체인 외국인 이탈 우려 확대, 엔비디아 신용등급 강등이 기관 자금 회피를 촉발할 가능성",
-    "institution": "AI 클라우드·광통신·냉각장비 관련주에서 기관 매도세 확산 확인; 에너지 섹터로의 로테이션 유입 감지",
-    "supply_takeaway": "반도체 수출규제 충격으로 성장주 수급 위축과 동시에 중동발 유가 급등이 에너지 헤지 수요를 자극하는 양방향 수급 재편 국면"
+    "market_supply": "비메모리 반도체 파운드리 투자(KEC)와 택배업 수익성 회복 기대가 개별 섹터 쏠림을 형성하는 반면, 글로벌 Deflation 신호는 지수 전반의 상승 탄력을 제한",
+    "foreign": "중국 채권금리 하락과 BOJ 긴축이 아시아 위험자산 선호도를 분산시키는 환경에서 외국인 자금의 순방향은 불명확하며, 개별 테마 기반 선택적 접근이 우세할 가능성",
+    "institution": "상장사 감사보고서 분석에서 손상평가·수익인식 비중이 62.5%로 확대되어 실적의 질적 변동에 대한 기관 투자자의 선별 기준이 강화될 전망",
+    "supply_takeaway": "글로벌 금리 양극화와 국내 개별 기업 Capex 확대가 교차하는 국면에서 지수 베타보다 섹터·테마 기반 구조적 알파 탐색이 유효한 수급 환경"
   },
   "policy_and_rates": {
     "sentiment": "mixed",
-    "rates_and_fx": "일본은행 정책금리 1.5%로 31년 최고 인상(코어 인플레 2.6%), 중국 10년물 금리는 사상 최저 1.5%; 글로벌 긴축-완화 분기 심화",
-    "policy_and_industry": "미국 대중 반도체 수출통제 강화가 AI 인프라 전반에 직접 타격; 미국 신에너지 인허가 개혁법으로 유틸리티 transmission 비용 부담 증가; 한국 노후산단 재생 국비 지원 확대"
+    "rates_and_fx": "일본은행 기준금리 1.5%(31년 최고, +25bp)로 엔화 약인 유인 확산; 중국 10년물 금리 사상 최저(약 1.5%)로 Deflation 신호; 글로벌 금리 양극화가 환율·자산가격 경로에 교차",
+    "policy_and_industry": "경북도·구미시·KEC의 비메모리 반도체 파운드리 구축 협약으로 국내 공급망 자립화 정책 진전; 미국 대이란 봉쇄와 이란 원유 Iraq 우회 수출로 에너지 안보 정책의 실효성 한계 부각"
   },
   "earnings_momentum": {
-    "sentiment": "mixed",
-    "highlights": "Utica 셰일 컨덴세이트 산유량 전년비 50%↑로 에너지 생산 마진 개선 기대; OPEC 공급 통제력 약화로 유가 프리미엄 구조화; 미국 유틸리티는 인허가 개혁으로 transmission 비용 부담 가중; AI 인프라 기업은 수출규제와 신용등급 강등 이중 타격"
+    "sentiment": "bullish",
+    "highlights": "KEC 비메모리 파운드리 가동(월 3만매)으로 반도체 위탁생산 Capex 모멘텀; 택배업계 수익성 회복 전망과 CJ대한통운 밸류에이션 재평가 기대; 상장사 감사보고서상 핵심감사사항 중 손상평가·수익인식 비중 확대(62.5%)로 실적 질적 변동 모니터링 필요"
   },
   "checkpoints": [
     {
-      "text": "후티 반군 사우디 공격 여파 지속 여부 및 유조선 피격 추가 피해 보고",
-      "axis": "supply_flow",
-      "horizon": "intraday"
-    },
-    {
-      "text": "미국 대중 반도체 수출통제 세부 내용 발표 및 관련 기업 대응 방향 확인",
+      "text": "중국 10년물 채권금리 추가 하락 여부(전망: 1.2%)와 Deflation 심화 속도",
       "axis": "policy_rates",
       "horizon": "swing"
     },
     {
-      "text": "엔비디아 신용등급 강등 이후 기관 투자자 포지션 변화 추적",
+      "text": "사우디 원유 수출 증가분과 이란 우회 수출의 실제 물량 변동에 따른 국제유가 방향성",
       "axis": "supply_flow",
-      "horizon": "swing"
-    },
-    {
-      "text": "중국 10년물 국채 금리 추가 하락 여부 및 위안화 환율 반응",
-      "axis": "policy_rates",
       "horizon": "structural"
     },
     {
-      "text": "일본은행 다음 회의를 통한 추가 인상 신호 확인(31년 최고 금리 이후)",
-      "axis": "policy_rates",
-      "horizon": "swing"
+      "text": "KEC 이음 파운드리 구미산단 라인 가동 일정 및 비메모리 위탁생산 수주 현황",
+      "axis": "earnings",
+      "horizon": "structural"
+    },
+    {
+      "text": "미국 LNG 신규 공급 파도 출하 시점과 국내·해외 가스 가격 스프레드 변동",
+      "axis": "supply_flow",
+      "horizon": "structural"
     }
   ],
   "snapshot_url": "https://junghh21.github.io/SNAPSHOT/",
