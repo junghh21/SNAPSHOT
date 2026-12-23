@@ -1568,3 +1568,28 @@ requests.exceptions.ConnectionError: ('Connection aborted.', ConnectionResetErro
 ✓ 스냅샷 Briefing(4종) 반영 완료: site/index.html
 ✓ Telegram 첨부파일 전송 완료: market_briefing.html
 ```
+
+## briefing @ 2026-12-24 07:39:19 KST — ok (run #64)
+```
+/usr/local/lib/python3.11/site-packages/urllib3/contrib/socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+  warnings.warn(
+[2026-12-24 07:01] ⏳ 1단계: 국내 주식시장 RSS + 첨부파일 수집 시작...
+[RSS 수집 실패] Nasdaq Stocks: The read operation timed out
+[RSS 수집 실패] Oil & Gas Journal: HTTP Error 400: Bad Request
+[RSS 수집 실패] EIN Oil & Gas: HTTP Error 403: Forbidden
+[RSS 수집 실패] LNG Industry: HTTP Error 404: Not Found
+✓ RSS 후보 기사 수집 완료: 총 52개
+✓ 선행 필터 완료: 통과 12개 / 제외 40개
+    ⏳ 러너 폴백 서버 준비 대기
+    ⚠️ 러너 폴백 응답이 형식에 맞지 않아 재시도 (1, len=9481): '{\n  "generated_at": "2026-12-24 07:01",\n  "market_sentiment": "mixed",\n  "sentiment_reason": "뉴욕증시 기술주 반등(나스닥 +1.14%)과 스 ... 社に 수십억 달러 규모 투자를 집행하며 세계 최고 성장 주요 경제국의 장기 성장에 과감하게 베팅; 4~9월 기준 인도는 미국 다음 제3대 외국인'
+    ⚠️ 러너 폴백 응답이 형식에 맞지 않아 재시도 (2, len=9578): '{\n  "generated_at": "2026-12-24 07:01",\n  "market_sentiment": "mixed",\n  "sentiment_reason": "뉴욕증시 기술주 반등(나스닥 +1.14%)과 스 ... \\"스페이스X, 내년 엔비디아칩 334조원 구매\\"",\n      "summary": "스페이스X가 내년 NVIDIA 칩을 약 334조원 규모로'
+    ⚠️ 러너 폴백 응답이 형식에 맞지 않아 재시도 (3, len=9579): '{\n  "generated_at": "2026-12-24 07:01",\n  "market_sentiment": "mixed",\n  "sentiment_reason": "뉴욕증시 기술주 반등으로 Risk-On 신호가  ... 두 달 최고치.",\n      "sentiment": "bullish",\n      "primary_axis": "earnings"\n    },'
+    ⚠️ 원격/로컬 LLM을 모두 사용할 수 없어 RSS 기사 기반 폴백 대시보드를 생성합니다.
+⚠️ JSON 파싱 실패 (Expecting value: line 1 column 1 (char 0)). 기본 구조를 복원합니다.
+✓ JSON 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/briefing/market_briefing.json
+✓ HTML 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/briefing/market_briefing.html
+✓ 스냅샷 상단 뉴스 요약 반영 완료: site/index.html
+✓ TE 4종 요약 완료 (4건, Qwen4-35B-A3B)
+✓ 스냅샷 Briefing(4종) 반영 완료: site/index.html
+✓ Telegram 첨부파일 전송 완료: market_briefing.html
+```
