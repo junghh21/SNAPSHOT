@@ -1516,3 +1516,30 @@ requests.exceptions.ConnectionError: ('Connection aborted.', ConnectionResetErro
 ✓ 스냅샷 Briefing(4종) 반영 완료: site/index.html
 ✓ Telegram 첨부파일 전송 완료: market_briefing.html
 ```
+
+## briefing @ 2026-12-23 19:28:04 KST — ok (run #62)
+```
+/usr/local/lib/python3.11/site-packages/urllib3/contrib/socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+  warnings.warn(
+[2026-12-23 19:01] ⏳ 1단계: 국내 주식시장 RSS + 첨부파일 수집 시작...
+[RSS 수집 실패] 서울경제 마켓시그널: HTTP Error 403: Forbidden
+[RSS 수집 실패] 서울경제 금융: HTTP Error 403: Forbidden
+[RSS 수집 실패] Nasdaq Stocks: The read operation timed out
+[RSS 수집 실패] Oil & Gas Journal: HTTP Error 400: Bad Request
+[RSS 수집 실패] EIN Oil & Gas: HTTP Error 403: Forbidden
+[RSS 수집 실패] LNG Industry: HTTP Error 404: Not Found
+✓ RSS 후보 기사 수집 완료: 총 48개
+✓ 선행 필터 완료: 통과 12개 / 제외 36개
+    ⏳ 러너 폴백 서버 준비 대기
+    ⚠️ 러너 폴백 응답이 형식에 맞지 않아 재시도 (1, len=9573): '{\n  "generated_at": "2026-12-23 19:01",\n  "market_sentiment": "mixed",\n  "sentiment_reason": "호르무즈 해협 유조선 피격·IEA의 \'에너지 신 ... 지 도시개발 본격화…2천856억원 규모",\n      "summary": "춘천 우두동 옛 강원도농업기술원과 농산물원종장 부지에 주거·상업·업무'
+    ⚠️ 러너 폴백 응답이 형식에 맞지 않아 재시도 (2, len=9740): '{\n  "generated_at": "2026-12-23 19:01",\n  "market_sentiment": "mixed",\n  "sentiment_reason": "호르무즈 해협 유조선 피격·IEA의 \'에너지 신 ... $90 부근에서 반등.",\n      "sentiment": "bullish",\n      "primary_axis": "supply_flow"'
+    ⚠️ 러너 폴백 응답이 형식에 맞지 않아 재시도 (3, len=9675): '{\n  "generated_at": "2026-12-23 19:01",\n  "market_sentiment": "mixed",\n  "sentiment_reason": "호르무즈 해협 유조선 피격으로 브렌트유가 90달 ... ndex": 9,\n      "source": "RBN Energy",\n      "title": "골드러시 이후—LNG 진화가 시장 리스크·화'
+    ⚠️ 원격/로컬 LLM을 모두 사용할 수 없어 RSS 기사 기반 폴백 대시보드를 생성합니다.
+⚠️ JSON 파싱 실패 (Expecting value: line 1 column 1 (char 0)). 기본 구조를 복원합니다.
+✓ JSON 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/briefing/market_briefing.json
+✓ HTML 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/briefing/market_briefing.html
+✓ 스냅샷 상단 뉴스 요약 반영 완료: site/index.html
+✓ TE 4종 요약 완료 (4건, Qwen4-35B-A3B)
+✓ 스냅샷 Briefing(4종) 반영 완료: site/index.html
+✓ Telegram 첨부파일 전송 완료: market_briefing.html
+```
