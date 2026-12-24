@@ -1613,3 +1613,29 @@ requests.exceptions.ConnectionError: ('Connection aborted.', ConnectionResetErro
 ✓ 스냅샷 Briefing(4종) 반영 완료: site/index.html
 ✓ Telegram 첨부파일 전송 완료: market_briefing.html
 ```
+
+## briefing @ 2026-12-24 19:42:18 KST — ok (run #66)
+```
+/usr/local/lib/python3.11/site-packages/urllib3/contrib/socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+  warnings.warn(
+[2026-12-24 19:01] ⏳ 1단계: 국내 주식시장 RSS + 첨부파일 수집 시작...
+[RSS 수집 실패] Nasdaq Stocks: The read operation timed out
+[RSS 수집 실패] Oil & Gas Journal: HTTP Error 400: Bad Request
+[RSS 수집 실패] EIN Oil & Gas: HTTP Error 403: Forbidden
+[RSS 수집 실패] European Gas Hub: HTTP Error 503: Service Unavailable
+[RSS 수집 실패] LNG Industry: HTTP Error 404: Not Found
+✓ RSS 후보 기사 수집 완료: 총 50개
+✓ 선행 필터 완료: 통과 12개 / 제외 38개
+    ⏳ 러너 폴백 서버 준비 대기
+    ⚠️ 러너 폴백 응답이 형식에 맞지 않아 재시도 (1, len=9507): '{\n  "generated_at": "2026-12-24 19:01",\n  "market_sentiment": "mixed",\n  "sentiment_reason": "미국 코어 인플레이션이 PCE 기준 3.8%로  ...       "index": 9,\n      "source": "연합뉴스 마켓+",\n      "title": "[표] 주간 거래소 외국인 순매수'
+    ⚠️ 러너 폴백 응답이 형식에 맞지 않아 재시도 (2, len=9412): '{\n  "generated_at": "2026-12-24 19:01",\n  "market_sentiment": "mixed",\n  "sentiment_reason": "미 핵심 인플레이션(PCE 3.8%, 3년 고점 ... (-4,406억) 대량 매도; LG씨엔에스(+976억), 셀트리온(+695억), SK텔레콤(+362억), 현대차(+357억) 등 비반도체 순매수'
+    ⚠️ 러너 폴백 응답이 형식에 맞지 않아 재시도 (3, len=9590): '{\n  "generated_at": "2026-12-24 19:01",\n  "market_sentiment": "mixed",\n  "sentiment_reason": "미국 코어 인플레이션(PCE 3.8%)이 3년  ... 물가가 연율 3.8%로 예상(3.7%)을 상회하며 다수 년래 최고치를 기록했고, 연준이 신년도 금리 인상 부담이 커지고 있다.",\n      "'
+    ⚠️ 원격/로컬 LLM을 모두 사용할 수 없어 RSS 기사 기반 폴백 대시보드를 생성합니다.
+⚠️ JSON 파싱 실패 (Expecting value: line 1 column 1 (char 0)). 기본 구조를 복원합니다.
+✓ JSON 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/briefing/market_briefing.json
+✓ HTML 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/briefing/market_briefing.html
+✓ 스냅샷 상단 뉴스 요약 반영 완료: site/index.html
+✓ TE 4종 요약 완료 (4건, Qwen4-35B-A3B)
+✓ 스냅샷 Briefing(4종) 반영 완료: site/index.html
+✓ Telegram 첨부파일 전송 완료: market_briefing.html
+```
