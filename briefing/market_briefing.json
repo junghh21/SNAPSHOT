@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-24 13:01",
-  "market_sentiment": "mixed",
-  "sentiment_reason": "코스피는 기관 매수 지지에 힘입어 크리스마스 앞두고 이틀 연속 반등 중이나, 미국 코어 인플레이션(PCE 3.8%, 3년 최고)이 Fed 추가 긴축 압력을 높이고 LNG 수급 불확실성·국내 금융권 구조조정 갈등이 Risk-On을 제약하는 혼조 레짐",
-  "market_headline": "기관 지지에 코스피 반등 지속, 코어 인플레 가속과 LNG 공급 과잉 전환 시점 불투명으로 중기 리스크 공존",
-  "one_line_summary": "국내 증시는 기관 수급으로 단기 반등 BUT 미국 물가 재가속(PCE코어 3.8%)·LNG 가격 급변동(과잉→호르무즈 제약)·금융권 지방이전/통합 갈등이 교차하며, 에너지 섹터는 LNG 수출 제약에 따른 가격 하방 리스크와 인플레 국면의 금리 부담이 동시에 작동",
+  "generated_at": "2026-12-24 19:01",
+  "market_sentiment": "neutral",
+  "sentiment_reason": "",
+  "market_headline": "From a KOSPI boom to K-pop AI: How the technology reshaped South Korea in 2026",
+  "one_line_summary": "총 12건의 경제 뉴스/첨부자료를 수집해 정리했습니다.",
   "default_view": "executive",
   "available_views": [
     "executive",
@@ -14,335 +14,44 @@
   "views": {
     "executive": {
       "title": "종합 브리핑",
-      "lead": "기관 매수 유입으로 코스피 이틀 연속 반등 BUT 미국 코어 인플레(PCE 3.8%) 재가속·LNG 호르무즈 수출 제약 장기화로 에너지 가격 불확실성 확대, 국내 금융지주 통합/지방이전 갈등까지 겹쳐 단기 Risk-On과 중기 구조 리스크가 공존",
+      "lead": "",
       "focus_axis": "all"
     },
     "flow_radar": {
       "title": "수급·외국인/기관 뷰",
-      "lead": "코스피 반등은 기관 매수가 주도하는 전형적 연말 수급 장세이며, 일본 대형은행의 인도 금융투자 확대(4~9월 70억달러)는 글로벌 자금의 신흥국 쏠림 지속 신호이나 국내 외국인 동향은 관측 제한",
+      "lead": "",
       "focus_axis": "supply_flow"
     },
     "policy_rate": {
       "title": "정책·금리·거시 뷰",
-      "lead": "Fed 선호지표 PCE코어 인플레가 3.8%로 3년 최고치에 도달하면 연초 추가 금리 인상 압력이 가중되고, 이는 에너지 가격 하락과 상충하며 기업 밸류에이션 할인율 확대 경로로 전이",
+      "lead": "",
       "focus_axis": "policy_rates"
     },
     "earnings_watch": {
       "title": "실적·업황 모멘텀 뷰",
-      "lead": "LNG 3200억달러 투자 붐으로 중장기 공급과잉 우려가 부각되나 호르무즈 해협 수출 제약이 2027년까지 이어지며 단기 LNG 생산·수출 기업 마진에는 양면 효과, Bakken 유유의 유기염화물 오염问题是 정유·원자재 물류 비용 부담 요인",
+      "lead": "",
       "focus_axis": "earnings"
     }
   },
-  "top_themes": [
-    {
-      "id": "theme_1",
-      "title": "미국 코어 인플레 재가속과 Fed 긴축 지속",
-      "sentiment": "bearish",
-      "axes": {
-        "primary_axis": "policy_rates",
-        "secondary_axes": [
-          "sector_theme"
-        ],
-        "horizon": "structural",
-        "actors": [
-          "policy_maker"
-        ],
-        "markets": [
-          "US_Bond",
-          "KOSPI"
-        ],
-        "sectors": [],
-        "tickers": []
-      },
-      "fact": "Fed 선호 물가 지표인 PCE코어 인플레가 11월 연율 3.8%로 예상(3.7%)을 상회하며 3년 최고치 기록, Fed의 새해 추가 금리 인상 압력 가중",
-      "insight": "물가 재가속은 국채금리 상승→주식 밸류에이션 할인율 확대→성장주·고밸류 종목 선별 약세 경로로 전이, 국내 증시에도 외국인 자금 이탈 유인 가능",
-      "sources": [
-        "CNBC Economy"
-      ]
-    },
-    {
-      "id": "theme_2",
-      "title": "LNG 공급 과잉 전환 시점 불투명·가격 급변동",
-      "sentiment": "mixed",
-      "axes": {
-        "primary_axis": "supply_flow",
-        "secondary_axes": [
-          "sector_theme"
-        ],
-        "horizon": "structural",
-        "actors": [
-          "corporate",
-          "policy_maker"
-        ],
-        "markets": [
-          "Global_Commodity"
-        ],
-        "sectors": [
-          "에너지",
-          "LNG"
-        ],
-        "tickers": []
-      },
-      "fact": "중동 분쟁으로 호르무즈 해협 LNG 수출이 2027년까지 제약되며, 애초 2026년 예상된 공급 과잉이 지연되고 아시아 현물가격은 $30/mmBtu 상회 후 하락 전망과 과잉 우려가 교차",
-      "insight": "LNG 생산·수출 기업(예: 삼성중공업, 한화에너지 등 관련 밸류체인)의 수주 모멘텀은 유지되나 가격 하락 시 마진 압박 가능, 에너지 섹터 내 LNG vs 정유 차별화 심화",
-      "sources": [
-        "Oilprice.com"
-      ]
-    },
-    {
-      "id": "theme_3",
-      "title": "국내 금융지주 통합·지방이전 갈등 확산",
-      "sentiment": "bearish",
-      "axes": {
-        "primary_axis": "policy_rates",
-        "secondary_axes": [
-          "sector_theme"
-        ],
-        "horizon": "swing",
-        "actors": [
-          "corporate",
-          "institution",
-          "retail"
-        ],
-        "markets": [
-          "KOSPI"
-        ],
-        "sectors": [
-          "금융지주"
-        ],
-        "tickers": []
-      },
-      "fact": "금융노조가 농협·수협 등 4개 협동조합 중앙은행 지방이전에 반발하며 총력투쟁 선언, BNK경남은행장 통합 검토 발언에 노조는 퇴진 서명운동 돌입",
-      "insight": "금융지주 구조조정 불확실성이 확대되면 금융 섹터 전반의 밸류에이션 디스카운트 요인으로 작용, 특히 지방은행·협동조합 관련 주가 변동성 증가 가능",
-      "sources": [
-        "연합뉴스 경제"
-      ]
-    },
-    {
-      "id": "theme_4",
-      "title": "일본 대형은행의 인도 금융투자 확대",
-      "sentiment": "bullish",
-      "axes": {
-        "primary_axis": "supply_flow",
-        "secondary_axes": [
-          "sector_theme"
-        ],
-        "horizon": "structural",
-        "actors": [
-          "institution",
-          "corporate"
-        ],
-        "markets": [
-          "India",
-          "Global_FX"
-        ],
-        "sectors": [
-          "금융"
-        ],
-        "tickers": []
-      },
-      "fact": "일본 최대 은행들이 인도 대출·금융기업에 수십억달러 투자, 4~9월 인도 FDI 3위(70억달러 이상)로 세계 최고 성장 경제국 베팅 확대",
-      "insight": "글로벌 기관자금이 인도 등 고성장 신흥국으로 이동 중이며, 이는 원화 대비 달러·인도루피 강세 요인과 국내 증시에서 외국인 자금의 비아시아 지역 쏠림 가능성 시사",
-      "sources": [
-        "CNBC Economy"
-      ]
-    },
-    {
-      "id": "theme_5",
-      "title": "Bakken 유유 유기염화물 오염·생산 차질",
-      "sentiment": "bearish",
-      "axes": {
-        "primary_axis": "supply_flow",
-        "secondary_axes": [
-          "sector_theme"
-        ],
-        "horizon": "swing",
-        "actors": [
-          "corporate"
-        ],
-        "markets": [
-          "US_Crude_Oil"
-        ],
-        "sectors": [
-          "에너지"
-        ],
-        "tickers": []
-      },
-      "fact": "Bakken 원유의 유기염화물 농도 상승으로 Enbridge가 유량 축소, 하류 정유사 Force Majeure 발동, Bakken 생산 최대 10만배럴/일 감소",
-      "insight": "미국 산유 지역 품질 이슈로 WTI 가격에 하방 압력 가능하나, 이는 인플레 완화 요인이기도 하며 에너지 섹터 내 원자재·정제 마진 차별화에 영향",
-      "sources": [
-        "RBN Energy"
-      ]
-    },
-    {
-      "id": "theme_6",
-      "title": "기관 주도 코스피 이틀 연속 반등",
-      "sentiment": "bullish",
-      "axes": {
-        "primary_axis": "supply_flow",
-        "secondary_axes": [],
-        "horizon": "intraday",
-        "actors": [
-          "institution"
-        ],
-        "markets": [
-          "KOSPI"
-        ],
-        "sectors": [],
-        "tickers": []
-      },
-      "fact": "코스피가 기관 매수 지지에 힘입어 크리스마스 앞두고 이틀 연속 반등 중",
-      "insight": "연말 배당·리밸런싱 목적 기관 매수가 단기 지수를 지지하나, 외국인 동향 부재 속 지속력은 제한적이며 1월 초 외국인 복귀 여부가 핵심 변수",
-      "sources": [
-        "한국경제 증권"
-      ]
-    }
-  ],
-  "articles": [
-    {
-      "index": 1,
-      "source": "연합뉴스 경제",
-      "title": "지방이전 상호금융, 반대 투쟁 \"민간조합 자율성 침해\"",
-      "summary": "금융노조가 농협·수협·산림조합·새마을금고 등 4개 협동조합 중앙은행의 지방이전을 규탄하며 법 개정과 정관 변경을 저지하기 위한 총력투쟁을 선언",
-      "sentiment": "bearish",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 2,
-      "source": "CNBC Economy",
-      "title": "코어 인플레이션 가속…Fed 선호 지표 3년 최고치 기록",
-      "summary": "Fed가 가장 중시하는 PCE물가지수가 11월 연율 3.8%로 예상(3.7%)을 상회하며 물가가 여전히 높은 수준을 유지, Fed의 새해 추가 금리 인상 압력을 증폭",
-      "sentiment": "bearish",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 3,
-      "source": "Oilprice.com",
-      "title": "LNG 투자 3200억달러 붐이 공급 과잉 우려 재점화",
-      "summary": "중동 분쟁으로 아시아 LNG 현물가격이 $30/mmBtu를 돌파했으나, 대규모 투자 확대에 따라 글로벌 공급 과잉과 가격 하락 전망이 부각되고 있음",
-      "sentiment": "mixed",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 4,
-      "source": "연합뉴스 경제",
-      "title": "경남은행장 \"통합 검토, 현실적 대안 중 하나\"…노조 \"퇴진운동\"",
-      "summary": "BNK경남은행장이 BNK금융지주의 경남은행·부산은행 통합을 현실적 대안으로 검토한다고 발언하자, 노조는 자격 상실 반발과 함께 퇴진 촉구 서명운동을 시작",
-      "sentiment": "bearish",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 5,
-      "source": "CNBC Economy",
-      "title": "일본 대형은행들, 인도 신용 붐에 수십억달러 베팅",
-      "summary": "일본 최대 은행들이 세계 최고 성장 경제국 인도의 대출·금융기업에 대규모 투자을 확대하며, 4~9월 기준 인도에 대한 FDI는 70억달러 이상으로南亚 지역 중 3위 기록",
-      "sentiment": "bullish",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 6,
-      "source": "Oilprice.com",
-      "title": "카타르 수출 차질 장기화…LNG 공급 과잉 지연",
-      "summary": "중동 분쟁으로 호르무즈 해협 LNG 수출이 2027년까지 제약되며, 애초 2026년 예상된 글로벌 공급 과잉이 지연되고 유럽 가격은 여전히 타이트한 시장 상황을 유지하고 있음",
-      "sentiment": "mixed",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 7,
-      "source": "한국경제 증권",
-      "title": "\"내가 고프로 살리겠다\"…유튜버 경영 참여 선언에 주가 56% 폭등",
-      "summary": "유튜버의 특정 기업 경영 참여 선언 이후 해당 종목 주가가 56% 급등하는 등 개인 투자자 중심의 테마성 변동이 발생",
-      "sentiment": "bullish",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 8,
-      "source": "CNBC Finance",
-      "title": "리스크 가격: 보험사들의 2027년 전망—허리케인·전쟁·엘니뇨 속",
-      "summary": "2026년 일본 지진·중국·태국 홍수·중동 분쟁 등 자연재해와 지정학 혼란이 이어진 가운데, 업계 전문가들은 재해 손실 감소와 전쟁 리스크 보험료 인상이 2027년 보험 산업을 어떻게 변화시킬지를 분석",
-      "sentiment": "neutral",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 9,
-      "source": "RBN Energy",
-      "title": "Bakken 원유 유기염화물 오염이 시장 과제 부각",
-      "summary": "Bakken 산유 지역의 원유에 유기염화물 농도가 상승하자 Enbridge가 유량을 축소하고 하류 정유사가 Force Majeure를 발동, Bakken 생산이 최대 10만배럴/일 감소",
-      "sentiment": "bearish",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 10,
-      "source": "한국경제 증권",
-      "title": "[오전시황] 기관이 떠받친 코스피…크리스마스 앞두고 이틀 연속 반등",
-      "summary": "코스피가 기관 매수세에 힘입어 크리스마스 휴일 직전 이틀 연속 상승세를 이어가고 있음",
-      "sentiment": "bullish",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    }
-  ],
+  "top_themes": [],
+  "articles": [],
   "flows": {
-    "sentiment": "mixed",
-    "market_supply": "기관 매수가 코스피 이틀 연속 반등을 주도하며 연말 수급 장세 형성, 단 외국인 방향성 확인 전까지 지수 지속력은 제한적",
-    "foreign": "외국인 매매 동향 기사 내 미기재, 일본 대형은행의 인도 투자 확대(70억달러+)는 글로벌 자금의 신흥국 쏠림을 시사하나 국내 증시 외국인 유입과 직접 연결 불명확",
-    "institution": "기관이 코스피 반등을 주도하는 전형적 연말 리밸런싱 패턴, 금융권 구조조정 갈등 시 기관 투자자 신뢰 영향 가능성",
-    "supply_takeaway": "기관 주도의 단기 반등 BUT 1월 초 외국인 복귀·Fed 정책 방향 확인 전까지 추격 매수는 신중해야 하는 수급 국면"
+    "sentiment": "neutral",
+    "market_supply": "",
+    "foreign": "",
+    "institution": "",
+    "supply_takeaway": ""
   },
   "policy_and_rates": {
-    "sentiment": "bearish",
-    "rates_and_fx": "PCE코어 인플레 3.8%로 재가속, Fed 연초 추가 인상 압력 가중→미 국채금리 상승·달러 강세 유인 가능, 국내 금리·환율에도 파급 효과 예상",
-    "policy_and_industry": "국내 금융지주 지방이전 정책(농협·수협 등)에 노조 반발 확산, BNK금융 통합 검토로 구조조정 불확실성 증대; 글로벌 측면에서는 중동 분쟁으로 호르무즈 해협 LNG 수출 제약 장기화"
+    "sentiment": "neutral",
+    "rates_and_fx": "",
+    "policy_and_industry": ""
   },
   "earnings_momentum": {
-    "sentiment": "mixed",
-    "highlights": "LNG 3200억달러 투자 붐이 중장기 공급과잉 우려를 자극하나 호르무즈 제약으로 단기 마진에는 양면 효과; Bakken 유기염화물 오염은 정유·원자재 물류 비용 부담 요인; 일본 은행의 인도 금융투자는 관련 금융사 실적 모멘텀에 긍정적"
+    "sentiment": "neutral",
+    "highlights": ""
   },
-  "checkpoints": [
-    {
-      "text": "Fed 연초 금리 결정 및 PCE코어 추가 데이터 발표 시점",
-      "axis": "policy_rates",
-      "horizon": "structural"
-    },
-    {
-      "text": "호르무즈 해협 LNG 수출 제약 해제 여부·아시아 현물가격 $30/mmBtu 하향 안정화 확인",
-      "axis": "supply_flow",
-      "horizon": "swing"
-    },
-    {
-      "text": "1월 초 외국인 순매수 전환 여부(코스피 기관 주도 반등 지속력 검증)",
-      "axis": "supply_flow",
-      "horizon": "intraday"
-    },
-    {
-      "text": "국내 금융지주 통합·지방이전 갈등 타결 여부 및 금융 섹터 밸류에이션 영향",
-      "axis": "policy_rates",
-      "horizon": "swing"
-    },
-    {
-      "text": "Bakken 유기염화물 문제 해소 시점 및 WTI 가격 방향",
-      "axis": "supply_flow",
-      "horizon": "swing"
-    }
-  ],
+  "checkpoints": [],
   "snapshot_url": "https://junghh21.github.io/SNAPSHOT/",
   "attachment_count": 0,
   "llm_usage": [
@@ -353,8 +62,8 @@
     },
     {
       "purpose": "본 요약·다중 관점",
-      "model": "Qwen4-35B-A3B",
-      "via": "runner"
+      "model": "LLM 없음(RSS 폴백)",
+      "via": "none"
     }
   ]
 }
