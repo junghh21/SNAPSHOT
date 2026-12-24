@@ -1639,3 +1639,28 @@ requests.exceptions.ConnectionError: ('Connection aborted.', ConnectionResetErro
 ✓ 스냅샷 Briefing(4종) 반영 완료: site/index.html
 ✓ Telegram 첨부파일 전송 완료: market_briefing.html
 ```
+
+## briefing @ 2026-12-25 01:35:59 KST — ok (run #67)
+```
+/usr/local/lib/python3.11/site-packages/urllib3/contrib/socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+  warnings.warn(
+[2026-12-25 01:01] ⏳ 1단계: 국내 주식시장 RSS + 첨부파일 수집 시작...
+[RSS 수집 실패] 한국경제 증권: HTTP Error 403: Forbidden
+[RSS 수집 실패] 한국경제 경제: HTTP Error 403: Forbidden
+[RSS 수집 실패] Nasdaq Stocks: The read operation timed out
+[RSS 수집 실패] Oil & Gas Journal: HTTP Error 400: Bad Request
+[RSS 수집 실패] EIN Oil & Gas: HTTP Error 403: Forbidden
+[RSS 수집 실패] European Gas Hub: HTTP Error 503: Service Unavailable
+[RSS 수집 실패] LNG Industry: HTTP Error 404: Not Found
+✓ RSS 후보 기사 수집 완료: 총 46개
+✓ 선행 필터 완료: 통과 12개 / 제외 34개
+    ⏳ 러너 폴백 서버 준비 대기
+    ⚠️ 러너 폴백 응답이 형식에 맞지 않아 재시도 (1, len=9733): '{\n  "generated_at": "2026-12-25 01:01",\n  "market_sentiment": "mixed",\n  "sentiment_reason": "미중 무역휴전 6개월 연장 및 뉴욕증시 상승 출 ...     "summary": "배컼 유분에서 유기염화물 수치가 상승, Enbridge가 노스다코타 파이프라인 유량을 감량하고 하류 정제소가 포스마'
+    ⚠️ 러너 폴백 응답이 형식에 맞지 않아 재시도 (2, len=9898): '{\n  "generated_at": "2026-12-25 01:01",\n  "market_sentiment": "mixed",\n  "sentiment_reason": "미중 무역휴전 연장과 국민연금 국내주식 비중 상 ... ": "policy_rates"\n    },\n    {\n      "index": 5,\n      "source": "Oilprice.com",'
+✓ JSON 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/briefing/market_briefing.json
+✓ HTML 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/briefing/market_briefing.html
+✓ 스냅샷 상단 뉴스 요약 반영 완료: site/index.html
+✓ TE 4종 요약 완료 (4건, Qwen4-35B-A3B)
+✓ 스냅샷 Briefing(4종) 반영 완료: site/index.html
+✓ Telegram 첨부파일 전송 완료: market_briefing.html
+```
