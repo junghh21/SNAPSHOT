@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-26 13:01",
-  "market_sentiment": "mixed",
-  "sentiment_reason": "미국 코어 인플레이션이 PCE 기준 3.8%로 3년 최고치를 기록하며 연준의 추가 긴축 압력이 커지는 가운데, 애플 주가 27% 상승 등 AI 절제·주주환원 전략과 사이버보안 투자 확대는 개별 섹터에bullish 요인으로 작용하는 혼조 레짐",
-  "market_headline": "코어 인플레 가속(3.8%) 속 연준 긴축 지속 압박 vs 애플 주주환원 효과·사이버보안 테마 부각으로 시장 양극화 심화",
-  "one_line_summary": "인플레이션 재가속이 금리 인하 기대를 후퇴시키며 성장주 밸류에이션을 압박하는 반면, AI 투자 절제형 기업(애플)과 사이버보안·재생에너지 등 정책 수혜 섹터는 차별적 모멘텀을 유지",
+  "generated_at": "2026-12-26 19:01",
+  "market_sentiment": "neutral",
+  "sentiment_reason": "",
+  "market_headline": "예보 노조, 공공기관 지방이전 관련 공개토론회 요청",
+  "one_line_summary": "총 12건의 경제 뉴스/첨부자료를 수집해 정리했습니다.",
   "default_view": "executive",
   "available_views": [
     "executive",
@@ -14,329 +14,44 @@
   "views": {
     "executive": {
       "title": "종합 브리핑",
-      "lead": "코어 인플레(PCE 3.8%) 재가속 → 연준 추가 긴축 기대 확대 → 성장주 전반 밸류에이션 압박과 동시에 AI 절제·주주환원형 기업(애플) 및 사이버보안 섹터로 자금 로테이션 심화",
+      "lead": "",
       "focus_axis": "all"
     },
     "flow_radar": {
       "title": "수급·외국인/기관 뷰",
-      "lead": "AI 인프라 과투자 피로 국면에서 애플 등 주주환원 주도형 대형기술주로 기관资金 재배향, 사이버보안 섹터는 venture 자본 유입으로 고밸류에이션 지속",
+      "lead": "",
       "focus_axis": "supply_flow"
     },
     "policy_rate": {
       "title": "정책·금리·거시 뷰",
-      "lead": "PCE 코어 인플레 3.8% → 채권금리 하향 조정 지연 → 에너지 전환 프로젝트(호르네이3 해상풍력) 및 나이지리아 석유-가스 확장는 정부 지원 정책과 글로벌 공급 다변화 흐름에 편입",
+      "lead": "",
       "focus_axis": "policy_rates"
     },
     "earnings_watch": {
       "title": "실적·업황 모멘텀 뷰",
-      "lead": "애플 12년간 주주환원 1.1조 달러 달성하며 AI Capex 절제형 수익성 부각, 배달 수수료 상한제 딜레마와 아고다 환불 논란은 플랫폼 기업 규제 리스크 확대 신호",
+      "lead": "",
       "focus_axis": "earnings"
     }
   },
-  "top_themes": [
-    {
-      "id": "theme_1",
-      "title": "코어 인플레 재가속과 연준 긴축 지속",
-      "sentiment": "bearish",
-      "axes": {
-        "primary_axis": "policy_rates",
-        "secondary_axes": [
-          "supply_flow"
-        ],
-        "horizon": "structural",
-        "actors": [
-          "policy_maker"
-        ],
-        "markets": [
-          "US_EQUITY",
-          "US_BOND"
-        ],
-        "sectors": [],
-        "tickers": []
-      },
-      "fact": "연준이 선호하는 PCE 물가 지수 코어 인플레가 11월 기준 연율 3.8%로 예상치(3.7%)를 상회하며 3년 최고치를 기록",
-      "insight": "인플레 재가속은 금리 인하 기대를 후퇴시켜 성장주 멀티플 압박과 채권금리 하향 조정을 지연시키며, 고밸류에이션 기술주 전반의 리스크 재평가 트리거로 작용",
-      "sources": [
-        "CNBC"
-      ]
-    },
-    {
-      "id": "theme_2",
-      "title": "애플 AI 절제·주주환원 전략으로 빅테크 중 선두",
-      "sentiment": "bullish",
-      "axes": {
-        "primary_axis": "earnings",
-        "secondary_axes": [
-          "sector_theme"
-        ],
-        "horizon": "swing",
-        "actors": [
-          "institution",
-          "corporate"
-        ],
-        "markets": [
-          "US_EQUITY"
-        ],
-        "sectors": [
-          "기술주"
-        ],
-        "tickers": []
-      },
-      "fact": "애플이 올해 주가 27% 상승으로 빅테크를 상회하며, AI 투자·M&A 절제와 함께 12년간 총 1조 1천억 달러의 주주환원을 달성",
-      "insight": "AI 인프라 과투자 피로 국면에서 수익성·자본배당 중심 전략이 부각되며, Capex 대비 현금흐름 효율성이 높은 기업으로 자금 유입 지속 전망",
-      "sources": [
-        "연합뉴스"
-      ]
-    },
-    {
-      "id": "theme_3",
-      "title": "호르네이3 해상풍력 가동과 글로벌 에너지 전환",
-      "sentiment": "bullish",
-      "axes": {
-        "primary_axis": "sector_theme",
-        "secondary_axes": [
-          "policy_rates"
-        ],
-        "horizon": "structural",
-        "actors": [
-          "corporate",
-          "institution"
-        ],
-        "markets": [
-          "GLOBAL_EQUITY"
-        ],
-        "sectors": [
-          "신재생에너지"
-        ],
-        "tickers": []
-      },
-      "fact": "세계 최대 해상풍력 단지인 호르네이3(Hornsea 3)가 잉글랜드 Norfolk 연안에서 첫 전력을 생산 시작하며 Ørsted와 Apollo 펀드가 공동 소유",
-      "insight": "696km² 규모 프로젝트 가동은 해상풍력 공급망 전반(터빈, 케이블, 설치선)의 수주 모멘텀을 재확인시키며 에너지 전환 정책 지속성을 반영",
-      "sources": [
-        "Oilprice.com"
-      ]
-    },
-    {
-      "id": "theme_4",
-      "title": "AI 무장화·사이버보안 2027년 핵심 투자 테마 부상",
-      "sentiment": "bullish",
-      "axes": {
-        "primary_axis": "sector_theme",
-        "secondary_axes": [
-          "earnings"
-        ],
-        "horizon": "structural",
-        "actors": [
-          "institution"
-        ],
-        "markets": [
-          "US_EQUITY"
-        ],
-        "sectors": [
-          "사이버보안"
-        ],
-        "tickers": []
-      },
-      "fact": "FirstMark Capital 창립자 Rick Heitzmann이 AI 기술 발전으로 사이버 공격이 용이·저비용화되면서 사이버보안이 2027년 최대 투자 테마라고 선언",
-      "insight": "AI 기반 공격 확산은 보안 수요를 구조적으로 확대시키며, 관련 기업 수주 잔고와 ARR 성장률이 밸류에이션 프리미엄의 핵심 근거로 작동",
-      "sources": [
-        "CNBC"
-      ]
-    },
-    {
-      "id": "theme_5",
-      "title": "배달 수수료 상한제와 플랫폼 규제 딜레마",
-      "sentiment": "mixed",
-      "axes": {
-        "primary_axis": "policy_rates",
-        "secondary_axes": [
-          "earnings"
-        ],
-        "horizon": "swing",
-        "actors": [
-          "policy_maker",
-          "corporate"
-        ],
-        "markets": [
-          "KOSPI"
-        ],
-        "sectors": [
-          "플랫폼",
-          "배달앱"
-        ],
-        "tickers": []
-      },
-      "fact": "원룸·오피스텔 거주자의 56.5%가 거의 무료 배달을 경험하고 있으며, 수수료 상한제 시행으로 플랫폼 수익성 압박과 소비자 후생 간 트레이드오프 발생",
-      "insight": "배달앱 기업 마진 구조를 직접 훼손하는 규제 리스크가 부각되며, 국내 플랫폼 섹터의 밸류에이션 재평가 요인으로 작용할 가능성",
-      "sources": [
-        "연합뉴스"
-      ]
-    },
-    {
-      "id": "theme_6",
-      "title": "나이지리아 석유-가스 확장 및 청정에너지 전환 병행",
-      "sentiment": "mixed",
-      "axes": {
-        "primary_axis": "supply_flow",
-        "secondary_axes": [
-          "sector_theme"
-        ],
-        "horizon": "structural",
-        "actors": [
-          "corporate",
-          "policy_maker"
-        ],
-        "markets": [
-          "GLOBAL_EQUITY"
-        ],
-        "sectors": [
-          "석유가스",
-          "신재생에너지"
-        ],
-        "tickers": []
-      },
-      "fact": "나이지리아가 석유·가스 생산 확장과 함께 정제 능력 개발 및 풍력·태양광 프로젝트 확대를 병행하며 에너지 패권과 청정 전환을 동시에 추진",
-      "insight": "아프리카 원유 공급 다변화 흐름이 OPEC 감산 효과와 상쇄될 수 있으며, 글로벌 유가 변동성에 구조적 요인으로 작용할 가능성",
-      "sources": [
-        "Oilprice.com"
-      ]
-    }
-  ],
-  "articles": [
-    {
-      "index": 1,
-      "source": "연합뉴스 경제",
-      "title": "숙박 예약 취소하니 환불액 0원…아고다 수수료 고지 논란",
-      "summary": "온라인 여행 플랫폼 아고다가 숙박 상품 예약 취소 시 최대 176만원의 전액 수수료를 부과하며, 소비자는 취소 확정 전 수수료 안내가 없었고 오류가 없다고 답했다. 소비자 단체는 취소 과정 자료 제공을 거부하고 있다고 지적.",
-      "sentiment": "bearish",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 2,
-      "source": "CNBC Economy",
-      "title": "KOSPI 붕괴에서 K-pop AI까지: 기술이 재형성한 2026년 한국",
-      "summary": "한국 방송사 SBS가 선거 결과를 게임 캐릭터 영상으로 변환하는 등 생성형 AI가 한국의 정치·문화·기술 전반을 변화시키고 있으며, election night 중계부터 산업 디지털화까지 AI 침투 범위가 확대되고 있다.",
-      "sentiment": "mixed",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 3,
-      "source": "Oilprice.com",
-      "title": "세계 최대 해상풍력 단지,北海에서 가동 시작",
-      "summary": "잉글랜드 Norfolk 연안 약 120km 떨어진 Hornsea 3 해상풍력 단지가 첫 전력을 생산하기 시작했다. Ørsted와 Apollo 펀드가 공동 소유하며 면적은 약 696㎢에 달한다.",
-      "sentiment": "bullish",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 4,
-      "source": "연합뉴스 경제",
-      "title": "원룸·오피스텔 거주자 절반, 배달비 무료…수수료 상한제 딜레마",
-      "summary": "조사에 따르면 원룸·오피스텔 거주자의 56.5%가 거의 무료 배달을 경험하고 있으며, 1인 가구의 74.7%는 무료 배달이 사라지면 주문이 급감할 것으로 응답했다. 소비자 단체는 수수료 상한제가 시장 동력을 잃고 있다고 비판.",
-      "sentiment": "mixed",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 5,
-      "source": "CNBC Economy",
-      "title": "연준 선호 지표 코어 인플레 가속…3년 최고치 기록",
-      "summary": "연준이 선호하는 PCE 물가 지수가 11월 기준 연율 3.8%로 상승하며 예상치(3.7%)를 상회했다. 이는 Fed의 신년 추가 금리 인상 압력을 높이는 요인이다.",
-      "sentiment": "bearish",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 6,
-      "source": "Oilprice.com",
-      "title": "나이지리아, 석유 강국이자 청정에너지 리더가 될 수 있을까?",
-      "summary": "나이지리아는 석유·가스 생산을 확대하는 동시에 정제 능력 개발과 풍력·태양광 등 재생에너지 프로젝트를 추진하며 에너지 전환과 경제 다변화를 동시에 꾀하고 있다.",
-      "sentiment": "mixed",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 7,
-      "source": "연합뉴스 마켓+",
-      "title": "올해 기술주 시장서 애플 선전 이유…AI투자 절제·주주환원",
-      "summary": "애플이 올해 주가 27% 상승으로 빅테크를 상회했으며, AI 투자와 M&A를 절제하고 주주환원에 집중하는 전략을 취했다. 지난 12년간 환원액은 총 1조 1천억 달러로 사상 최대다.",
-      "sentiment": "bullish",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 8,
-      "source": "CNBC Finance",
-      "title": "AI 무장화…사이버보안이 2027년 최대 투자 테마",
-      "summary": "Airbnb·Shopify 초기 투자자 Rick Heitzmann(FirstMark Capital)이 AI 발전으로 사이버 공격이 용이해지면서 사이버보안 섹터가 신년 최대 투자 테마라고 선언했다.",
-      "sentiment": "bullish",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 9,
-      "source": "RBN Energy",
-      "title": "오픈시즌 재회…파이프라인 프로젝트 성패를 가르는 핵심 중Stream 단계",
-      "summary": "중stream 파이프라인 오픈시즌은 선적(shipper) 의향을 테스트하고 상업적 약정을 확보하는 과정으로, 신규 파이프라인 프로젝트의 건설 여부가 이 단계를 통해 결정된다.",
-      "sentiment": "neutral",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 10,
-      "source": "CNBC Finance",
-      "title": "리스크의 가격: Hurricane·전쟁·엘니뇨 속 보험사 2027년 전망",
-      "summary": "2026년은 일본 지진, 중국·태국 홍수, 중동 분쟁 등 자연재해와 지정학 혼란이 겹쳤던 해였다. 전문가들은 catastrophe 손실 감소와 전쟁 리스크 보험료 상승이 2027년 보험 산업을 형성할 핵심 요인이라고 분석했다.",
-      "sentiment": "mixed",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    }
-  ],
+  "top_themes": [],
+  "articles": [],
   "flows": {
-    "sentiment": "mixed",
-    "market_supply": "AI 인프라 과투자 피로 국면에서 애플 등 주주환원 주도형 대형기술주로 기관 자금 재배향, 사이버보안 섹터는 벤처 자본 유입 지속",
-    "foreign": "인플레 재가속과 달러 강세 압력 하에 미국 성장주 전반의 외국인 순매도 위험 존재하나, 개별적으로 수익성 검증된 기업(애플)은 매수세 유지 가능성",
-    "institution": "FirstMark Capital 등 테크 전문 VC는 AI 무장화 대응 사이버보안 섹터에 공격적 투자 배분 선언",
-    "supply_takeaway": "AI 인프라 베팅에서 수익성·자본배당 중심 전략으로의 로테이션이 진행되며, 인플레 민감 저평가 성장주와 정책 수혜 에너지 전환주의 양극화 심화"
+    "sentiment": "neutral",
+    "market_supply": "",
+    "foreign": "",
+    "institution": "",
+    "supply_takeaway": ""
   },
   "policy_and_rates": {
-    "sentiment": "bearish",
-    "rates_and_fx": "PCE 코어 인플레 3.8% 기록(예상치 상회) → 연준 추가 긴축 가능성 확대 → 채권금리 인하 지연 및 성장주 멀티플 압박, 국내 배달 수수료 상한제 등 플랫폼 규제 동향 병행",
-    "policy_and_industry": "호르네이3 해상풍력 가동으로 글로벌 에너지 전환 정책执行力 확인, 나이지리아는 석유-가스 확장+재생에너지 병행 전략으로 에너지 안보와 기후 목표 동시 추진"
+    "sentiment": "neutral",
+    "rates_and_fx": "",
+    "policy_and_industry": ""
   },
   "earnings_momentum": {
-    "sentiment": "mixed",
-    "highlights": "애플 주가 27% 상승(1.1조 달러 주주환원), 사이버보안 섹터 AI 무장화 대응 수요 확대, 배달 수수료 상한제로 국내 플랫폼 마진 압박, 파이프라인 오픈시즌은 미드스트림 프로젝트 성패 결정적 요소"
+    "sentiment": "neutral",
+    "highlights": ""
   },
-  "checkpoints": [
-    {
-      "text": "1월 FOMC에서 연준의 인플레 대응 스탠스 및 금리 경로指引 확인",
-      "axis": "policy_rates",
-      "horizon": "swing"
-    },
-    {
-      "text": "사이버보안 섹터 주요 기업(파로트, 크라우드스트라이크 등) 2027년 가이던스 발표 시점 모니터링",
-      "axis": "earnings",
-      "horizon": "structural"
-    },
-    {
-      "text": "국내 배달앱 규제 정책 세부 시행 일정 및 플랫폼 기업 실적 영향 확인",
-      "axis": "policy_rates",
-      "horizon": "swing"
-    }
-  ],
+  "checkpoints": [],
   "snapshot_url": "https://junghh21.github.io/SNAPSHOT/",
   "attachment_count": 0,
   "llm_usage": [
@@ -347,8 +62,8 @@
     },
     {
       "purpose": "본 요약·다중 관점",
-      "model": "Qwen4-35B-A3B",
-      "via": "runner"
+      "model": "LLM 없음(RSS 폴백)",
+      "via": "none"
     }
   ]
 }
