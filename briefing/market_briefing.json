@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-27 07:01",
-  "market_sentiment": "mixed",
-  "sentiment_reason": "코스피 기관 순매수 4.3조 원에 지수 1.86% 상승하며 Risk-On 기조를 유지하고 있으나, 미국 핵심 인플레이션(PCE)이 3.8%로 3년 최고치를 기록해 연초 금리 인상 압력이 커지고 있어 국내 증시 랠리의 지속성에 의문이 존재",
-  "market_headline": "기관 순매수 4.3조 원에 코스피 상승 속 미국 인플레이션 재가속과 에너지 전환 자원 병목이 상방 리스크를 제한",
-  "one_line_summary": "국내 기관 자금이 로봇·AI 테마로 유입되며 지수를 끌어올리고 있으나, 미 PCE 물가 3.8%와 클린에너지 핵심 광물 공급 부족이 글로벌 금리 인상 경로와 에너지 섹터 마진을 동시에 압박하는 이원화 국면",
+  "generated_at": "2026-12-27 13:01",
+  "market_sentiment": "neutral",
+  "sentiment_reason": "",
+  "market_headline": "From a KOSPI boom to K-pop AI: How the technology reshaped South Korea in 2026",
+  "one_line_summary": "총 12건의 경제 뉴스/첨부자료를 수집해 정리했습니다.",
   "default_view": "executive",
   "available_views": [
     "executive",
@@ -14,303 +14,44 @@
   "views": {
     "executive": {
       "title": "종합 브리핑",
-      "lead": "기관 순매수 4.3조 원이 코스피를 밀어올리는 가운데 미국 핵심 인플레가 3년 최고치(3.8%)로 재가속, 연초 Fed 추가 긴축 시 국내 금리·환율 상승과 성장주 밸류에이션 압박이 동시에 작동하는 이중 리스크 국면",
+      "lead": "",
       "focus_axis": "all"
     },
     "flow_radar": {
       "title": "수급·외국인/기관 뷰",
-      "lead": "기관 자금이 로봇 사업 기대감으로 현대차그룹 및 보안주(안랩 PER 89배)에 집중되며 개인은 추격 매수에 가세, 지수 쏠림 심화 속 외국인 방향성 부재 시 변동성 확대 가능",
+      "lead": "",
       "focus_axis": "supply_flow"
     },
     "policy_rate": {
       "title": "정책·금리·거시 뷰",
-      "lead": "미 PCE 물가 3.8%로 Fed의 연초 금리 인상 부담이 가중되며, 원자력 재부활에 따른 해체 비용과 클린에너지 전환에 173조 달러 규모 자원 수요가 에너지 안보 정책 긴장을 고조",
+      "lead": "",
       "focus_axis": "policy_rates"
     },
     "earnings_watch": {
       "title": "실적·업황 모멘텀 뷰",
-      "lead": "AI 무장화(Cybersecurity) 투자 확대와 휴머노이드 상용화 기대(2027년 소형차 이하 가격 목표)가 IT 보안·로봇 섹터 실적 모멘텀을 견인하나, 에너지 전환 광물 병목이 관련 인프라 기업 마진을 압박",
+      "lead": "",
       "focus_axis": "earnings"
     }
   },
-  "top_themes": [
-    {
-      "id": "theme_1",
-      "title": "코스피 기관 순매수 랠리와 로봇·AI 테마 쏠림",
-      "sentiment": "bullish",
-      "axes": {
-        "primary_axis": "supply_flow",
-        "secondary_axes": [
-          "sector_theme"
-        ],
-        "horizon": "swing",
-        "actors": [
-          "institution",
-          "retail"
-        ],
-        "markets": [
-          "KOSPI"
-        ],
-        "sectors": [
-          "자동차",
-          "보안",
-          "로봇"
-        ],
-        "tickers": []
-      },
-      "fact": "지난주 기관 순매수 4.3조 원에 코스피가 1.86% 상승, 개인은 로봇 사업 기대감으로 현대차그룹 주식을 매도하고 급등한 보안주(안랩)를 추격 매수",
-      "insight": "기관 자금이 특정 테마(로봇·보안)에 집중되며 지수 쏠림이 심화되고 있으며, PER 89배까지 치솟은 안랩 등 고밸류에이션 종목의 지속성은 기관 자금 유입 둔화 시 급락 리스크 존재",
-      "sources": [
-        "한국경제 증권"
-      ]
-    },
-    {
-      "id": "theme_2",
-      "title": "미국 핵심 인플레이션 재가속과 Fed 긴축 부담",
-      "sentiment": "bearish",
-      "axes": {
-        "primary_axis": "policy_rates",
-        "secondary_axes": [
-          "supply_flow"
-        ],
-        "horizon": "structural",
-        "actors": [
-          "policy_maker"
-        ],
-        "markets": [
-          "US Treasury",
-          "USD/KRW"
-        ],
-        "sectors": [],
-        "tickers": []
-      },
-      "fact": "미 연준이 선호하는 PCE 물가 지수가 11월 기준 연율 3.8%로 상승, 경제학예상(3.7%)을 상회하며 핵심 인플레이션이 3년 최고치 기록",
-      "insight": "인플레 재가속은 Fed의 연초 금리 인상 압력을 가중시켜 미국 국채금리 상승과 달러 강세 유발, 이는 국내 환율 부담 증가와 성장주 밸류에이션 압박으로 전이될 가능성 높음",
-      "sources": [
-        "CNBC Economy"
-      ]
-    },
-    {
-      "id": "theme_3",
-      "title": "클린에너지 전환 핵심 광물 공급 병목",
-      "sentiment": "bearish",
-      "axes": {
-        "primary_axis": "supply_flow",
-        "secondary_axes": [
-          "policy_rates"
-        ],
-        "horizon": "structural",
-        "actors": [
-          "corporate",
-          "policy_maker"
-        ],
-        "markets": [
-          "Global Commodities"
-        ],
-        "sectors": [
-          "배터리",
-          "에너지 인프라"
-        ],
-        "tickers": []
-      },
-      "fact": "리튬 외 7종의 핵심 광물이 클린에너지 전환에 필수적이며, 에너지 전환에 최대 173조 달러의 에너지 공급 수요가 예상됨에도 원자력 재부활 시 해체 비용 부담이 가중",
-      "insight": "핵심 광물 공급 부족과 원자력 해체 비용 상승은 에너지 인프라 기업들의 Capex 부담을 증가시켜 관련 섹터 마진 압박 및 프로젝트 지연 리스크를 초래",
-      "sources": [
-        "Oilprice.com"
-      ]
-    },
-    {
-      "id": "theme_4",
-      "title": "AI 무장화(Cybersecurity)와 휴머노이드 상용화 기대",
-      "sentiment": "bullish",
-      "axes": {
-        "primary_axis": "earnings",
-        "secondary_axes": [
-          "sector_theme"
-        ],
-        "horizon": "structural",
-        "actors": [
-          "institution",
-          "corporate"
-        ],
-        "markets": [
-          "Global Tech"
-        ],
-        "sectors": [
-          "보안",
-          "로봇",
-          "AI"
-        ],
-        "tickers": []
-      },
-      "fact": "FirstMark Capital 창업자 Rick Heitzmann이 AI 무장화로 사이버 공격이 용이해지면서 보안이 2027년 최고 투자 테마라고 선언, 스위스 시즈그룹은 휴머노이드가 소형차 이하 가격으로 등장할 것으로 전망",
-      "insight": "AI 확산에 따른 사이버 위협 증가로 보안 기업 실적 성장이 견인되며, 휴머노이드 상용화 기대는 로봇·자동화 섹터의 중장기 밸류에이션 재평가 트리거",
-      "sources": [
-        "CNBC Finance",
-        "한국경제 증권"
-      ]
-    },
-    {
-      "id": "theme_5",
-      "title": "새마을금고 사기계좌 관리 부실과 금융감독 체계 개선",
-      "sentiment": "neutral",
-      "axes": {
-        "primary_axis": "policy_rates",
-        "secondary_axes": [],
-        "horizon": "structural",
-        "actors": [
-          "policy_maker"
-        ],
-        "markets": [
-          "KOSPI"
-        ],
-        "sectors": [
-          "금융지주"
-        ],
-        "tickers": []
-      },
-      "fact": "새마을금고에서 투자 리딩방 사기에 이용된 계좌의 지급정지 요청이 1년간 누락되며 행정안전부가 내년 1분기 수시검사와 위반 시 과태료 부과 예정",
-      "insight": "금융감독 체계 이원화 문제가 부각되며 금융권 전반에 대한 감독 강화 우려가 제기될 수 있으나 개별 은행주에는 직접적 실적 타격 제한적",
-      "sources": [
-        "연합뉴스 경제"
-      ]
-    }
-  ],
-  "articles": [
-    {
-      "index": 1,
-      "source": "연합뉴스 경제",
-      "title": "새마을금고, 사기계좌 지급정지 요청 1년간 누락…정부 검사 예정",
-      "summary": "한 지역 새마을금고가 투자 리딩방 사기에 이용된 계좌의 지급정지 요청을 1년간 누락했으며, 행정안전부가 내년 1분기 수시검사와 위반 시 과태료 부과를 예고. 검사·제재 권한 이원화로 감독체계 개선 필요성이 지적됨.",
-      "sentiment": "neutral",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 2,
-      "source": "CNBC Economy",
-      "title": "KOSPI 붐에서 K-pop AI까지: 2026년 기술이 한국을 재편한 방식",
-      "summary": "한국 방송사 SBS가 선거 결과를 비디오 게임 스타일로 시각화하는 등 생성형 AI가 한국 사회 전반에 확산되고 있으며, election night 중계부터 문화 콘텐츠까지 AI 기술의 영향력이 확대되는 추세.",
-      "sentiment": "neutral",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 3,
-      "source": "Oilprice.com",
-      "title": "세계 원자력 부활의 숨겨진 비용",
-      "summary": "정부들이 에너지 안보와 화석연료 의존도 감소를 위해 전 세계적으로 원자력 재부활을 추진하고 있으나, 핵로 해체는 난항을 겪고 있어 막대한 비용 부담이 수반됨.",
-      "sentiment": "bearish",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 4,
-      "source": "연합뉴스 경제",
-      "title": "3년간 보험료 반값…1·2세대 실손, 5세대로 갈아타기 늘었다",
-      "summary": "5세대 실손의료보험으로 전환하면 3년간 보험료를 50% 할인해주는 제도가 시행된 이후 11월 계약전환이 1만4천551건(전년동월比 16.4% 증가) 발생, 당국은 새해 맞춤형 홍보를 강화할 예정.",
-      "sentiment": "neutral",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 5,
-      "source": "CNBC Economy",
-      "title": "연준 선호 지표로 본 핵심 인플레이션, 3년 최고치 가속화",
-      "summary": "연준이 선호하는 개인소비지출(PCE) 가격지수가 11월 기준 연율 3.8%를 기록하며 경제학예상(3.7%)을 상회했고, 이는 연초 Fed의 금리 인상 부담을 가중시키는 요인으로 작용.",
-      "sentiment": "bearish",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 6,
-      "source": "Oilprice.com",
-      "title": "클린에너지 붐을 막을 수 있는 7개 원자재",
-      "summary": "리튬 외에도 클린에너지 전환에 필수적인 다양한 희귀 금속들이 글로벌 경제에서 핵심적 역할을 하고 있으며, 에너지 전환에는 최대 173조 달러의 공급 수요가 예상됨에도 불구하고 특정 광물의 공급 병목이 부각되고 있음.",
-      "sentiment": "bearish",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 7,
-      "source": "한국경제 증권",
-      "title": "\"소형차보다 싼 휴머노이드 등장\"…스위스 은행이 내다본 2027년",
-      "summary": "스위스 시즈그룹이 내년 10대 이변으로 소형차 이하 가격의 휴머노이드 등장을 선정했으며, Tether 해킹과 UBS 마이애미 이전, AI 헤지펀드 수익률 세계 1위 등 글로벌 금융·기술 트렌드를 전망.",
-      "sentiment": "bullish",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 8,
-      "source": "CNBC Finance",
-      "title": "\"무장화된 AI\"가 사이버보안 투자 테마…에어비앤비 초기 투자자의 전망",
-      "summary": "FirstMark Capital 창업자 Rick Heitzmann은 AI 기술 발전으로 사이버 공격이 더 용이해지고 있어 보안이 2027년 최고 투자 테마라고 선언하며 관련 기업에 대한 공격적 투자를 진행 중.",
-      "sentiment": "bullish",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 9,
-      "source": "RBN Energy",
-      "title": "오픈 시즌 재방문 – 파이프라인 프로젝트 성패를 가르는 핵심 중stream 단계",
-      "summary": "중stream 기업들이 신규 파이프라인 프로젝트에 대해 화주(shippers)의 의사를 확인하고 상업적 약정을 확보하는 오픈 시즌 프로세스는 프로젝트 건설 여부를 결정하는 중요한 단계로 오해가 많은 부분.",
-      "sentiment": "neutral",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 10,
-      "source": "한국경제 증권",
-      "title": "20% 오른 현대차 미련 없이 팔더니…개미들 갈아탄 종목 [한경우의 돈 되는 데이터]",
-      "summary": "지난주(21~24일) 기관 순매수 4.3조 원에 코스피가 1.86% 상승했으며, 개인은 로봇 사업 기대감으로 급등한 현대차그룹 주식을 매도하고 한 달여 만에 3.2배 오른 안랩(PER 89배) 등 보안주를 추격 매수.",
-      "sentiment": "bullish",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    }
-  ],
+  "top_themes": [],
+  "articles": [],
   "flows": {
-    "sentiment": "bullish",
-    "market_supply": "기관 순매수 4.3조 원에 코스피 1.86% 상승, 로봇 사업 기대감으로 현대차그룹 및 보안주(안랩)에 자금 집중되며 지수 쏠림 심화",
-    "foreign": "외국인 매매 동향은 부재하나 미국 인플레 재가속 시 달러 강세와 함께 외국인 순매도 전환 가능성 존재",
-    "institution": "기관 자금이 로봇·AI 테마(현대차그룹, 안랩)에 집중되며 PER 89배까지 상승한 고밸류에이션 종목 추격 매수 참여",
-    "supply_takeaway": "기관 자금 쏠림이 지수를 끌어올리나 특정 테마 의존도가 높아질 경우 기관 순매도 전환 시 급락 리스크 존재"
+    "sentiment": "neutral",
+    "market_supply": "",
+    "foreign": "",
+    "institution": "",
+    "supply_takeaway": ""
   },
   "policy_and_rates": {
-    "sentiment": "bearish",
-    "rates_and_fx": "미 PCE 물가 3.8%로 핵심 인플레이션이 3년 최고치 기록, Fed의 연초 금리 인상 부담 가중으로 미국 국채금리 상승 및 달러 강세 전망",
-    "policy_and_industry": "원자력 재부활 시 해체 비용 부담 증가, 클린에너지 전환에 173조 달러 규모 자원 수요로 에너지 안보 정책 긴장 고조"
+    "sentiment": "neutral",
+    "rates_and_fx": "",
+    "policy_and_industry": ""
   },
   "earnings_momentum": {
-    "sentiment": "mixed",
-    "highlights": "AI 무장화(Cybersecurity) 투자 확대와 휴머노이드 상용화 기대(2027년 소형차 이하 가격 목표)가 IT 보안·로봇 섹터 실적 모멘텀을 견인하나, 에너지 전환 광물 병목이 관련 인프라 기업 마진을 압박"
+    "sentiment": "neutral",
+    "highlights": ""
   },
-  "checkpoints": [
-    {
-      "text": "Fed 연초 금리 인상 결정 및 PCE 물가 지표 지속 여부 확인",
-      "axis": "policy_rates",
-      "horizon": "structural"
-    },
-    {
-      "text": "기관 순매수 지속 여부와 로봇·보안 테마 쏠림 심화 정도 모니터링",
-      "axis": "supply_flow",
-      "horizon": "swing"
-    },
-    {
-      "text": "클린에너지 핵심 광물(리튬 등) 공급 병목 및 가격 동향 추적",
-      "axis": "supply_flow",
-      "horizon": "structural"
-    }
-  ],
+  "checkpoints": [],
   "snapshot_url": "https://junghh21.github.io/SNAPSHOT/",
   "attachment_count": 0,
   "llm_usage": [
@@ -321,8 +62,8 @@
     },
     {
       "purpose": "본 요약·다중 관점",
-      "model": "Qwen4-35B-A3B",
-      "via": "runner"
+      "model": "LLM 없음(RSS 폴백)",
+      "via": "none"
     }
   ]
 }
