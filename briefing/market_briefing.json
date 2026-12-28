@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-28 13:01",
-  "market_sentiment": "neutral",
-  "sentiment_reason": "",
-  "market_headline": "From a Kospi boom to K-pop AI: How the technology reshaped South Korea in 2026",
-  "one_line_summary": "총 12건의 경제 뉴스/첨부자료를 수집해 정리했습니다.",
+  "generated_at": "2026-12-28 19:01",
+  "market_sentiment": "mixed",
+  "sentiment_reason": "핵심물가(PCE) 상승과 트럼프의 연준 공격·금리 인하 요구로 정책 불확실성이 확대되는 반면, 한국 코스피 호조와 AI 기술 확산은 국내 위험자산에 지지력을 제공하며 레짐이 혼재된다.",
+  "market_headline": "미 핵심인플레 재가속과 트럼프-연준 대립 속, 한국 AI·바이오 모멘텀은 지속",
+  "one_line_summary": "PCE 물가 상승(3.8%)으로 연준 긴장 유지 + 트럼프 금리 인하 압박이 겹치며 미 장기금리 방향 불확실성이 커지는 가운데, 이라크 원유 수출 방식 전환과 걸프 신형 가스저장 FID로 에너지 공급 구조 재편 신호가 감지되며 국내는 AI·바이오 섹터 중심의 개별 모멘텀 장세가 전개된다.",
   "default_view": "executive",
   "available_views": [
     "executive",
@@ -14,44 +14,283 @@
   "views": {
     "executive": {
       "title": "종합 브리핑",
-      "lead": "",
+      "lead": "미 핵심인플레 재가속(PCE 3.8%, 3년래 최고)과 트럼프의 연준 '최대 적' 발언이 겹치며 미 통화정책 경로 불확실성이 확대되고, 이라크 원유 수출 방식 전환·걸프 그린필드 가스저장 FID로 에너지 공급 지각변동이 감지되며 국내는 AI 확산과 바이오 기술이전 등 개별 모멘텀 장세가 지속된다.",
       "focus_axis": "all"
     },
     "flow_radar": {
       "title": "수급·외국인/기관 뷰",
-      "lead": "",
+      "lead": "코스피 호조와 K-팝/AI 결합 콘텐츠로 글로벌 투자자 관심 유지되나, 미 금리 불확실성 확대 시 외국인 자금의 역내 위험자산 배분 변동성이 커질 수 있다.",
       "focus_axis": "supply_flow"
     },
     "policy_rate": {
       "title": "정책·금리·거시 뷰",
-      "lead": "",
+      "lead": "미 PCE 물가 3.8% 상승으로 연준 추가 긴장 압력이 커지는 반면 트럼프는 금리 인하를 요구하며 정책 리스크가 자산가격 전도에 핵심 변수로 작용한다.",
       "focus_axis": "policy_rates"
     },
     "earnings_watch": {
       "title": "실적·업황 모멘텀 뷰",
-      "lead": "",
+      "lead": "지아이이노베이션-유한양행 알레르기 신약 기술이전(50.35억) 등 바이오 BD 모멘텀 지속, 사이버보안 AI 투자 확대 흐름으로 관련 업종 밸류에이션 재평가 기대감 존재.",
       "focus_axis": "earnings"
     }
   },
-  "top_themes": [],
-  "articles": [],
+  "top_themes": [
+    {
+      "id": "theme_1",
+      "title": "미 핵심인플레 재가속과 연준 정책 불확실성",
+      "sentiment": "bearish",
+      "axes": {
+        "primary_axis": "policy_rates",
+        "secondary_axes": [
+          "sector_theme"
+        ],
+        "horizon": "swing",
+        "actors": [
+          "policy_maker"
+        ],
+        "markets": [
+          "US_Bond",
+          "USD_KRW"
+        ],
+        "sectors": [],
+        "tickers": []
+      },
+      "fact": "미 연준이 선호하는 PCE 물가 지수가 11월 기준 연율 3.8%로 상승하며 3년래 최고치를 기록했고, 트럼프 대통령은 연준을 '최대 적'으로 지목하며 금리 인하를 재차 요구했다.",
+      "insight": "인플레 가속과 정치적 금리 압박이 겹치며 미 국채금리 방향 불확실성이 확대되고, 이는 원/달러 환율 및 국내 위험자산 수급에 이중 리스크로 작용할 가능성 존재.",
+      "sources": [
+        "CNBC Economy",
+        "CNBC Finance"
+      ]
+    },
+    {
+      "id": "theme_2",
+      "title": "국제 원유·가스 공급 구조 재편 신호",
+      "sentiment": "mixed",
+      "axes": {
+        "primary_axis": "supply_flow",
+        "secondary_axes": [
+          "sector_theme"
+        ],
+        "horizon": "structural",
+        "actors": [
+          "corporate",
+          "policy_maker"
+        ],
+        "markets": [
+          "Crude_Oil",
+          "Natural_Gas"
+        ],
+        "sectors": [
+          "정유",
+          "에너지인프라"
+        ],
+        "tickers": []
+      },
+      "fact": "이라크 SOMO가 원유 수출을 FOB 방식으로 전환해 운송 리스크를 구매자에게 전이했고, 걸프 해안에 그린필드 천연가스 저장 프로젝트 FID(최종 투자 결정)가 확정됐다. 브렌트유는 이란 전쟁 장기화 시 2027년 $80~90 배럴 범위 유지 전망.",
+      "insight": "이라크 수출 방식 전환은buyer 운송 비용 부담 증가로 정제마진 구조에 영향을 주며, 걸프 가스저장 증설은 에너지 인프라 투자 사이클 지속을 시사한다.",
+      "sources": [
+        "Oilprice.com",
+        "RBN Energy"
+      ]
+    },
+    {
+      "id": "theme_3",
+      "title": "한국 AI 기술 확산과 바이오 BD 모멘텀",
+      "sentiment": "bullish",
+      "axes": {
+        "primary_axis": "sector_theme",
+        "secondary_axes": [
+          "earnings"
+        ],
+        "horizon": "swing",
+        "actors": [
+          "corporate"
+        ],
+        "markets": [
+          "KOSPI"
+        ],
+        "sectors": [
+          "바이오",
+          "AI"
+        ],
+        "tickers": [
+          "358570"
+        ]
+      },
+      "fact": "지아이이노베이션이 유한양행에 AI 기반 알레르기 신약 후보물질 3종 기술이전(총 50.35억원, 선급금 25억) 계약을 체결했고, 한국에서 생성형 AI가 방송·콘텐츠 전반에 확산되는 추세다.",
+      "insight": "바이오 기업 간 BD 계약 확대는 실적 가시성 제고 요인이며, AI 기술의 산업별 침투 확장은 관련 플랫폼·응용기업 밸류체인 재편을 예고한다.",
+      "sources": [
+        "연합뉴스 경제",
+        "CNBC Economy"
+      ]
+    },
+    {
+      "id": "theme_4",
+      "title": "AI 무장화에 따른 사이버보안 투자 확대",
+      "sentiment": "bullish",
+      "axes": {
+        "primary_axis": "sector_theme",
+        "secondary_axes": [
+          "earnings"
+        ],
+        "horizon": "structural",
+        "actors": [
+          "institution"
+        ],
+        "markets": [
+          "US_Tech"
+        ],
+        "sectors": [
+          "사이버보안"
+        ],
+        "tickers": []
+      },
+      "fact": "FirstMark Capital 창업자 Rick Heitzmann이 AI 발전으로 사이버 공격 비용·난이도가 낮아지는 만큼 2027년 최상위 투자 테마로 사이버보안을 제시했다.",
+      "insight": "AI 무기화로 위협 표면 확대 → 보안 수요 구조적 증가 → 관련 기업 수주 및 ARR 성장 지속성 확보 가능성 열림.",
+      "sources": [
+        "CNBC Finance"
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "index": 1,
+      "source": "연합뉴스 경제",
+      "title": "지아이이노베이션, 유한양행에 알레르기치료제 후보 기술이전",
+      "summary": "지아이이노베이션이 AI 기반 설계 초기 전임상 단계 알레르기 신약 후보물질 3종을 유한양행에 이식하며 선급금 25억원을 포함한 총 50.35억원 규모 기술이전 계약을 체결했다.",
+      "sentiment": "bullish",
+      "primary_axis": "sector_theme",
+      "horizon": "swing",
+      "actors": []
+    },
+    {
+      "index": 2,
+      "source": "CNBC Economy",
+      "title": "코스피 붐에서 K-팝 AI까지: 기술이 2026년 한국을 어떻게 변화시켰나",
+      "summary": "한국 방송사 SBS가 선거 결과를 게임 캐릭터 스타일로 시각화하는 등 생성형 AI가 한국 방송·콘텐츠 산업 전반에 확산되며 사회적 파급력을 확대하고 있다.",
+      "sentiment": "bullish",
+      "primary_axis": "sector_theme",
+      "horizon": "swing",
+      "actors": []
+    },
+    {
+      "index": 3,
+      "source": "Oilprice.com",
+      "title": "$80 유가, 2027년新常态(新常態) 될 수 있다",
+      "summary": "Vanda Insights 창립자는 이란 전쟁 긴장이 2027년 내내 이어질 경우 브렌트유 가격이 $80~90 배럴 범위에서 유지될 가능성이 높다고 전망했다.",
+      "sentiment": "neutral",
+      "primary_axis": "sector_theme",
+      "horizon": "swing",
+      "actors": []
+    },
+    {
+      "index": 4,
+      "source": "CNBC Economy",
+      "title": "연준 선호 지표로 본 핵심인플레, 3년래 최고 수준으로 가속",
+      "summary": "미 개인소비지출(PCE) 물가 지수가 11월 기준 연율 3.8%로 상승하며 경제학예상(3.7%)을 상회했고, 이는 연준이 신년 추가 긴장 압력에 직면할 가능성을 높이고 있다.",
+      "sentiment": "bearish",
+      "primary_axis": "sector_theme",
+      "horizon": "swing",
+      "actors": []
+    },
+    {
+      "index": 5,
+      "source": "Oilprice.com",
+      "title": "이라크, 호르무즈 원유 운송 리스크를 구매자에게 전이",
+      "summary": "이라크 국영석유회사 SOMO가 원유 수출 방식을 FOB(항구인도) 방식으로 전환해 화주 측이 운송을 직접 담당하도록 함으로써 글로벌 원유 물류 구조에 변화를 예고했다.",
+      "sentiment": "neutral",
+      "primary_axis": "sector_theme",
+      "horizon": "swing",
+      "actors": []
+    },
+    {
+      "index": 6,
+      "source": "연합뉴스 마켓+",
+      "title": "iM금융지주 차기 회장 후보에 황병우 현 회장 추천",
+      "summary": "iM금융지주 회장후보추천위원회가 황병우 현 회장을 차기 회장 후보로 추천했으며, 내년 3월 정기주총에서 선임 예정이다.",
+      "sentiment": "neutral",
+      "primary_axis": "sector_theme",
+      "horizon": "swing",
+      "actors": []
+    },
+    {
+      "index": 7,
+      "source": "CNBC Finance",
+      "title": "트럼프 대통령, 연준을 '미국 최대·가장 위험한 적'이라 지목하며 금리 인하 재차 요구",
+      "summary": "도널드 트럼프 미국 대통령이 Truth Social에서 연준을 중국·러시아보다 더 큰 위협으로 규정하고 금리 인하를 강하게 압박하며 미 중앙은행 독립성 논란이 재점화됐다.",
+      "sentiment": "bearish",
+      "primary_axis": "sector_theme",
+      "horizon": "swing",
+      "actors": []
+    },
+    {
+      "index": 8,
+      "source": "RBN Energy",
+      "title": "FID 확정: 걸프 신형 그린필드 천연가스 저장 프로젝트의 새 물결",
+      "summary": "미국 걸프 해안에 기존 시설 확장(Brownfield)을 넘어 신규 건설(Greenfield) 대규모 천연가스 저장 프로젝트가 최종 투자 결정(FID)에 도달하며 에너지 인프라 투자 사이클이 확대되고 있다.",
+      "sentiment": "bullish",
+      "primary_axis": "sector_theme",
+      "horizon": "swing",
+      "actors": []
+    },
+    {
+      "index": 9,
+      "source": "연합뉴스 마켓+",
+      "title": "[1보] iM금융 차기 회장 후보에 황병우",
+      "summary": "iM금융지주가 황병우 현 회장을 차기 회장 후보로 추천한 속보 기사.",
+      "sentiment": "neutral",
+      "primary_axis": "sector_theme",
+      "horizon": "swing",
+      "actors": []
+    },
+    {
+      "index": 10,
+      "source": "CNBC Finance",
+      "title": "AI 무기화로 사이버보안이 2027년 최상위 투자 테마 — 얼리 에어비앤비 투자자 Rick Heitzmann",
+      "summary": "FirstMark Capital 창업자 Rick Heitzmann은 AI 기술 발전으로 사이버 공격이 더 저렴하고 쉬워지는 만큼, 2027년 사이버보안 분야에 aggressive 투자를 진행할 것이라고 밝혔다.",
+      "sentiment": "bullish",
+      "primary_axis": "sector_theme",
+      "horizon": "swing",
+      "actors": []
+    }
+  ],
   "flows": {
-    "sentiment": "neutral",
-    "market_supply": "",
-    "foreign": "",
-    "institution": "",
-    "supply_takeaway": ""
+    "sentiment": "mixed",
+    "market_supply": "코스피 호조 기조 유지 속 AI·바이오 개별 모멘텀 중심의 차별화 장세 전개; 미 금리 불확실성 확대가 외국인 위험자산 배분 결정 변수로 부상.",
+    "foreign": "외국인 직접 매매 데이터는 미 포함되나, 코스피 랠리와 글로벌 AI 관심 지속 배경에서 외국인 순매수 유입 여부가 지수 방향을 좌우할 핵심 관전 포인트.",
+    "institution": "iM금융지주 회장후보추천(황병우 현 회장 추천) 등 국내 금융지주 내부 승인 체제로 경영 안정성 유지; FirstMark Capital의 사이버보안 집중 투자로 기관 자금의 보안 섹터 쏠림 감지.",
+    "supply_takeaway": "국내 위험자산 수급은 AI·바이오 모멘텀에 의존하는 반면, 미 정책 불확실성 확대 시 외국인资金 변동성이 재차 부각될 가능성 주의."
   },
   "policy_and_rates": {
-    "sentiment": "neutral",
-    "rates_and_fx": "",
-    "policy_and_industry": ""
+    "sentiment": "bearish",
+    "rates_and_fx": "미 PCE 물가 연율 3.8% 상승(예상 상회)으로 인플레 압력 지속; 트럼프 대통령이 연준을 '최대 적'이라 비판하며 금리 인하 재차 요구 → 정책 독립성 논란 및 시장 금리 경로 불확실성 확대.",
+    "policy_and_industry": "이라크 SOMO의 원유 수출 FOB 전환은 산유국-구매자 간 리스크 배분 구조 변경; 걸프 그린필드 가스저장 FID 확정은 에너지 인프라 투자 정책적 뒷받침 확인."
   },
   "earnings_momentum": {
-    "sentiment": "neutral",
-    "highlights": ""
+    "sentiment": "bullish",
+    "highlights": "지아이이노베이션-유한양행 알레르기 신약 기술이전(50.35억)로 바이오 BD 모멘텀 지속; 사이버보안 분야 AI 무기화 대응 수요 증가로 관련 기업 중장기 성장 스토리 강화."
   },
-  "checkpoints": [],
+  "checkpoints": [
+    {
+      "text": "미 PCE 물가 추가 데이터 및 연준 다음 회의서 금리 결정 방향",
+      "axis": "policy_rates",
+      "horizon": "swing"
+    },
+    {
+      "text": "이란 전쟁 상황 변화에 따른 브렌트유 $80~90 레인지 유지 여부",
+      "axis": "supply_flow",
+      "horizon": "structural"
+    },
+    {
+      "text": "지아이이노베이션-유한양행 기술이전 후속 임상 진행 및 유한양행 실적 반영 시점",
+      "axis": "earnings",
+      "horizon": "swing"
+    },
+    {
+      "text": "트럼프-연준 관계 긴장 심화 여부가 미 국채금리·달러 지수 변동성 트리거 여부",
+      "axis": "policy_rates",
+      "horizon": "intraday"
+    }
+  ],
   "snapshot_url": "https://junghh21.github.io/SNAPSHOT/",
   "attachment_count": 0,
   "llm_usage": [
@@ -62,8 +301,8 @@
     },
     {
       "purpose": "본 요약·다중 관점",
-      "model": "LLM 없음(RSS 폴백)",
-      "via": "none"
+      "model": "Qwen4-35B-A3B",
+      "via": "runner"
     }
   ]
 }
