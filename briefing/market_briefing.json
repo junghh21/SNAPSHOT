@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-29 01:01",
-  "market_sentiment": "mixed",
-  "sentiment_reason": "미 쿠바 공습 헤드라인 리스크, 트럼프-Fed 갈등 심화, 코어 인플레 3년 최고 도달로 위험회피 심리 확산; 다만 ECMA 법안 통과 기대에 희토류·에너지 섹터는 상승 모멘텀 유지",
-  "market_headline": "쿠바 공습·반도체 규제 우려로 뉴욕증시 하락 출발, 코어 인플레 가속과 트럼프-Fed 대립이 금리인하 기대를 후퇴시키는 복합 레짐",
-  "one_line_summary": "미 쿠바 군사행동 헤드라인 리스크와 코어 물가 재가속(3.8%)·트럼프의 Fed 공격이 겹치며 위험자산 프리미엄을 압박하는 가운데, 미 전략석유비축 저감(1982년 이후 최저)과 천연가스 저장 신규모집 FID 확정으로 에너지 인프라 수급 긴장는 구조적으로 심화",
+  "generated_at": "2026-12-29 07:01",
+  "market_sentiment": "bearish",
+  "sentiment_reason": "미 쿠바 공습발 지정학 리스크, 인플레 재가속(PCE 코어 3.8%·3년 고점), 중국 CXMT 군사기업 명단 제외로 메모리주 약세까지 겹치며 위험자산 선호 위축",
+  "market_headline": "쿠바 공습·인플레 재가속·CXMT 지정학 리스크 삼중 악재에 뉴욕증시 동반 하락, 유가는 이란 협상 불씨에 반락",
+  "one_line_summary": "지정학 긴장(쿠바·이란)과 인플레 재가속(PCE 코어 3.8%)이 금리인상 기대를 자극하며 기술주·메모리주 동반 약세를 촉발하고, 에너지는 이란 외교적 돌파구 가능성에 유가가 반락하는 엇박자 국면",
   "default_view": "executive",
   "available_views": [
     "executive",
@@ -14,56 +14,86 @@
   "views": {
     "executive": {
       "title": "종합 브리핑",
-      "lead": "쿠바 공습 헤드라인 리스크 + 코어 인플레 재가속(3.8%) + 트럼프-Fed 갈등이 겹치며 위험자산 프리미엄 상승·기술주 차익실현 유도가 진행되고, 에너지는 SPR 저감·가스 저장 FID로 구조적 수급 긴장이 유효",
+      "lead": "쿠바 공습·이란 제재僵局·CXMT 군사기업 명단 제외 등 지정학 변수와 PCE 코어 물가 재가속(3.8%)이 겹치며 위험자산 회피 흐름 강화, 나스닥 -0.4% 하락 및 유가 반락으로 에너지·기술주 양축 동시 부진",
       "focus_axis": "all"
     },
     "flow_radar": {
       "title": "수급·외국인/기관 뷰",
-      "lead": "반도체 규제 불확실성·쿠바 리스크가 기술주 이탈과 가치주·에너지 로테이션을 촉발하며, 코스피는 지아이이노베이션-유한양행 바이오 M&A 모멘텀 등 개별 수급에 쏠림 심화",
+      "lead": "CXMT 군사기업 명단 제외로 SK하이닉스·마이크론 ADR 하락 등 반도체 수급 쏠림瓦解, 기술주 중심 위험자산 자금 이탈 및 안전자산 선호 전환 신호",
       "focus_axis": "supply_flow"
     },
     "policy_rate": {
       "title": "정책·금리·거시 뷰",
-      "lead": "PCE 물가 3.8%로 재가속 + 트럼프의 'Fed 최대 적' 발언이 시장 금리인하 기대를 구조적으로 봉쇄하며, 고금리 지속 시 성장주 밸류에이션 압박과 에너지 인프라 투자 확대가 동시 진행",
+      "lead": "PCE 코어 물가 3.8%로 재가속되며 연준 추가 인상 기대 부각→장단기 금리 상승→기술주 밸류에이션 압박 경로, 동시에 EU 러시아 LNG 금지(1월 발효)로 유럽 가스 수급 긴장이 에너지 인플레 하방 리스크",
       "focus_axis": "policy_rates"
     },
     "earnings_watch": {
       "title": "실적·업황 모멘텀 뷰",
-      "lead": "천연가스 저장 그린필드 FID 확정, 희토류 채굴주 상승으로 에너지 인프라·자원 섹터 Capex 사이클 온전; 바이오 기술이전(지아이이노베이션→유한양행 5,035억)은 중소형 바이오 수익다변화 신호",
+      "lead": "CXMT 명단 제외는 중국 D램 경쟁 심화→SK하이닉스·마이크론 마진 압박, 의약품·의료기기 수출 증가폭 반토막(의약품 8.2%·의료기기 4.0%)으로 헬스케어 수출 모멘텀도 둔화",
       "focus_axis": "earnings"
     }
   },
   "top_themes": [
     {
       "id": "theme_1",
-      "title": "미 쿠바 공습·지정학 헤드라인 리스크",
-      "sentiment": "bearish",
+      "title": "美 쿠바 공습·이란 제재僵局 – 지정학 리스크 재부각",
+      "sentiment": "mixed",
       "axes": {
-        "primary_axis": "policy_rates",
+        "primary_axis": "supply_flow",
         "secondary_axes": [
-          "sector_theme"
+          "policy_rates"
         ],
         "horizon": "swing",
         "actors": [
           "policy_maker"
         ],
         "markets": [
-          "US_Equity",
-          "KOSPI"
+          "WTI",
+          "브렌트유"
         ],
         "sectors": [
-          "방산",
-          "에너지"
+          "정유·에너지"
         ],
         "tickers": []
       },
-      "fact": "미국이 12월 28일 쿠바를 전격 공습, 트럼프는 공격용 드론·미사일 정밀타격을 발표; 쿠바 GDP 약 15조 원 소국으로 이란과 달리 글로벌 경제 직접 충격은 제한적",
-      "insight": "쿠바발 유가·공급망 타격 미미하나 헤드라인 리스크로 위험회피 심리가 단기 확산, 방산·에너지 안보주 수급 강화를 기대할 수 있으나 시장 전체는 변동성 요인",
-      "sources": []
+      "fact": "미국이 쿠바 공습 단행에도 유가는 하락 마감(브렌트유 -0.72%, WTI -1.29%), 이란은 '제재 해제 없인 미국과 협상 불가' 방침 고수",
+      "insight": "쿠바 이벤트 대비 이란 제재 해제가 지렛대라는 기대가 유가 하방 지지, 그러나 지정학 불확실성 잔존 시 에너지 섹터 변동성 확대→정유마진·항공유 수요 전망 혼재",
+      "sources": [
+        "연합뉴스"
+      ]
     },
     {
       "id": "theme_2",
-      "title": "코어 인플레 재가속·트럼프-Fed 갈등",
+      "title": "CXMT 군사기업 명단 제외 – 메모리주 지정학 리스크",
+      "sentiment": "bearish",
+      "axes": {
+        "primary_axis": "policy_rates",
+        "secondary_axes": [
+          "earnings"
+        ],
+        "horizon": "swing",
+        "actors": [
+          "policy_maker",
+          "corporate"
+        ],
+        "markets": [
+          "KOSPI",
+          "나스닥"
+        ],
+        "sectors": [
+          "반도체·메모리"
+        ],
+        "tickers": []
+      },
+      "fact": "미국 국방부가 중국 최대 D램 업체 CXMT를 군사기업 명단에서 제외(법원 판결 근거), SK하이닉스·마이크론 ADR 하락 등 메모리주 동반 약세",
+      "insight": "CXMT 재진입으로 중국 D램 공급 확대→국내 메모리 3사 가격 협상력 저하→반도체 섹터 밸류에이션 멀티플 압박, 추가 제재 가능성은 양날 검(재지정 시 반등 여지)",
+      "sources": [
+        "연합뉴스"
+      ]
+    },
+    {
+      "id": "theme_3",
+      "title": "PCE 코어 물가 3.8% 재가속 – 연준 추가 인상 기대",
       "sentiment": "bearish",
       "axes": {
         "primary_axis": "policy_rates",
@@ -75,55 +105,28 @@
           "policy_maker"
         ],
         "markets": [
-          "US_Equity",
-          "US_Bond",
-          "KOSPI"
+          "나스닥",
+          "국채"
         ],
         "sectors": [
-          "기술주",
-          "성장주"
+          "기술주·성장주"
         ],
         "tickers": []
       },
-      "fact": "PCE 물가 11월 3.8%로 예상치 상회·3년 최고, 트럼프는 Fed를 '최대 위험 적'으로 지목하며 금리인하 재차 요구",
-      "insight": "물가 재가속 + 행정부-Fed 대립이 장기 고금리 시나리오 강화, 성장주 멀티플 압박과 가치주·실적주 상대강세 구조 지속",
-      "sources": []
-    },
-    {
-      "id": "theme_3",
-      "title": "ECMA 통과 기대·희토류 랠리",
-      "sentiment": "bullish",
-      "axes": {
-        "primary_axis": "sector_theme",
-        "secondary_axes": [
-          "policy_rates"
-        ],
-        "horizon": "swing",
-        "actors": [
-          "policy_maker",
-          "corporate"
-        ],
-        "markets": [
-          "US_Equity"
-        ],
-        "sectors": [
-          "희토류",
-          "반도체"
-        ],
-        "tickers": []
-      },
-      "fact": "트럼프가 ECMA(수출통제 현대화법, 일명 엔비디아 칩 법안) 서명 없이도 통과 허용 신호; 백악관은 다중 전선에서 포지셔닝",
-      "insight": "희토류·광업주 프리마켓 상승, 중국 반도체 규제 불확실성 해소 기대에 기술주 반등 여력 확보 가능하나 최종 입법 결과에 따라 변동 유지",
-      "sources": []
+      "fact": "연준 선호 물가 지표인 PCE 코어 11월 3.8%로 예상치 상회, 3년 최고 수준 기록하며 연준 추가 인상 압박",
+      "insight": "금리 상승 경로 재개→기술주·성장주 밸류에이션 할인율 확대→나스닥 -0.4% 하락 배경과 직결, 고금리 장기화 시 기업 Capex 제약 및 소비주 순환매 가능성",
+      "sources": [
+        "CNBC"
+      ]
     },
     {
       "id": "theme_4",
-      "title": "미 전략석유비축 1982년 이후 최저·천연가스 저장 신규모집",
-      "sentiment": "bullish",
+      "title": "EU 러시아 LNG 금지 발효 – 유럽 에너지 수급 긴장",
+      "sentiment": "bearish",
       "axes": {
         "primary_axis": "supply_flow",
         "secondary_axes": [
-          "sector_theme"
+          "policy_rates"
         ],
         "horizon": "structural",
         "actors": [
@@ -131,62 +134,93 @@
           "corporate"
         ],
         "markets": [
-          "US_Equity",
-          "Oil_Futures"
+          "유럽 가스 시장"
         ],
         "sectors": [
-          "에너지",
-          "인프라"
+          "에너지·유틸리티"
         ],
         "tickers": []
       },
-      "fact": "미 SPR이 2억 5,570만 배럴로 44년래 최저; 걸프코스트 천연가스 저장 그린필드 프로젝트 FID 확정으로 신규 수급 인프라 투자 확대",
-      "insight": "비축 저감 + 민간 저장 Capex 증대가 에너지 공급 완충력 약화 → 유가 하방 제한 및 에너지 인프라 기업 수주 모멘텀 지속",
-      "sources": []
+      "fact": "러시아 Novatek Yamal LNG 마지막 선적이 EU 향하는 가운데 금요일 금지 발효 예정, 유럽 가스 저장이 5년 최저 수준",
+      "insight": "러시아 LNG 차단 + 저장고 최저 조합→겨울 수요 피크 시 가스 가격 급등 리스크→유럽 제조원가 상승 및 에너지 인플레 재점화 경로",
+      "sources": [
+        "Oilprice.com"
+      ]
     },
     {
       "id": "theme_5",
-      "title": "지아이이노베이션-유한양행 바이오 기술이전",
-      "sentiment": "bullish",
+      "title": "AI·기술주 2026 변동성 – 엔비디아 리더십 위기",
+      "sentiment": "mixed",
+      "axes": {
+        "primary_axis": "sector_theme",
+        "secondary_axes": [
+          "earnings"
+        ],
+        "horizon": "structural",
+        "actors": [
+          "institution",
+          "retail"
+        ],
+        "markets": [
+          "나스닥"
+        ],
+        "sectors": [
+          "AI·반도체"
+        ],
+        "tickers": []
+      },
+      "fact": "2026년 AI 테마가 기록적 고점 후 조정으로 전환, 엔비디아는 하반기 리더십 위기 직면, 일부 칩 제조 동업자는 가치 2배 이상 상승",
+      "insight": "AI 모멘텀이 단일 병목에서 칩 제조·인프라 등 상위 밸류체인으로 분산 로테이션→반도체 내 차별화 심화 및 ETF 자금 유입 패턴 변화 예상",
+      "sources": [
+        "CNBC"
+      ]
+    },
+    {
+      "id": "theme_6",
+      "title": "의약품·의료기기 수출 증가폭 반토막 – 국산화紧迫",
+      "sentiment": "bearish",
       "axes": {
         "primary_axis": "earnings",
         "secondary_axes": [
-          "sector_theme"
+          "policy_rates"
         ],
-        "horizon": "swing",
+        "horizon": "structural",
         "actors": [
-          "corporate"
+          "corporate",
+          "policy_maker"
         ],
         "markets": [
           "KOSPI"
         ],
         "sectors": [
-          "바이오"
+          "의약품·의료기기"
         ],
         "tickers": []
       },
-      "fact": "지아이이노베이션, 유한양행에 AI 기반 알레르기 치료제 후보물질 3종 기술이전(선급금 포함 5,035억 원 규모)",
-      "insight": "중소형 바이오 기업의 파이프라인 수익다변화 사례로 바이오 M&A·기술수출 모멘텀 부각, 코스피 바이오 섹터 투자심리에 긍정적",
-      "sources": []
+      "fact": "내년 의약품 수출 증가율 8.2%, 의료기기 4.0%로 올해 대비 절반 수준으로 둔화 전망, KHIDI 원부자재 국산화·금융 지원 요구",
+      "insight": "수출 모멘텀 감속→의약품·의료기기 섹터 실적 가이던스 하향 리스크→원부자재 국산화 정책 강화 시 소재·장비 기업 수혜 전환 가능성",
+      "sources": [
+        "연합뉴스"
+      ]
     }
   ],
   "articles": [
     {
       "index": 1,
-      "source": "연합뉴스 경제",
-      "title": "지아이이노베이션, 유한양행에 알레르기치료제 후보 기술이전",
-      "summary": "지아이이노베이션이 AI 기반 설계 알레르기 치료제 후보물질 3종을 유한양행에 이전하며, 선급금 25억 원 포함 총 5,035억 원 규모 계약을 체결했다.",
-      "sentiment": "bullish",
+      "source": "연합뉴스",
+      "title": "국제유가, 미 쿠바 공습에도 시선은 이란에…WTI -1.3%",
+      "summary": "미국이 쿠바를 공습했지만 국제유가는 하락 마감(브렌트유 -0.72%, WTI -1.29%), 이란은 제재 해제가 없인 미국과 협상 불가 방침을 고수하며 지정학 긴장 속 유가 반락 배경 형성",
+      "sentiment": "neutral",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
     },
     {
       "index": 2,
-      "source": "CNBC Economy",
-      "title": "코스피 붐에서 K-팝 AI까지: 기술이 2026년 한국을 재편한 방식",
-      "summary": "2026년 한국에서 생성형 AI가 방송·선거 보도 등 다방면에 확산되며 산업 구조를 변화시켰음을 조망하는 기사.",
-      "sentiment": "neutral",
+      "source": "CNBC",
+      "title": "코스플레이부터 K-pop AI까지: 기술이 재편한 202년 한국의 모습",
+      "summary": "한국에서 생성형 AI가 방송·선거 보도·K-pop 등 다방면에 확산되며 산업 구조를 재편하고 있음, 코스피 호조와 맞물려 기술 테마 지속성 확인",
+      "sentiment": "bullish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
@@ -194,18 +228,18 @@
     {
       "index": 3,
       "source": "Oilprice.com",
-      "title": "트럼프가 중국 칩 법안 통과 허용하자 희토류 주식 상승",
-      "summary": "트럼프 대통령이 ECMA(수출통제 현대화법)를 서명 없이도 통과시키기로 신호하며 백악관이 다중 전선에서 포지셔닝; 프리마켓에서 서구 광업주 상승.",
-      "sentiment": "bullish",
+      "title": "유럽의 러시아 LNG 금지, 가스트 저장 5년 최저 수준과 맞물려 도착",
+      "summary": "러시아 Novatek Yamal LNG 마지막 선적이 EU 향하는 가운데 금요일 금지 발효 예정, 유럽 가스 저장이 5년 최저로 겨울 수급 긴장 심화 가능성",
+      "sentiment": "bearish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
     },
     {
       "index": 4,
-      "source": "CNBC Economy",
-      "title": "연준 선호 지표로 본 코어 인플레, 3년 최고 수준으로 가속",
-      "summary": "PCE 물가 지수 연간 상승률이 11월 3.8%로 예상치 3.7% 상회하며 3년 최고 기록; 연초 금리인상 지속 압박.",
+      "source": "연합뉴스",
+      "title": "내년 의약품·의료기기 수출 증가폭 '절반'…국산화 등 필요",
+      "summary": "내년 의약품 수출 증가율 8.2%, 의료기기 4.0%로 올해 대비 절반 수준 둔화 전망, KHIDI는 원부자재 국산화 및 금융 지원 강조",
       "sentiment": "bearish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
@@ -213,59 +247,59 @@
     },
     {
       "index": 5,
-      "source": "Oilprice.com",
-      "title": "미국 원유 비축량 2억 5,570만 배럴로 하락, 1982년 이후 최저",
-      "summary": "미 전략석유비축(SPR)이 2억 5,570만 배럴까지 저감되며 44년래 최저 수준 기록; 차입 기업이 2028년 이후에야 반환 가능.",
-      "sentiment": "bullish",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 6,
-      "source": "연합뉴스 마켓+",
-      "title": "뉴욕증시, 미 쿠바 공격·대중 반도체 규제에 하락 출발",
-      "summary": "미국이 쿠바를 공습하고 대중 AI 반도체 규제 법안 우려가 겹치며 뉴욕증시 3대 지수가 하락 출발; 트럼프는 드론·미사일 정밀타격 발표.",
+      "source": "CNBC",
+      "title": "연준 선호 지표에 따르면 코어 인플레이션 3년 최고 수준으로 재가속",
+      "summary": "PCE 물가지수 11월 3.8%로 예상치 상회하며 연준 추가 인상 압박, 인플레 고착화 시 금리 상승 경로 재개→기술주 밸류에이션 부담 가중",
       "sentiment": "bearish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
     },
     {
-      "index": 7,
-      "source": "CNBC Finance",
-      "title": "AI 베팅부터 오일 쇼크까지: 6개 차트로 본 격동적 2026년",
-      "summary": "월스트리트가 AI 투자 확신을 시험한 2026년을 조망; 엔비디아 리드십 위기, 칩 제조사 주가 급등 등 변동성 큰 시장 흐름 정리.",
-      "sentiment": "mixed",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 8,
-      "source": "RBN Energy",
-      "title": "블랙베이에서 태어났다 – FID 확정: 천연가스 저장 그린필드 프로젝트 신물결",
-      "summary": "걸프코스트 천연가스 저장 수요·경제성이 기존 시설 확장(브라운필드)을 넘어 신규 그린필드 프로젝트 breakthrough 가능함을 FID 확정으로 확인.",
+      "index": 6,
+      "source": "Oilprice.com",
+      "title": "파타고니아, 아르헨티나 510억 달러 LNG 부스트에 지분 요구",
+      "summary": "아르헨티나 Vaca Muerta shale의 YPF·Eni·XRG 최종 투자 결정(FID) 후 파타고니아 지역 산업·인프라 혜택 기대, 남미 LNG 공급 확대 흐름 지속",
       "sentiment": "bullish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
     },
     {
+      "index": 7,
+      "source": "연합뉴스",
+      "title": "美국방부, CXMT 中군사기업 명단서 제외…메모리주 약세",
+      "summary": "미국 국방부가 중국 최대 D램 업체 CXMT를 군사기업 명단에서 제외(법원 판결 근거), SK하이닉스·마이크론 ADR 하락 등 메모리주 동반 약세 촉발",
+      "sentiment": "bearish",
+      "primary_axis": "sector_theme",
+      "horizon": "swing",
+      "actors": []
+    },
+    {
+      "index": 8,
+      "source": "CNBC",
+      "title": "AI 베팅부터 오일 쇼크까지: 차트로 본 turbulent한 2026년",
+      "summary": "월스트리트가 AI 확신을 시험하며 기록적 고점 후 조정으로 전환, 엔비디아는 하반기 리더십 위기 직면, 일부 칩 제조 동업자는 가치 2배 이상 상승",
+      "sentiment": "mixed",
+      "primary_axis": "sector_theme",
+      "horizon": "swing",
+      "actors": []
+    },
+    {
       "index": 9,
-      "source": "연합뉴스 마켓+",
-      "title": "[美 쿠바 공격] 이란과 다르다…글로벌 경제 영향은 제한적",
-      "summary": "미국이 쿠바를 전격 공습했으나 GDP 약 15조 원 소국으로 외부 통상 의존 미미; 유가·시장 충격 없어 이란과 달리 헤드라인 리스크 수준.",
-      "sentiment": "neutral",
+      "source": "RBN Energy",
+      "title": "FID 확정: 그린필드 가스 저장 프로젝트 새 물결 등장",
+      "summary": "걸프코스트 지역 신규 천연가스 저장 수요와 경제성이 그리워 기존 Brownfield 확장 beyond Greenfield 프로젝트로 돌파구 확인, 에너지 인프라 투자 확대 신호",
+      "sentiment": "bullish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
     },
     {
       "index": 10,
-      "source": "CNBC Finance",
-      "title": "트럼프, 연준을 '최대 위험 적'이라 지목하며 금리인하 요구",
-      "summary": "트럼프 대통령이 Truth Social에서 연준을 '중국·러시아도 아닌 미국 최대 가장 위험한 적'으로 지목하며 금리인하 재차 압박.",
+      "source": "연합뉴스",
+      "title": "뉴욕증시, 기술주 약세·美쿠바 공습 여파에 하락…나스닥 -0.4%",
+      "summary": "미 쿠바 공습과 기술주 약세가 겹치며 나스닥 -0.38%(25,090), 다우 -0.11%, S&P500 -0.16% 동반 하락 마감",
       "sentiment": "bearish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
@@ -273,40 +307,40 @@
     }
   ],
   "flows": {
-    "sentiment": "mixed",
-    "market_supply": "뉴욕증시 하락 출발(쿠바 공습 + 반도체 규제 우려), 기술주 차익실현 vs 희토류·에너지 순매수; 코스피는 개별 바이오 모멘텀에 수급 쏠림",
-    "foreign": "반도체 규제 불확실성 지속 시 외국인 한국 반도체 매도 압력 유지 가능하나, ECMA 통과 기대가 제한 요인",
-    "institution": "기관은 에너지 인프라·희토류 등 정책 수혜 섹터로 로테이션 가능성; 바이오 기술이전 모멘텀에 기관 관심 확대 예상",
-    "supply_takeaway": "지정학 헤드라인 + 규제 불확실성이 위험자산 이탈 촉발하나, ECMA 통과 시 반도체·희토류 되돌림 유력"
+    "sentiment": "bearish",
+    "market_supply": "나스닥 -0.4% 하락에 기술주 중심 매물 출회, CXMT 명단 제외로 반도체 수급 쏠림瓦解 및 AI 섹터 내 로테이션 가속화 신호",
+    "foreign": "CXMT 군사기업 명단 제외 이벤트로 SK하이닉스·마이크론 ADR 동반 하락→외국인 국내 메모리주 순매도 압력 증가, 환율 방향은 쿠바 공습발 안전자산 선호와 인플레 재가속 사이에서 혼재",
+    "institution": "엔비디아 리더십 위기 후 AI 칩 제조 동업자 2배 이상 상승으로 기관 자금의 밸류체인 내 이동 관측, ETF 흐름도 상위 공급망으로 분산 가능성",
+    "supply_takeaway": "지정학(CXMT)·물가(PCE 코어 재가속) 이중 촉매로 위험자산 선호 위축→반도체 수급 양극화 및 기술주 전반 디레이팅 지속 가능성 높음"
   },
   "policy_and_rates": {
     "sentiment": "bearish",
-    "rates_and_fx": "PCE 물가 3.8% 재가속으로 금리인하 기대 후퇴, 트럼프-Fed 공개 대립이 시장 신뢰 약화; 쿠바 리스크 제한적이나 지정학 프리미엄 유가 하방 지지",
-    "policy_and_industry": "ECMA 통과 신호로 반도체 수출규제 완화 방향, 미 전략석유비축 저감·천연가스 저장 FID로 에너지 인프라 정책 지원 지속"
+    "rates_and_fx": "PCE 코어 물가 3.8%로 재가속되며 연준 추가 인상 기대 부각→장단기 금리 상승 압력, 쿠바 공습발 지정학 리스크는 안전자산 선호와 유가 반락 사이에서 환율 방향 혼재",
+    "policy_and_industry": "EU 러시아 LNG 금지 1월 발효로 에너지 수급 규제 강화, CXMT 군사기업 명단 조정은 반도체 지정학 재편 신호이며 의약품·의료기기 국산화 정책 지원紧迫"
   },
   "earnings_momentum": {
-    "sentiment": "bullish",
-    "highlights": "희토류 채굴주 프리마켓 상승(ECMA 기대), 천연가스 그린필드 저장 FID 확정으로 인프라 Capex 사이클 온전; 지아이이노베이션-유한양행 5,035억 기술이전으로 바이오 수익다변화 모멘텀"
+    "sentiment": "bearish",
+    "highlights": "CXMT D램 경쟁 심화로 메모리 3사 가격 협상력 저하→반도체 마진 압박, 의약품·의료기기 수출 증가폭 반토막(8.2%/4.0%)으로 헬스케어 실적 모멘텀 둔화, AI 칩 제조 동업자 가치 급상은 상위 공급망 실적 선순환 확인"
   },
   "checkpoints": [
     {
-      "text": "ECMA 최종 법안 처리 일정 및 트럼프 서명 여부 확인",
+      "text": "이란 제재 해제 여부 및 미국-이란 외교 협상 진전(유가 방향 결정 요인)",
+      "axis": "supply_flow",
+      "horizon": "swing"
+    },
+    {
+      "text": "CXMT 추가 군사기업 지정 가능성 및 중국 D램 공급 대응(SK하이닉스·마이크론 주가 변동성)",
       "axis": "policy_rates",
       "horizon": "swing"
     },
     {
-      "text": "쿠바 공습 후 유가·위험자산 시장 반응(이란 사례와 비교)",
-      "axis": "supply_flow",
-      "horizon": "intraday"
-    },
-    {
-      "text": "미 연준 1월 FOMC 금리 결정 및 파월 발언 수위",
+      "text": "1월 연준 FOMC 금리 결정 시 PCE 코어 물가 재가속 반영 여부(기술주 밸류에이션 경로)",
       "axis": "policy_rates",
       "horizon": "structural"
     },
     {
-      "text": "걸프코스트 천연가스 저장 그린필드 프로젝트 추가 FID 진행 여부",
-      "axis": "earnings",
+      "text": "EU 러시아 LNG 금지 발효 후 유럽 가스 저장 수준 및 가격 스프레드 변화(에너지 인플레 경로)",
+      "axis": "supply_flow",
       "horizon": "structural"
     }
   ],
