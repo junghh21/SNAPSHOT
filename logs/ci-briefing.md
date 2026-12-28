@@ -1996,3 +1996,28 @@ requests.exceptions.ConnectionError: ('Connection aborted.', ConnectionResetErro
 ✓ 스냅샷 Briefing(4종) 반영 완료: site/index.html
 ✓ Telegram 첨부파일 전송 완료: market_briefing.html
 ```
+
+## briefing @ 2026-12-28 19:36:13 KST — ok (run #82)
+```
+/usr/local/lib/python3.11/site-packages/urllib3/contrib/socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+  warnings.warn(
+[2026-12-28 19:01] ⏳ 1단계: 국내 주식시장 RSS + 첨부파일 수집 시작...
+[RSS 수집 실패] 한국경제 증권: HTTP Error 403: Forbidden
+[RSS 수집 실패] 한국경제 경제: HTTP Error 403: Forbidden
+[RSS 수집 실패] Nasdaq Stocks: The read operation timed out
+[RSS 수집 실패] Oil & Gas Journal: HTTP Error 400: Bad Request
+[RSS 수집 실패] EIN Oil & Gas: HTTP Error 403: Forbidden
+[RSS 수집 실패] European Gas Hub: HTTP Error 503: Service Unavailable
+[RSS 수집 실패] LNG Industry: HTTP Error 404: Not Found
+✓ RSS 후보 기사 수집 완료: 총 46개
+✓ 선행 필터 완료: 통과 12개 / 제외 34개
+    ⏳ 러너 폴백 서버 준비 대기
+    ⚠️ 러너 폴백 응답이 형식에 맞지 않아 재시도 (1, len=9909): '{\n  "generated_at": "2026-12-28 19:01",\n  "market_sentiment": "mixed",\n  "sentiment_reason": "코피(KOSPI) 호조와 AI·기술주 모멘텀이  ...  현 회장을 차기 회장 후보로 추천한 속보.",\n      "sentiment": "neutral",\n      "primary_axis": "'
+    ⚠️ 러너 폴백 응답이 형식에 맞지 않아 재시도 (2, len=9832): '{\n  "generated_at": "2026-12-28 19:01",\n  "market_sentiment": "mixed",\n  "sentiment_reason": "코피(KOSPI) 강세 모멘텀과 AI·기술 테마 ... \n      "summary": "트럼프 대통령이 Truth Social에서 연준을 중국·러시아가 아닌 \'미국 최대·가장 위험한 적\'이라고 공개'
+✓ JSON 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/briefing/market_briefing.json
+✓ HTML 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/briefing/market_briefing.html
+✓ 스냅샷 상단 뉴스 요약 반영 완료: site/index.html
+✓ TE 4종 요약 완료 (4건, Qwen4-35B-A3B)
+✓ 스냅샷 Briefing(4종) 반영 완료: site/index.html
+✓ Telegram 첨부파일 전송 완료: market_briefing.html
+```
