@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-30 01:01",
+  "generated_at": "2026-12-30 07:01",
   "market_sentiment": "mixed",
-  "sentiment_reason": "미 국채 10년물 금리가 5%를 상회하며 밸류에이션 압박을 가중하고, AI 수출규제 우려로 기술주가 약세인 반면 쿠바 공습 불안 진정 및 유가 상승 기대가 위험선호 지지 요인으로 작용하는 Risk-Off 편중 레짐",
-  "market_headline": "국채금리 5% 돌파·AI 수출규제에 뉴욕증시 혼조, UAE 경제성장률 급등 전망과 E&P 낙관론이 에너지 섹터 지지",
-  "one_line_summary": "미 인플레이션 재가속(PCE 3.8%)으로 연준 추가 긴축 압박이 커지면서 금리 민감 성장주에는 역풍이지만, 유산출력 확대·E&P 실적 개선 기대는 에너지 밸류에이션을 뒷받침하는 양극화 국면",
+  "sentiment_reason": "한국 증시는 코스피 랠리 모멘텀에도 불구하고 마이크론 7거래일 연속 하락·중국 CXMT 제재 해제 등 메모리 수급 압박으로 반도체 섹터가 발목을 잡고 있으며, 미국은 근원 인플레이션(PCE 3.8%)이 3년 고치를 기록하며 연준 추가 긴축 우려가 위험자산 상단을 제한하는 레짐.",
+  "market_headline": "반도체 실적 모멘텀 둔화·인플레 재가속 겹치며 성장주와 가치주 간 순환매 가속",
+  "one_line_summary": "마이크론 하락으로 반도체 밸류에이션 압박이 커지는 가운데, 에너지 수입국 추가 비용 680억 달러 부담과 E&P사 낙관 전망이 에너지 섹터 로테이션을 지지하며 시장 내 자산 이동이 진행 중.",
   "default_view": "executive",
   "available_views": [
     "executive",
@@ -14,89 +14,90 @@
   "views": {
     "executive": {
       "title": "종합 브리핑",
-      "lead": "미 코어인플레이션 재가속(PCE 3.8%, 3년 고점)→국채금리 5% 상회→성장주 밸류에이션 압박과 AI 수출규제 리스크가 겹치며 증시 혼조, 다만 UAE 산유량 증가·E&P 낙관론이 에너지 섹터 지지",
+      "lead": "마이크론·CXMT발 메모리 압박과 PCE 물가 재가속이 성장주 상단을 제한하는 반면, 에너지 가격 강세와 서울 도심개발 확대 등 구조적 요인이 가치주·건설 섹터를 지지하며 시장 내 양극화가 심화되고 있음.",
       "focus_axis": "all"
     },
     "flow_radar": {
       "title": "수급·외국인/기관 뷰",
-      "lead": "AI 수출규제 우려로 기술주에서 가치주·에너지로의 로테이션 가속, 아이온큐 13% 급등 등 양자컴퓨팅 개별 모멘텀은 존재하나 지수 방향성은 금리 상승에 눌림",
+      "lead": "반도체 대형주 매물 부담이 커지면서 삼성전자·SK하이닉스 대표들의 자사주 취득(144억·91억 원)은 신호적이나, 중국 CXMT 제재 해제로 외국인 메모리 자금 이탈 가능성이 수급 핵심 변수.",
       "focus_axis": "supply_flow"
     },
     "policy_rate": {
       "title": "정책·금리·거시 뷰",
-      "lead": "PCE 물가 3.8%로 재가속→연준 추가 인상 압박→10년물 5% 상회 시 성장주 PER 축소, 쿠바 군사 긴장 완화는 지정학 리스크 프리미엄 경정에 기여",
+      "lead": "미국 PCE 물가 3.8%로 재가속 시 연준 추가 인상→달러 강세→한국 수출주 마진 압박 경로가 작동하며, 서울시 용적률 완화는 건설 공급 확대→전월세 안정→소비 여력 개선의 간접 경로.",
       "focus_axis": "policy_rates"
     },
     "earnings_watch": {
       "title": "실적·업황 모멘텀 뷰",
-      "lead": "E&P 기업 실적 컨퍼런스콜에서 원자재 가격 상승 전망에 따른 낙관론 확인, UAE 2027년 GDP 9.4% 성장 전망은 에너지 투자 확대 신호이나 AI 반도체 수출규제는 기술주 Capex 회수 불확실성 가중",
+      "lead": "마이크론 DRAM 가격 하락 전망과 CXMT 경쟁 심화로 메모리 마진 피크아웃 우려가 부각되나, E&P사 유가 상승 전망은 에너지 실적 상방을 지지하며 섹터 간 실적 모멘텀이 역전되는 국면.",
       "focus_axis": "earnings"
     }
   },
   "top_themes": [
     {
       "id": "theme_1",
-      "title": "미 코어인플레이션 재가속·국채금리 5% 상회",
+      "title": "메모리 수급 압박·마이크론 급락",
       "sentiment": "bearish",
-      "axes": {
-        "primary_axis": "policy_rates",
-        "secondary_axes": [
-          "supply_flow"
-        ],
-        "horizon": "swing",
-        "actors": [
-          "policy_maker",
-          "institution"
-        ],
-        "markets": [
-          "US Treasury",
-          "S&P500"
-        ],
-        "sectors": [
-          "성장주",
-          "기술주"
-        ],
-        "tickers": []
-      },
-      "fact": "PCE 물가지수 연율 3.8%로 예상치 3.7% 상회하며 코어인플레이션이 3년 최고 수준으로 재가속, 국채 10년물 금리가 5%를 돌파",
-      "insight": "연준 추가 인상 압박→장기금리 상승→성장주 PER 축소 경로로 기술·AI 밸류에이션 직격, 고배당 가치주 대비 상대 부진 심화",
-      "sources": []
-    },
-    {
-      "id": "theme_2",
-      "title": "AI 수출규제 리스크 부상",
-      "sentiment": "bearish",
-      "axes": {
-        "primary_axis": "policy_rates",
-        "secondary_axes": [
-          "sector_theme"
-        ],
-        "horizon": "swing",
-        "actors": [
-          "policy_maker",
-          "corporate"
-        ],
-        "markets": [
-          "NASDAQ"
-        ],
-        "sectors": [
-          "반도체",
-          "AI"
-        ],
-        "tickers": []
-      },
-      "fact": "뉴욕증시에서 AI 관련주가 수출규제 우려에 약세 출발, 엔비디아 등 반도체 리더십 위기 이후 추가 규제 리스크 부각",
-      "insight": "AI 모멘텀 의존 성장주들의 밸류에이션 프리미엄이 규제 불확실성에 직면, 2026년 하반기 엔비디아 리더십 상실 이후 섹터 내 분화 심화 가능성",
-      "sources": []
-    },
-    {
-      "id": "theme_3",
-      "title": "UAE 경제성장률 급등·에너지 수급 개선",
-      "sentiment": "bullish",
       "axes": {
         "primary_axis": "earnings",
         "secondary_axes": [
           "supply_flow"
+        ],
+        "horizon": "swing",
+        "actors": [
+          "foreign",
+          "corporate"
+        ],
+        "markets": [
+          "US",
+          "KOSPI"
+        ],
+        "sectors": [
+          "반도체",
+          "메모리"
+        ],
+        "tickers": []
+      },
+      "fact": "마이크론이 7거래일 연속 하락하며 712.4달러로 마감, 자사주 매입 평균가 대비 17% 이상 급락; 중국 CXMT 제재 해제와 대중 수출통제 변수가 메모리 가격 압박 요인.",
+      "insight": "DRAM·NAND 공급 과잉 우려 부각 시 삼성전자·SK하이닉스 반도체 마진 가이던스 하향 리스크가 존재하며, 국내 증시에서 반도체 대형주 비중이 높은 코스피의 지수 방어력이 저하됨.",
+      "sources": [
+        "연합뉴스 마켓+"
+      ]
+    },
+    {
+      "id": "theme_2",
+      "title": "미국 근원 인플레 재가속·연준 긴축 우려",
+      "sentiment": "bearish",
+      "axes": {
+        "primary_axis": "policy_rates",
+        "secondary_axes": [
+          "supply_flow"
+        ],
+        "horizon": "structural",
+        "actors": [
+          "policy_maker"
+        ],
+        "markets": [
+          "US",
+          "KOSPI"
+        ],
+        "sectors": [],
+        "tickers": []
+      },
+      "fact": "Fed 선호 물가 지표인 PCE 가격지수 연간 인플레이션이 3.8%로 예상치 3.7%를 상회하며 근원 인플레가 3년 최고치를 기록.",
+      "insight": "연준 추가 인상 기대→미 국채금리 상승→달러 강세→한국 외국인 자금 유출 압력 가중 경로가 작동할 수 있으며, 밸류에이션 프리미엄이 높은 성장주 중심 차익 실현 유인이 증가.",
+      "sources": [
+        "CNBC Economy"
+      ]
+    },
+    {
+      "id": "theme_3",
+      "title": "에너지 수입 비용 680억 달러·유가 강세 지속",
+      "sentiment": "mixed",
+      "axes": {
+        "primary_axis": "supply_flow",
+        "secondary_axes": [
+          "earnings"
         ],
         "horizon": "structural",
         "actors": [
@@ -104,23 +105,26 @@
           "policy_maker"
         ],
         "markets": [
-          "Oil",
-          "Energy Equities"
+          "Global"
         ],
         "sectors": [
           "에너지",
-          "정유"
+          "정유",
+          "E&P"
         ],
         "tickers": []
       },
-      "fact": "UAE 중앙은행, 2027년 경제성장률 9.4% 전망(2026년 1.3% 대비 급반등), 산유량 증가 및 비석유 활동 강화 근거 제시",
-      "insight": "중동 산유국 투자확대→글로벌 에너지 Capex 사이클 지속 신호, E&P 기업 실적 컨퍼런스콜에서도 원자재 가격 상승 전망에 따른 낙관론 확인",
-      "sources": []
+      "fact": "이란 전쟁·러시아 정제능력 훼손으로 에너지 수입국이 올해 추가 연료비용 6,800억 달러를 지불; E&P사들은 유가 강세 전망에 따라 2027년 전략을 낙관적으로 설정.",
+      "insight": "정유·E&P 섹터 실적 상방이 유지되는 반면, 에너지 의존 수입국 기업들의 마진 압박이 지속되어 업종 간 수익성 격차가 확대됨.",
+      "sources": [
+        "Oilprice.com",
+        "RBN Energy"
+      ]
     },
     {
       "id": "theme_4",
-      "title": "서울 도심복합사업 무산·876가구 공급 차질",
-      "sentiment": "bearish",
+      "title": "서울 민간 도심복합개발 용적률 완화·건설 공급 확대",
+      "sentiment": "bullish",
       "axes": {
         "primary_axis": "policy_rates",
         "secondary_axes": [
@@ -140,44 +144,49 @@
         ],
         "tickers": []
       },
-      "fact": "서울 미아16구역 도심복합사업이 주민 동의 요건 미충족으로 무산, 876가구 공급 계획 차질 및 예정지구 해제",
-      "insight": "공공주도 정비사업 이행 리스크 재확인→건설·부동산 섹터의 정책 불확실성 가중, 민간 재개발 전환 요구로 사업 지연 장기화 가능성",
-      "sources": []
+      "fact": "서울시가 역세권 주거중심형 민간 도심복합개발 용적률 500% 이내 원칙으로 운영기준 마련, 완화 용적률 절반은 공공임대주택 공급 의무화.",
+      "insight": "용적률 확대는 건설사 수주 파이프라인 확장→실적 개선 경로이나, 공공임대 비중 확대로 민간 분양 수익률은 제한될 수 있어 시공능력 상위 대형사에 유리한 구조.",
+      "sources": [
+        "연합뉴스 경제"
+      ]
     },
     {
       "id": "theme_5",
-      "title": "쿠바 군사 긴장 진정 국면",
-      "sentiment": "neutral",
+      "title": "한국 AI·콘텐츠 산업 글로벌 영향력 확대",
+      "sentiment": "bullish",
       "axes": {
         "primary_axis": "sector_theme",
         "secondary_axes": [
-          "policy_rates"
+          "earnings"
         ],
-        "horizon": "swing",
+        "horizon": "structural",
         "actors": [
-          "policy_maker"
+          "corporate"
         ],
         "markets": [
-          "US Market"
+          "KOSPI"
         ],
         "sectors": [
-          "방산",
-          "에너지"
+          "AI",
+          "엔터테인먼트",
+          "콘텐츠"
         ],
         "tickers": []
       },
-      "fact": "미국-쿠바 군사 공습 이후 트럼프 행정부가 쿠바 드론 아스널 타격, 지정학 불안 진정 기대감 부각이나 정치적 양보 요구 지속",
-      "insight": "단기 위험회피 심리 완화에는 기여하나加勒比 해역 에너지 수급·운송 리스크 remains as variable",
-      "sources": []
+      "fact": "CNBC 보도에 따르면 2026년 한국은 코스피 부황과 K-팝 AI 등 기술 기반 산업이 글로벌 무대에서 영향력을 확대; SBS 선거방송에 생성형 AI.graphics 적용.",
+      "insight": "AI·콘텐츠 융합 산업의 수출 다변화 및 플랫폼 기업 성장성이 국내 증시에서 섹터 로테이션의 새로운 동력으로 부상할 가능성.",
+      "sources": [
+        "CNBC Economy"
+      ]
     }
   ],
   "articles": [
     {
       "index": 1,
       "source": "연합뉴스 경제",
-      "title": "GKL 신임 경영본부장에 김용섭 전 문체부 정책관 임명",
-      "summary": "그랜드코리아레저(GKL)가 김용섭 전 문화체육관광부 지역문화정책관을 신임 경영본부장으로 임명, 임기 2년.",
-      "sentiment": "neutral",
+      "title": "주거중심 민간 도심복합개발, 용적률 500% 내로…기반시설 우선확보",
+      "summary": "서울시가 역세권 주거중심형 민간 도심복합개발 운영기준을 마련하며 용적률 500% 이내 원칙과 완화분 절반의 공공임대주택 공급 의무화를 설정.",
+      "sentiment": "bullish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
@@ -185,8 +194,8 @@
     {
       "index": 2,
       "source": "CNBC Economy",
-      "title": "코스피 붐에서 K-POP AI까지: 기술이 재형성한 2026년 한국",
-      "summary": "한국 증시 호조와 함께 AI 생성 그래픽·K-POP 등 기술 기반 산업이 한국 경제를 재편하는 과정에서 직면한 변화들을 조망.",
+      "title": "코스피 부황에서 K-팝 AI까지: 기술이 재편한 2026년 한국",
+      "summary": "한국이 생성형 AI와 콘텐츠 산업을 활용해 글로벌 영향력을 확대하고 있으며, 선거방송에 AI 그래픽을 적용하는 등 기술 기반 산업이 성장 동력으로 부상.",
       "sentiment": "bullish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
@@ -195,9 +204,9 @@
     {
       "index": 3,
       "source": "Oilprice.com",
-      "title": "UAE 경제, 산유량 급증으로 2027년 9.4% 성장 전망",
-      "summary": "UAE 중앙은행이 2027년 경제성장률 9.4% 전망을 발표, 2026년 1.3% 대비 급반등하며 산유량 증가와 비석유 활동 강화를 근거로 제시.",
-      "sentiment": "bullish",
+      "title": "분석가들, 쿠바의 미국 석유·LNG 수출 위협에 의문 제기",
+      "summary": "미국이 쿠바 드론 능력을 타격하기 위한 공격 단행 후 유가 단기 급등; 쿠바가 걸프 해안 정제시설에 위협을 가했다는 주장에 대해 분석가들은 의문을 제기.",
+      "sentiment": "mixed",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
@@ -205,9 +214,9 @@
     {
       "index": 4,
       "source": "연합뉴스 경제",
-      "title": "'876가구 공급' 서울 미아16구역 도심복합사업 무산",
-      "summary": "서울 미아16구역 도심 공공주택 복합사업이 주민 동의 요건 미충족으로 무산되고 예정지구가 해제, 일부 주민은 민간 재개발 요구.",
-      "sentiment": "bearish",
+      "title": "30대 여성 고용률 10년 새 15%p 넘게 상승…'M자 곡선' 완화",
+      "summary": "한국 30대 여성 고용률이 10년간 15%포인트 이상 상승하며 M자 곡선이 완화; 남성 육아휴직 급여 수급자는 6만7천 명으로 역대 최대.",
+      "sentiment": "neutral",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
@@ -215,8 +224,8 @@
     {
       "index": 5,
       "source": "CNBC Economy",
-      "title": "연준 선호 물가지표에 따르면 코어인플레이션 3년 최고 수준으로 재가속",
-      "summary": "PCE 물가지수 연율 3.8%로 예상치 상회, 인플레이션이 높은 수준을 유지하며 연준의 새해 추가 금리 인상 압박 강화.",
+      "title": "Fed 선호 지표로 본 근원 인플레이션, 3년 최고치로 재가속",
+      "summary": "PCE 가격지수 연간 물가가 11월 기준 3.8%로 예상치 3.7% 상회; 근원 인플레가 다년 고치를 기록하며 연준의 추가 금리 인상 압력이 강화.",
       "sentiment": "bearish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
@@ -225,8 +234,8 @@
     {
       "index": 6,
       "source": "Oilprice.com",
-      "title": "트럼프가 쿠바 드론 아스널을 타격하는 이유",
-      "summary": "미국이 쿠바 군사 공습을 단행하며 카리브해共产정부에 대한 압박을 지속, 하avana의 정치적 양보 요구 시까지 군사 압력 유지 가능성 시사.",
+      "title": "전쟁으로 에너지 수입국에 추가 연료비용 680억 달러 부담",
+      "summary": "이란 전쟁과 러시아 정제능력 훼손으로 원유·천연가스 가격이 2022년 고점을 경신하며, 에너지 수입국은 올해만 6,800억 달러의 추가 비용을 지불.",
       "sentiment": "bearish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
@@ -235,9 +244,9 @@
     {
       "index": 7,
       "source": "연합뉴스 마켓+",
-      "title": "뉴욕증시, 국채금리 상승 속 혼조 출발",
-      "summary": "미 10년물 금리 5% 상회에 뉴욕증시 3대 지수 혼조 출발, 쿠바 공습 불안 진정에도 AI주는 수출규제에 약세, 아이온큐는 13% 급등.",
-      "sentiment": "mixed",
+      "title": "마이크론 7일째 하락…중국발 변수에 기술주 약세",
+      "summary": "마이크론 주가가 7거래일 연속 하락하며 712.4달러 마감; 자사주 매입 평균가 대비 17% 이상 급락했으며, 대중 수출통제·CXMT 제재 해제가 메모리 가격을 압박.",
+      "sentiment": "bearish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
@@ -245,8 +254,8 @@
     {
       "index": 8,
       "source": "CNBC Finance",
-      "title": "2026년 예측시장의 중요한 해: 2027년에는 무엇이 기다리고 있나",
-      "summary": "예측시장이 FIFA 월드컵·중간선거 등 확대되며 성장했으나 내부자거래 형사기소, 규제 이슈 등 진폭도 동반 증가.",
+      "title": "2026년 예측 시장이 중요한 해였다; 2027년에는 무엇이 기다리고 있나",
+      "summary": "예측 시장이 FIFA 월드컵 등 스포츠 이벤트와 중간선거 전망으로 확대됐으나, 내부자 거래 관련 첫 형사 기소와 규제 이슈가 부각.",
       "sentiment": "neutral",
       "primary_axis": "sector_theme",
       "horizon": "swing",
@@ -255,8 +264,8 @@
     {
       "index": 9,
       "source": "RBN Energy",
-      "title": "각자 길로 가라 – 원유 가격 전망 밝아지자 E&P 기업들 2027년 전략 분화",
-      "summary": "E&P 기업 실적 컨퍼런스콜에서 원자재 가격 상승 전망에 따른 낙관론 확인, commodity 가격 강세 기대감이 최근 비관론을 대체.",
+      "title": "各自의 길로 – E&P사들, 유가 전망 밝아지자 2027년 전략 분화",
+      "summary": "E&P 기업 실적 발표에서 상품 가격 강세 전망이 부각되며 최근 비관론이 해소되고, 기업들은 상이한 2027년 투자 전략을 설정.",
       "sentiment": "bullish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
@@ -264,51 +273,51 @@
     },
     {
       "index": 10,
-      "source": "CNBC Finance",
-      "title": "AI 베팅부터 오일쇼크까지: 여섯 차트로 본 격동된 2026년",
-      "summary": "월스트리기가 AI 투자 확신을 시험하는 한 해로, 엔비디아는 하반기 리더십 위기 후 조정 국면 진입, 반도체 동종업계 일부는 밸류에이션 두 배 이상 상승.",
-      "sentiment": "mixed",
+      "source": "연합뉴스 마켓+",
+      "title": "삼성 노태문 144억·SK 곽노정 91억…전문경영인 자사주 1·2위",
+      "summary": "삼성전자 대표가 144억 원, SK하이닉스 대표가 91억 원의 자사주를 취득해 전문경영인 중 1·2위; 삼성전자 반도체 부회장 포함 3인이 전체 취득액 절반 차지.",
+      "sentiment": "bullish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
     }
   ],
   "flows": {
-    "sentiment": "mixed",
-    "market_supply": "뉴욕증시 혼조 출발로 지수 방향성 부재, AI 수출규제 약세 vs 아이온큐 13% 급등 등 개별 모멘텀 존재, 국채금리 상승에 성장→가치 로테이션 가속화",
-    "foreign": "기사에서 외국인 직접 매매 데이터는 미확인이나, 금리 5% 상회 시 신흥국 자금유출 압력 및 원화 약세 재개 가능성 존재",
-    "institution": "AI 반도체 리더십 위기 이후 기관의 기술주 비중 축소 정황 관측, 에너지·가치주로 포트폴리오 재배분 진행 중일 가능성",
-    "supply_takeaway": "금리 상승 사이클에서 지수 상단 제한적이나 개별 테마(양자컴퓨팅 등) 모멘텀 장세 지속 가능한 혼조 수급"
+    "sentiment": "bearish",
+    "market_supply": "반도체 대형주(마이크론발) 매물 부담이 지수 상단을 제한하며, 에너지·건설 등 가치주로 자금 이동 현상 관측.",
+    "foreign": "중국 CXMT 제재 해제 시 국내 메모리 기업에 대한 외국인 포지션 축소가 재개될 수 있으며, 미 금리 상승 시 환율 압박과 병행.",
+    "institution": "삼성전자 노태문 사장 144억 원·SK하이닉스 곽노정 사장 91억 원 자사주 취득은 주가 하방 지지 신호이나, 외부 수급 약세 앞에서 가격 반등을 보장하기 어려움.",
+    "supply_takeaway": "반도체 쏠림 해소(=약세)와 에너지·건설 순환매 확대가 동시에 진행되며 지수 내 업종 간 차별화가 심화되는 국면."
   },
   "policy_and_rates": {
     "sentiment": "bearish",
-    "rates_and_fx": "미 PCE 물가 3.8% 재가속→연준 추가 인상 압박, 국채 10년물 금리 5% 상회로 시장 밸류에이션 부담 가중, FOMC 의사록(12월 30일) 대기 중",
-    "policy_and_industry": "AI 수출규제 우려 부상, 쿠바 군사 긴장 지속, UAE 산유국 투자 확대 및 서울 도심복합사업 무산 등 국내 부동산 정책 이행 리스크 동시 부각"
+    "rates_and_fx": "미국 PCE 물가 3.8% 재가속→연준 추가 인상 기대→달러 강세·한국 환율 상승 압력; 서울시 용적률 완화는 국내 부동산 공급 정책 방향을 시사.",
+    "policy_and_industry": "서울시 도심복합개발 운영기준 마련(용적률 500%, 공공임대 의무화)은 건설업 수주 환경 확대; 미국 대외 에너지 안보 리스크(쿠바·이란)는 수입국 비용 부담 지속."
   },
   "earnings_momentum": {
     "sentiment": "mixed",
-    "highlights": "E&P 기업 실적 컨퍼런스콜에서 원자재 가격 상승 전망에 따른 낙관론 확인, UAE 2027년 GDP 9.4% 성장 전망은 에너지 투자 사이클 지속 신호, 다만 AI 반도체 수출규제는 기술주 Capex 회수 불확실성 가중"
+    "highlights": "마이크론 7일 연속 하락으로 메모리 실적 피크아웃 우려 부각; E&P사들은 유가 강세 전망에 2027년 전략 낙관 설정; 삼성·SK하이닉스 대표 자사주 취득은 실적 자신감 신호이나 시장 신뢰 회복에는 시한부."
   },
   "checkpoints": [
     {
-      "text": "12월 30일 FOMC 의사록 발표: 연준 추가 인상 시그널 확인 여부가 금리 방향 결정",
-      "axis": "policy_rates",
+      "text": "마이크론 추가 하락 여부 및 삼성전자·SK하이닉스 주가 반응(반도체 수급 핵심)",
+      "axis": "supply_flow",
       "horizon": "intraday"
     },
     {
-      "text": "AI 수출규제 구체화 여부: 규제안 공개 시 반도체 섹터 추가 하락 리스크",
+      "text": "미국 1월 FOMC 전후 연준 officials 발언·PCE 추가 지표로 물가 경로 확인",
       "axis": "policy_rates",
       "horizon": "swing"
     },
     {
-      "text": "쿠바 사태 후속 developments: 군사 긴장 재확대 시 유가·방산 모멘텀 재형성 가능성",
-      "axis": "sector_theme",
-      "horizon": "swing"
+      "text": "중국 CXMT 제재 해제 후 실질적 DRAM 공급량 변화 및 가격 동향 모니터링",
+      "axis": "earnings",
+      "horizon": "structural"
     },
     {
-      "text": "미 국채 10년물 금리 5% 안착 여부: 성장주 PER 압박 강도 가늠자",
-      "axis": "policy_rates",
-      "horizon": "intraday"
+      "text": "이란·쿠바 지정학 상황 재점화 시 유가 스파이크 가능성 점검",
+      "axis": "supply_flow",
+      "horizon": "swing"
     }
   ],
   "snapshot_url": "https://junghh21.github.io/SNAPSHOT/",
