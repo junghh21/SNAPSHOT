@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-29 19:01",
+  "generated_at": "2026-12-30 01:01",
   "market_sentiment": "mixed",
-  "sentiment_reason": "미 연준 물가압력 지속·트럼프의 금리인하 요구로 정책 불확실성이 확대되고, AI 섹터 변동성 및 유가 지형 변화가 교차하는 복합 레짐 속에서도 코스피 강세와 에너지 투자 모멘텀이 부분적으로 지지선을 형성하고 있음",
-  "market_headline": "연준 물가 3년 고점 재확인·트럼프 연준 공격·쿠바 타격 등 지정학 리스크가 동시 부각되며 정책·지정학·AI 순환 사이클 전반의 변동성 국면 진입",
-  "one_line_summary": "미 인플레이션 재가속(PCE 3.8%)이 금리인하 기대를 제약하는 가운데, 트럼프의 연준 압박과 쿠바 군사타격이라는 정책·지정학 변수가 유가 수급 방향을 흔들고 있으며, AI 업종은 실적 검증 국면으로 전환하면서 에너지 인프라(가스저장 FID)와 E&P 2027 전략 분화가 새로운 투자 테마로 부상",
+  "sentiment_reason": "미 국채 10년물 금리가 5%를 상회하며 밸류에이션 압박을 가중하고, AI 수출규제 우려로 기술주가 약세인 반면 쿠바 공습 불안 진정 및 유가 상승 기대가 위험선호 지지 요인으로 작용하는 Risk-Off 편중 레짐",
+  "market_headline": "국채금리 5% 돌파·AI 수출규제에 뉴욕증시 혼조, UAE 경제성장률 급등 전망과 E&P 낙관론이 에너지 섹터 지지",
+  "one_line_summary": "미 인플레이션 재가속(PCE 3.8%)으로 연준 추가 긴축 압박이 커지면서 금리 민감 성장주에는 역풍이지만, 유산출력 확대·E&P 실적 개선 기대는 에너지 밸류에이션을 뒷받침하는 양극화 국면",
   "default_view": "executive",
   "available_views": [
     "executive",
@@ -14,112 +14,84 @@
   "views": {
     "executive": {
       "title": "종합 브리핑",
-      "lead": "미 코어인플레 재가속(PCE 3.8%)·트럼프 연준 공세·쿠바 타격이라는 삼중 정책 리스크가 유가·달러·금리 경로 전반에서 불확실성을 확대하는 반면, 한국은 AI 기술 확산(코스피 강세)과 에너지 인프라 투자(FID 확정)가 국부적 모멘텀을 유지",
+      "lead": "미 코어인플레이션 재가속(PCE 3.8%, 3년 고점)→국채금리 5% 상회→성장주 밸류에이션 압박과 AI 수출규제 리스크가 겹치며 증시 혼조, 다만 UAE 산유량 증가·E&P 낙관론이 에너지 섹터 지지",
       "focus_axis": "all"
     },
     "flow_radar": {
       "title": "수급·외국인/기관 뷰",
-      "lead": "AI 순환주(엔비디아 후반기 리더십 위기→칩메이커 2배 상승)에서 가치주로 로테이션 occurring, 코스피 강세 지속에도 미 증시 조정 국면과 겹치며 외국인 위험자산 배분 재검토 유력",
+      "lead": "AI 수출규제 우려로 기술주에서 가치주·에너지로의 로테이션 가속, 아이온큐 13% 급등 등 양자컴퓨팅 개별 모멘텀은 존재하나 지수 방향성은 금리 상승에 눌림",
       "focus_axis": "supply_flow"
     },
     "policy_rate": {
       "title": "정책·금리·거시 뷰",
-      "lead": "PCE 물가 3.8%로 연준 추가인상 압박 가중→트럼프 '연준은 최대 적' 발언으로 정책 독립성 논란 확대, 쿠바 타격 시 유가 상방 요인과 미 의회 전쟁권 제한 입법 움직임이 에너지 섹터 양방향 리스크를 형성",
+      "lead": "PCE 물가 3.8%로 재가속→연준 추가 인상 압박→10년물 5% 상회 시 성장주 PER 축소, 쿠바 군사 긴장 완화는 지정학 리스크 프리미엄 경정에 기여",
       "focus_axis": "policy_rates"
     },
     "earnings_watch": {
       "title": "실적·업황 모멘텀 뷰",
-      "lead": "E&P 기업 실적발표에서 원자재 가격 강세 전망에 따라 2027년 전략 분화(증산 vs 자본규율) 시작, 걸프해안 그린필드 가스저장 FID 확정은 에너지 인프라 Capex 사이클 진입 신호",
+      "lead": "E&P 기업 실적 컨퍼런스콜에서 원자재 가격 상승 전망에 따른 낙관론 확인, UAE 2027년 GDP 9.4% 성장 전망은 에너지 투자 확대 신호이나 AI 반도체 수출규제는 기술주 Capex 회수 불확실성 가중",
       "focus_axis": "earnings"
     }
   },
   "top_themes": [
     {
       "id": "theme_1",
-      "title": "미 코어인플레 재가속과 연준 정책 방향성 논란",
+      "title": "미 코어인플레이션 재가속·국채금리 5% 상회",
       "sentiment": "bearish",
       "axes": {
         "primary_axis": "policy_rates",
         "secondary_axes": [
           "supply_flow"
         ],
-        "horizon": "structural",
+        "horizon": "swing",
         "actors": [
-          "policy_maker"
+          "policy_maker",
+          "institution"
         ],
         "markets": [
           "US Treasury",
-          "USD",
-          "KOSPI"
+          "S&P500"
         ],
         "sectors": [
           "성장주",
-          "부동산"
+          "기술주"
         ],
         "tickers": []
       },
-      "fact": "11월 PCE 물가 3.8%로 예상(3.7%) 상회하며 코어인플레 3년 최고치 기록, 트럼프는 연준을 '최대 위험 적'으로 지목하고 금리인하 재차 요구",
-      "insight": "물가 재가속 시 연준 추가인상→장단금리 상승→성장주 밸류에이션 압박 경로, 그러나 트럼프의 정책 개입 압력과의 충돌 자체가 채권시장 불확실성 프리미엄을 확대하는 구조",
+      "fact": "PCE 물가지수 연율 3.8%로 예상치 3.7% 상회하며 코어인플레이션이 3년 최고 수준으로 재가속, 국채 10년물 금리가 5%를 돌파",
+      "insight": "연준 추가 인상 압박→장기금리 상승→성장주 PER 축소 경로로 기술·AI 밸류에이션 직격, 고배당 가치주 대비 상대 부진 심화",
       "sources": []
     },
     {
       "id": "theme_2",
-      "title": "쿠바 군사타격·유가 지형 변화와 에너지 수급 불확실성",
-      "sentiment": "mixed",
+      "title": "AI 수출규제 리스크 부상",
+      "sentiment": "bearish",
       "axes": {
-        "primary_axis": "supply_flow",
+        "primary_axis": "policy_rates",
         "secondary_axes": [
-          "policy_rates"
+          "sector_theme"
         ],
         "horizon": "swing",
         "actors": [
-          "policy_maker"
+          "policy_maker",
+          "corporate"
         ],
         "markets": [
-          "WTI Crude",
-          "Brent"
+          "NASDAQ"
         ],
         "sectors": [
-          "정유",
-          "에너지"
+          "반도체",
+          "AI"
         ],
         "tickers": []
       },
-      "fact": "미국이 쿠바 하바나에 정밀타격 실시, 전문가들은 발동 근거( refinery 위협)를 의문시하며 민주당은 전쟁권 제한 입법 예고, 이란 원유 수출 재개·미국 시추 카운트 상승 등 공급측 요인도 병존",
-      "insight": "지정학 리스크 프리미엄 vs 실제 공급증가 신호의 대립으로 유가 방향성 모호, 에너지 섹터 내에서도 정유마진(단기)과 upstream 투자(중장기) 간 시차 발생",
+      "fact": "뉴욕증시에서 AI 관련주가 수출규제 우려에 약세 출발, 엔비디아 등 반도체 리더십 위기 이후 추가 규제 리스크 부각",
+      "insight": "AI 모멘텀 의존 성장주들의 밸류에이션 프리미엄이 규제 불확실성에 직면, 2026년 하반기 엔비디아 리더십 상실 이후 섹터 내 분화 심화 가능성",
       "sources": []
     },
     {
       "id": "theme_3",
-      "title": "AI 기술 확산과 한국 시장 재편",
-      "sentiment": "bullish",
-      "axes": {
-        "primary_axis": "sector_theme",
-        "secondary_axes": [
-          "earnings"
-        ],
-        "horizon": "structural",
-        "actors": [
-          "corporate",
-          "retail"
-        ],
-        "markets": [
-          "KOSPI"
-        ],
-        "sectors": [
-          "AI",
-          "반도체",
-          "엔터테인먼트"
-        ],
-        "tickers": []
-      },
-      "fact": "2026년 한국에서 생성형 AI가 선거방송·K-POP 등 다방면에 확산되며 코스피 강세를 견인, 엔비디아는 하반기 리더십 위기에도 칩메이커 주가는 2배 이상 상승",
-      "insight": "AI 밸류체인 상위가 아닌 하드웨어(칩 제조) 및 적용 산업으로 수익이 분화, 한국 시장에서는 AI 인프라·응용 양측 모두 수급 유입 가능성",
-      "sources": []
-    },
-    {
-      "id": "theme_4",
-      "title": "E&P 2027 전략 분화와 그린필드 가스저장 투자 사이클",
+      "title": "UAE 경제성장률 급등·에너지 수급 개선",
       "sentiment": "bullish",
       "axes": {
         "primary_axis": "earnings",
@@ -128,19 +100,74 @@
         ],
         "horizon": "structural",
         "actors": [
-          "corporate"
+          "corporate",
+          "policy_maker"
         ],
         "markets": [
-          "US Energy"
+          "Oil",
+          "Energy Equities"
         ],
         "sectors": [
-          "E&P",
-          "에너지 인프라"
+          "에너지",
+          "정유"
         ],
         "tickers": []
       },
-      "fact": "원자재 가격 강세 전망에 따라 E&P 기업들이 2027년 전략을 분화 중이며, 걸프해안 그린필드 가스저장 프로젝트 FID가 확정되며 신규 투자 사이클 진입 확인",
-      "insight": "가스 저장 인프라 Capex 확대는 에너지 건설·설비 업체 수주 모멘텀 직결, E&P 증산 결정은 2027년 공급측 변수로 유가 하방 압력 가능성도 내재",
+      "fact": "UAE 중앙은행, 2027년 경제성장률 9.4% 전망(2026년 1.3% 대비 급반등), 산유량 증가 및 비석유 활동 강화 근거 제시",
+      "insight": "중동 산유국 투자확대→글로벌 에너지 Capex 사이클 지속 신호, E&P 기업 실적 컨퍼런스콜에서도 원자재 가격 상승 전망에 따른 낙관론 확인",
+      "sources": []
+    },
+    {
+      "id": "theme_4",
+      "title": "서울 도심복합사업 무산·876가구 공급 차질",
+      "sentiment": "bearish",
+      "axes": {
+        "primary_axis": "policy_rates",
+        "secondary_axes": [
+          "sector_theme"
+        ],
+        "horizon": "structural",
+        "actors": [
+          "policy_maker",
+          "corporate"
+        ],
+        "markets": [
+          "KOSPI"
+        ],
+        "sectors": [
+          "건설",
+          "부동산"
+        ],
+        "tickers": []
+      },
+      "fact": "서울 미아16구역 도심복합사업이 주민 동의 요건 미충족으로 무산, 876가구 공급 계획 차질 및 예정지구 해제",
+      "insight": "공공주도 정비사업 이행 리스크 재확인→건설·부동산 섹터의 정책 불확실성 가중, 민간 재개발 전환 요구로 사업 지연 장기화 가능성",
+      "sources": []
+    },
+    {
+      "id": "theme_5",
+      "title": "쿠바 군사 긴장 진정 국면",
+      "sentiment": "neutral",
+      "axes": {
+        "primary_axis": "sector_theme",
+        "secondary_axes": [
+          "policy_rates"
+        ],
+        "horizon": "swing",
+        "actors": [
+          "policy_maker"
+        ],
+        "markets": [
+          "US Market"
+        ],
+        "sectors": [
+          "방산",
+          "에너지"
+        ],
+        "tickers": []
+      },
+      "fact": "미국-쿠바 군사 공습 이후 트럼프 행정부가 쿠바 드론 아스널 타격, 지정학 불안 진정 기대감 부각이나 정치적 양보 요구 지속",
+      "insight": "단기 위험회피 심리 완화에는 기여하나加勒比 해역 에너지 수급·운송 리스크 remains as variable",
       "sources": []
     }
   ],
@@ -148,8 +175,8 @@
     {
       "index": 1,
       "source": "연합뉴스 경제",
-      "title": "대구 중수청 개청 후 첫 구속…필로폰 밀수 튀르키예인 송치",
-      "summary": "대구지방중대범죄수사청이 개청 이후 첫 피의자를 구속했으며, 베트남발 필로폰 2.96kg을 밀수한 튀르키예인이 송치됨(시가 약 2억9천만원)",
+      "title": "GKL 신임 경영본부장에 김용섭 전 문체부 정책관 임명",
+      "summary": "그랜드코리아레저(GKL)가 김용섭 전 문화체육관광부 지역문화정책관을 신임 경영본부장으로 임명, 임기 2년.",
       "sentiment": "neutral",
       "primary_axis": "sector_theme",
       "horizon": "swing",
@@ -158,8 +185,8 @@
     {
       "index": 2,
       "source": "CNBC Economy",
-      "title": "코스피 붐에서 K-POP AI까지: 기술이 재편한 202년 한국의 모습",
-      "summary": "2026년 한국에서 생성형 AI가 선거방송·K-POP 등 다방면에 확산되며 코스피 강세를 견인, AI 기술이 한국 시장 전반을 재편하는 추세 확인",
+      "title": "코스피 붐에서 K-POP AI까지: 기술이 재형성한 2026년 한국",
+      "summary": "한국 증시 호조와 함께 AI 생성 그래픽·K-POP 등 기술 기반 산업이 한국 경제를 재편하는 과정에서 직면한 변화들을 조망.",
       "sentiment": "bullish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
@@ -168,9 +195,9 @@
     {
       "index": 3,
       "source": "Oilprice.com",
-      "title": "전문가들, 트럼프의 '쿠바가 미국 정유공장을 위협했다' 주장에 의문 제기",
-      "summary": "미국이 쿠바 하바나에 정밀타격 실시했으나 전문가들은 발동 근거를 의문시하며, 민주당은 차기 의회 장악 시 전쟁권 제한 입법을 예고; 이란 원유 수출 재개·미국 시추 카운트 상승 등 공급측 요인도 병존",
-      "sentiment": "mixed",
+      "title": "UAE 경제, 산유량 급증으로 2027년 9.4% 성장 전망",
+      "summary": "UAE 중앙은행이 2027년 경제성장률 9.4% 전망을 발표, 2026년 1.3% 대비 급반등하며 산유량 증가와 비석유 활동 강화를 근거로 제시.",
+      "sentiment": "bullish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
@@ -178,9 +205,9 @@
     {
       "index": 4,
       "source": "연합뉴스 경제",
-      "title": "이광재, '가짜 부자식당 방지법' 발의…\"요식업 납세부담 완화\"",
-      "summary": "더불어민주당 이광재 의원이 배달 앱 수수료를 매출에서 공제하는 등 영세 요식업자 지원 관련 3법을 발의",
-      "sentiment": "neutral",
+      "title": "'876가구 공급' 서울 미아16구역 도심복합사업 무산",
+      "summary": "서울 미아16구역 도심 공공주택 복합사업이 주민 동의 요건 미충족으로 무산되고 예정지구가 해제, 일부 주민은 민간 재개발 요구.",
+      "sentiment": "bearish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
@@ -188,8 +215,8 @@
     {
       "index": 5,
       "source": "CNBC Economy",
-      "title": "연준 선호 물가지표에서 코어 인플레이션 3년 최고치로 재가속 확인",
-      "summary": "11월 PCE 물가 상승률 3.8%로 예상(3.7%) 상회, 연준이 새해에도 금리인상 지속 압박을 받는 상황",
+      "title": "연준 선호 물가지표에 따르면 코어인플레이션 3년 최고 수준으로 재가속",
+      "summary": "PCE 물가지수 연율 3.8%로 예상치 상회, 인플레이션이 높은 수준을 유지하며 연준의 새해 추가 금리 인상 압박 강화.",
       "sentiment": "bearish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
@@ -198,18 +225,18 @@
     {
       "index": 6,
       "source": "Oilprice.com",
-      "title": "아르헨티나, 기록적 생산에도 불구하고 원유 수입 재개 예정",
-      "summary": "아르헨티나 정제소가 브라질 Sergipano 중질원유 35만 배럴 선적을 받아 국내 생산 감소에 따른 중유 수입을 재개; 일본 핵발전 재 revival는 ambitious하나 직면 과제 존재",
-      "sentiment": "neutral",
+      "title": "트럼프가 쿠바 드론 아스널을 타격하는 이유",
+      "summary": "미국이 쿠바 군사 공습을 단행하며 카리브해共产정부에 대한 압박을 지속, 하avana의 정치적 양보 요구 시까지 군사 압력 유지 가능성 시사.",
+      "sentiment": "bearish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
     },
     {
       "index": 7,
-      "source": "CNBC Finance",
-      "title": "AI 베팅부터 오일쇼크까지: 차트 6개로 본 turbulent한 2026년",
-      "summary": "월스트리트가 AI 확신에 한계를 시험하는 한 해; 엔비디아는 사상 최고치 후 조정 속 하반기 리더십 위기 발생, 칩메이커 동종업체들은 주가 2배 이상 상승",
+      "source": "연합뉴스 마켓+",
+      "title": "뉴욕증시, 국채금리 상승 속 혼조 출발",
+      "summary": "미 10년물 금리 5% 상회에 뉴욕증시 3대 지수 혼조 출발, 쿠바 공습 불안 진정에도 AI주는 수출규제에 약세, 아이온큐는 13% 급등.",
       "sentiment": "mixed",
       "primary_axis": "sector_theme",
       "horizon": "swing",
@@ -217,30 +244,30 @@
     },
     {
       "index": 8,
-      "source": "RBN Energy",
-      "title": "각자 길로 가라 – E&P 기업들, 원유 가격 전망 밝아지자 2027년 전략 분화",
-      "summary": "E&P 실적발표에서 원자재 가격 강세 전망이 최근 비관론을 해소하며, 기업들이 2027년 투자 전략을 증산·자본규율 간에 분화 중",
-      "sentiment": "bullish",
+      "source": "CNBC Finance",
+      "title": "2026년 예측시장의 중요한 해: 2027년에는 무엇이 기다리고 있나",
+      "summary": "예측시장이 FIFA 월드컵·중간선거 등 확대되며 성장했으나 내부자거래 형사기소, 규제 이슈 등 진폭도 동반 증가.",
+      "sentiment": "neutral",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
     },
     {
       "index": 9,
-      "source": "CNBC Finance",
-      "title": "트럼프, 연준을 '미국 최대 위험 적'이라 지목하며 금리인하 재차 요구",
-      "summary": " 트럼프 대통령이 Truth Social에서 연준을 중국·러시아보다 큰 '최대 위험 적'으로 지목하며 금리인하를 재차 강력히 요구",
-      "sentiment": "bearish",
+      "source": "RBN Energy",
+      "title": "각자 길로 가라 – 원유 가격 전망 밝아지자 E&P 기업들 2027년 전략 분화",
+      "summary": "E&P 기업 실적 컨퍼런스콜에서 원자재 가격 상승 전망에 따른 낙관론 확인, commodity 가격 강세 기대감이 최근 비관론을 대체.",
+      "sentiment": "bullish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
     },
     {
       "index": 10,
-      "source": "RBN Energy",
-      "title": "블랙 베이에서 태어났다 – FID 확정: 그린필드 가스저장 신조 프로젝트의 새 물결",
-      "summary": "걸프해안 신규 천연가스 저장 용량 수요·경제성이 충분히 강해 그린필드 프로젝트도 돌파구 달성 확인, FID 확정으로 에너지 인프라 투자 사이클 진입 신호",
-      "sentiment": "bullish",
+      "source": "CNBC Finance",
+      "title": "AI 베팅부터 오일쇼크까지: 여섯 차트로 본 격동된 2026년",
+      "summary": "월스트리기가 AI 투자 확신을 시험하는 한 해로, 엔비디아는 하반기 리더십 위기 후 조정 국면 진입, 반도체 동종업계 일부는 밸류에이션 두 배 이상 상승.",
+      "sentiment": "mixed",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
@@ -248,40 +275,40 @@
   ],
   "flows": {
     "sentiment": "mixed",
-    "market_supply": "코스피 강세 지속 중이나 미 증시는 AI 조정 후 반등-재조정 반복 국면, 엔비디아 리더십 공백 속 칩메이커로 수급 분산 occurring",
-    "foreign": "AI 관련 외국인 자금 흐름이 단일 종목(엔비디아)에서 한국 반도체·칩 제조주로 이동하며 국내 수급에 긍정적이나 환율 방향(달러 강세 여부)에 따라 유입 지속 여부가 갈림",
-    "institution": "기관은 AI 밸류체인 내 업종 로테이션 진행 중, 에너지 인프라 투자 FID 확정은 장기 기관 자금의 에너지 섹터 배분 확대 신호",
-    "supply_takeaway": "AI→에너지 양대 테마로의 수급 분산이 occurring하며 단일 섹터 쏠림 완화되는 국면"
+    "market_supply": "뉴욕증시 혼조 출발로 지수 방향성 부재, AI 수출규제 약세 vs 아이온큐 13% 급등 등 개별 모멘텀 존재, 국채금리 상승에 성장→가치 로테이션 가속화",
+    "foreign": "기사에서 외국인 직접 매매 데이터는 미확인이나, 금리 5% 상회 시 신흥국 자금유출 압력 및 원화 약세 재개 가능성 존재",
+    "institution": "AI 반도체 리더십 위기 이후 기관의 기술주 비중 축소 정황 관측, 에너지·가치주로 포트폴리오 재배분 진행 중일 가능성",
+    "supply_takeaway": "금리 상승 사이클에서 지수 상단 제한적이나 개별 테마(양자컴퓨팅 등) 모멘텀 장세 지속 가능한 혼조 수급"
   },
   "policy_and_rates": {
     "sentiment": "bearish",
-    "rates_and_fx": "PCE 물가 3.8% 재가속으로 연준 추가인상 기대 부각, 트럼프의 금리인하 요구·연준 공격은 정책 불확실성 프리미엄 확대→장기금리 방향성 혼란 초래",
-    "policy_and_industry": "쿠바 군사타격 및 민주당 전쟁권 제한 입법 움직임, 이란 원유 수출 재개 등 지정학·에너지 정책 변수 다수 부각"
+    "rates_and_fx": "미 PCE 물가 3.8% 재가속→연준 추가 인상 압박, 국채 10년물 금리 5% 상회로 시장 밸류에이션 부담 가중, FOMC 의사록(12월 30일) 대기 중",
+    "policy_and_industry": "AI 수출규제 우려 부상, 쿠바 군사 긴장 지속, UAE 산유국 투자 확대 및 서울 도심복합사업 무산 등 국내 부동산 정책 이행 리스크 동시 부각"
   },
   "earnings_momentum": {
-    "sentiment": "bullish",
-    "highlights": "E&P 실적발표에서 유가 강세 전망에 따른 투자 확대 신호, 걸프해안 그린필드 가스저장 FID 확정으로 에너지 인프라 Capex 사이클 진입 확인, 한국 AI 기술 확산이 코스피 기업 수익기반 다변화 지원"
+    "sentiment": "mixed",
+    "highlights": "E&P 기업 실적 컨퍼런스콜에서 원자재 가격 상승 전망에 따른 낙관론 확인, UAE 2027년 GDP 9.4% 성장 전망은 에너지 투자 사이클 지속 신호, 다만 AI 반도체 수출규제는 기술주 Capex 회수 불확실성 가중"
   },
   "checkpoints": [
     {
-      "text": "미 연준 1월 FOMC 금리 결정 및 점도표 공개 시점",
+      "text": "12월 30일 FOMC 의사록 발표: 연준 추가 인상 시그널 확인 여부가 금리 방향 결정",
+      "axis": "policy_rates",
+      "horizon": "intraday"
+    },
+    {
+      "text": "AI 수출규제 구체화 여부: 규제안 공개 시 반도체 섹터 추가 하락 리스크",
       "axis": "policy_rates",
       "horizon": "swing"
     },
     {
-      "text": "쿠바 사태 후속: 민주당 하원 장악 시 전쟁권 제한 법안 발의 여부",
-      "axis": "supply_flow",
+      "text": "쿠바 사태 후속 developments: 군사 긴장 재확대 시 유가·방산 모멘텀 재형성 가능성",
+      "axis": "sector_theme",
       "horizon": "swing"
     },
     {
-      "text": "이란 원유 수출량 증감 추이 및 OPEC+ 감산 이행 현황",
-      "axis": "supply_flow",
-      "horizon": "structural"
-    },
-    {
-      "text": "엔비디아 차기 실적 발표 시 AI 수요 가이던스 확인",
-      "axis": "earnings",
-      "horizon": "swing"
+      "text": "미 국채 10년물 금리 5% 안착 여부: 성장주 PER 압박 강도 가늠자",
+      "axis": "policy_rates",
+      "horizon": "intraday"
     }
   ],
   "snapshot_url": "https://junghh21.github.io/SNAPSHOT/",
