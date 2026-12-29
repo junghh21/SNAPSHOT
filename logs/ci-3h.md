@@ -58675,3 +58675,32 @@ Workflow completed with status: completed
 ============================================================
 [SITE] wrote index.html (16 images, 4 summaries)
 ```
+
+## 3h @ 2026-12-30 01:29:19 KST — FAILED (run #2074)
+```
+  File "/usr/local/lib/python3.10/runpy.py", line 196, in _run_module_as_main
+    return _run_code(code, main_globals, None,
+  File "/usr/local/lib/python3.10/runpy.py", line 86, in _run_code
+    exec(code, run_globals)
+  File "/__w/SNAPSHOT/SNAPSHOT/src/__LANGGRAPH/runner.py", line 219, in <module>
+    main()
+  File "/__w/SNAPSHOT/SNAPSHOT/src/__LANGGRAPH/runner.py", line 200, in main
+    send_results_to_telegram(state)
+  File "/__w/SNAPSHOT/SNAPSHOT/src/__LANGGRAPH/runner.py", line 143, in send_results_to_telegram
+    telegram_send_message(error_msg)
+  File "/__w/SNAPSHOT/SNAPSHOT/src/__COMMON/telegram_req.py", line 33, in telegram_send_message
+    response = requests.post(url, data={'chat_id': c_id, 'text': message})
+  File "/usr/local/lib/python3.10/site-packages/requests/api.py", line 134, in post
+    return request("post", url, data=data, json=json, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/requests/api.py", line 71, in request
+    return session.request(method=method, url=url, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/usr/local/lib/python3.10/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/usr/local/lib/python3.10/site-packages/requests/adapters.py", line 711, in send
+    raise ConnectionError(err, request=request)
+requests.exceptions.ConnectionError: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+{'ok': False, 'error_code': 429, 'description': 'Too Many Requests: retry after 23', 'parameters': {'retry_after': 23}}
+[SITE] wrote index.html (16 images, 4 summaries)
+```
