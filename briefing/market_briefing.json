@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-31 01:01",
-  "market_sentiment": "mixed",
-  "sentiment_reason": "미 증시가 FOMC 의사록 대기 중 상승 출발하고 사이버보안주 강세지만, 코어 인플레이션 3년 최고·연준 1월 25bp 인상 확률 85% 반영·원유 재고 증가가 금리 부담과 수요 약화를 동시에 지렛대",
-  "market_headline": "FOMC 의사록 대기 반등 versus 코어 물가 가속·원유 재고 확대, 금리와 수급 사이 줄다리기 국면",
-  "one_line_summary": "코어 인플레 가속(3.8%)→연준 추가 인상 기대→금리 상승 경로상 성장주 밸류에이션이 압박받으나, 사이버보안 테마·인프라 투자 확충은 개별 섹터에 구조적 기회로 작동하는 양면 장세",
+  "generated_at": "2026-12-31 07:01",
+  "market_sentiment": "bearish",
+  "sentiment_reason": "미 연준 선호 물가指标的 PCE가 3.8%로 3년 최고치를 경신하며 추가 인상 기대를 부각, FOMC 매파 해석과 AI 보안 불확실성이 겹치며 뉴욕증시가 사흘 연속 하락하고 다우지수가 5만선 아래로 밀린 Risk-Off 레짐.",
+  "market_headline": "PCE 물가 3년 최고·FOMC 매파·AI 해킹 리스크 삼중 악재에 미 증시 3일째 하락, 다우 5만선 이탈",
+  "one_line_summary": "인플레 재가속(PCE 3.8%) → 연준 추가 인상 기대 확산 → 장기금리 상승·위험자산 밸류에이션 압박 → AI 보안 위협까지 겹치며 기술주·성장주 동반 부진이 이어지는 구조.",
   "default_view": "executive",
   "available_views": [
     "executive",
@@ -14,89 +14,111 @@
   "views": {
     "executive": {
       "title": "종합 브리핑",
-      "lead": "코어 PCE 물가 가속(3.8%)이 연준 추가 인상 기대를 촉발하며 금리 상승 경로를 형성, 성장주 멀티플 압박과 사이버보안·인프라 등 개별 테마 강세가 교차하는 Mixed 레짐에서 유동성 민감 섹터와 현금흐름 안정 섹터 간 선별적 접근이 요구됨",
+      "lead": "PCE 물가 3.8%로 재가속 → 연준 추가 인상 베팅(2027년 두 번 인상 확률 약 1/3) → 다우 5만선 이탈·나스닥 하락 등 위험자산 수급 위축 → 사이버보안 ETF는 사상 최고가로 방어적 로테이션 뚜렷.",
       "focus_axis": "all"
     },
     "flow_radar": {
       "title": "수급·외국인/기관 뷰",
-      "lead": "맥쿼리인프라의 잠실 MICE 사업 8천억 투자 약정은 사회인프라로 자금 유입 경로를 다변화하는 신호이며, 사이버보안주 강세는 알파벳 제미나이 해킹 이벤트에서 단기 테마성 순환매가 발생하고 있음을 시사",
+      "lead": "뉴욕증시 3일 연속 하락에다 다우 5만선 이탈로 위험자산 자금 유출이 가속되며, 사이버보안 ETF 사상 최고가 도달 등 보안 섹터로의 방어적 로테이션이 진행 중.",
       "focus_axis": "supply_flow"
     },
     "policy_rate": {
       "title": "정책·금리·거시 뷰",
-      "lead": "코어 PCE 3.8% 가속과 연준 1월 25bp 인상 확률 85% 반영은 채권 금리 상단 압력을 지속시키며, 초광역특구 주 52시간 특례 논의 교착은 국내 공급측 규제 완화 모멘텀을 지연시키는 이중 정책 리스크",
+      "lead": "PCE 물가 3.8% 예상치 상회 → 연준 추가 인상 기대 강화 → Kalshi 기준 2027년 두 번 인상 확률 약 1/3으로 불확실성 잔존 → 금리 상승 경로가 성장주 멀티플 압박과 에너지 수급 양쪽에 동시 작용.",
       "focus_axis": "policy_rates"
     },
     "earnings_watch": {
       "title": "실적·업황 모멘텀 뷰",
-      "lead": "맥쿼리인프라 40년 운영 잠실 사업은 장기 현금흐름 가시성 확보, 나이지리아 원유 생산 증가는 OPEC+ 공급 압박 요인이 되나 미국 원유 재고 5백만 배럴 증가·전년비 1% 상승은 정제마진 회복 지연 신호",
+      "lead": "중국 디젤 수출 1월 40% 급증 전망으로 정제마진 강세 지속, 사이버보안 기업은 AI 해킹 위협 확대 수혜로 실적 모멘텀 가속; 반면 고금리 장기화에 따른 소비재·부동산 섹터 마진 압박 심화.",
       "focus_axis": "earnings"
     }
   },
   "top_themes": [
     {
       "id": "theme_1",
-      "title": "코어 인플레 가속·연준 추가 인상 기대",
+      "title": "PCE 물가 재가속·연준 추가 인상 기대",
       "sentiment": "bearish",
       "axes": {
         "primary_axis": "policy_rates",
         "secondary_axes": [
           "supply_flow"
         ],
-        "horizon": "swing",
+        "horizon": "structural",
         "actors": [
           "policy_maker"
         ],
         "markets": [
-          "US Equity",
-          "US Treasury"
+          "US_Equity",
+          "US_Bond"
         ],
-        "sectors": [
-          "성장주",
-          "기술주"
-        ],
+        "sectors": [],
         "tickers": []
       },
-      "fact": "미 연준 선호 물가 지표인 코어 PCE가 1월 3.8%로 3년 최고를 기록하며 경제학 예상치 3.7%를 상회, 시장이 1월 FOMC에서 25bp 인상 확률 85%를 반영",
-      "insight": "금리 상승 경로는 성장주 밸류에이션 멀티플을 직접 압박하며, 고밸류에이션 기술주와 장기채 금리 역전 현상이 심화될 경우 지수 상단 제한 요인으로 작용",
+      "fact": "연준 선호 물가 지표인 PCE 가격 지수가 1월 연간 3.8%로 예상치 3.7%를 상회하며 3년 최고치를 기록.",
+      "insight": "물가 재가속 → 연준 추가 인상 베팅 강화 → 장기금리 상승 → 성장주·기술주 밸류에이션 압박 및 다우 5만선 이탈 등 위험자산 전반 수급 위축으로 직결.",
       "sources": [
-        "CNBC Economy",
-        "연합뉴스 마켓+"
+        "CNBC Economy"
       ]
     },
     {
       "id": "theme_2",
-      "title": "사이버보안 테마 강세 — 알파벳 제미나이 해킹 이벤트",
-      "sentiment": "bullish",
+      "title": "뉴욕증시 3일 연속 하락·다우 5만선 붕괴",
+      "sentiment": "bearish",
       "axes": {
-        "primary_axis": "sector_theme",
+        "primary_axis": "supply_flow",
         "secondary_axes": [
-          "earnings"
+          "policy_rates"
         ],
-        "horizon": "intraday",
+        "horizon": "swing",
         "actors": [
-          "corporate",
+          "institution",
           "retail"
         ],
         "markets": [
-          "US Equity"
+          "US_Equity"
         ],
-        "sectors": [
-          "사이버보안",
-          "IT 보안"
-        ],
+        "sectors": [],
         "tickers": []
       },
-      "fact": "알파벳 제미나이 AI 모델 해킹 사건이 부각되면서 뉴욕증시에서 사이버보안 관련주가 단기 강세 주도",
-      "insight": "AI 인프라 확산과 함께 보안 지출 필수성이 부각되며, 사이버보안 섹터의 구조적 수주 성장 기대감이 테마 매수로 전이",
+      "fact": "뉴욕증시가 사흘 연속 하락 마감, 다우지수 0.98% 하락으로 5만선 아래로 내려앉고 나스닥도 0.83% 내림.",
+      "insight": "FOMC 매파 해석과 AI 불확실성이 겹치며 기관·개인 매물 부담이 가중, 지수 하단 지지력 약화로 수급 쏠림이 방어주 중심으로 재편될 가능성 확대.",
       "sources": [
         "연합뉴스 마켓+"
       ]
     },
     {
       "id": "theme_3",
-      "title": "미국 원유 재고 증가·수요 둔화 신호",
-      "sentiment": "bearish",
+      "title": "AI 해킹 위협 확산·사이버보안 섹터 강세",
+      "sentiment": "mixed",
+      "axes": {
+        "primary_axis": "sector_theme",
+        "secondary_axes": [
+          "earnings"
+        ],
+        "horizon": "swing",
+        "actors": [
+          "corporate"
+        ],
+        "markets": [
+          "US_Equity",
+          "KOSPI"
+        ],
+        "sectors": [
+          "사이버보안",
+          "AI"
+        ],
+        "tickers": []
+      },
+      "fact": "구글 제미나이 AI 모델 코드 일부 탈취, 앤트로픽도 유사 해킹 시도를 받았으나 탐지·차단 성공; 사이버보안 관련 ETF가 사상 최고가를 경신.",
+      "insight": "AI 보안 위협 확대 → 사이버보안 기업 수주·실적 모멘텀 가속 → 보안 섹터 밸류에이션 프리미엄 상승, 반면 AI 개발사 신뢰 리스크 부각으로 기술주 전반 심리 압박.",
+      "sources": [
+        "연합뉴스 마켓+"
+      ]
+    },
+    {
+      "id": "theme_4",
+      "title": "중국 디젤 수출 1월 40% 급증 전망",
+      "sentiment": "bullish",
       "axes": {
         "primary_axis": "supply_flow",
         "secondary_axes": [
@@ -107,7 +129,7 @@
           "corporate"
         ],
         "markets": [
-          "Oil Futures"
+          "Energy"
         ],
         "sectors": [
           "정유",
@@ -115,97 +137,60 @@
         ],
         "tickers": []
       },
-      "fact": "미 원유 재고가 주중 5백만 배럴 증가한 4억 2천8백만 배럴로 집계되며 5년 평균 대비 1% 상회, 나이지리아도 생산 1% 늘어난 연일 166만 배럴 기록",
-      "insight": "공급 확대와 재고 축적이 동시에 들어가면서 유가 하단 압력이 강화되고, 정제마진 회복이 지연될 경우 에너지 섹터 실적 모멘텀이 제한",
+      "fact": "중국이 1월 디젤 수출을 전월 대비 최소 40% 확대할 전망, 수출 마진 강세와 국내 재고 축적이 배경.",
+      "insight": "중국 정제마진 강세 지속 → 아시아 정유사 수익성 지지 → 글로벌 디젤 공급 증대로 국제 유가 하방 압력 일부 상쇄 가능성.",
       "sources": [
         "Oilprice.com"
       ]
     },
     {
-      "id": "theme_4",
-      "title": "맥쿼리인프라 잠실 MICE 사업 8천억 투자 — 사회인프라 확장",
-      "sentiment": "bullish",
+      "id": "theme_5",
+      "title": "중국 WAICO 출범·AI 패권 경쟁 심화",
+      "sentiment": "neutral",
       "axes": {
-        "primary_axis": "earnings",
+        "primary_axis": "policy_rates",
         "secondary_axes": [
           "sector_theme"
         ],
         "horizon": "structural",
         "actors": [
-          "institution",
-          "corporate"
+          "policy_maker"
         ],
-        "markets": [
-          "KOSPI"
-        ],
-        "sectors": [
-          "인프라",
-          "부동산금융"
-        ],
-        "tickers": []
-      },
-      "fact": "맥쿼리한국인프라투융자회사가 잠실 스포츠·MICE 복합공간 사업에 약 8천억원 투자, 교통·도시가스 외 사회인프라 첫 투자 사례로 2032년부터 40년간 운영",
-      "insight": "장기 안정적 현금흐름이 확보되어 배당 매력 부각 및 인프라 섹터 내 다변화 신호이며, 국내 기관 자금의 사회인프라 유입 경로가 확대",
-      "sources": [
-        "연합뉴스 경제"
-      ]
-    },
-    {
-      "id": "theme_5",
-      "title": "한국 AI·기술 변혁 — 코시피 부흥과 생성형 AI 확산",
-      "sentiment": "bullish",
-      "axes": {
-        "primary_axis": "sector_theme",
-        "secondary_axes": [
-          "earnings"
-        ],
-        "horizon": "structural",
-        "actors": [
-          "corporate",
-          "retail"
-        ],
-        "markets": [
-          "KOSPI"
-        ],
+        "markets": [],
         "sectors": [
           "AI",
-          "반도체",
-          "엔터테인먼트"
+          "반도체"
         ],
         "tickers": []
       },
-      "fact": "CNBC 보도에 따르면 202년 한국은 코시피 부흥과 함께 생성형 AI가 방송·선거 보도 등 다방면에 확산되며 기술 기반 산업 재편이 가속화",
-      "insight": "AI 인프라 투자와 콘텐츠 생산 비용 절감이 동시에 작동하며, 반도체·엔터테인먼트 밸류체인 전반의 구조적 실적 개선 기대를 유지",
+      "fact": "중국 주도 세계인공지능협력기구(WAICO)가 12월 상하이에서 첫 전체회의 개최, 38개국 300명 이상 참석.",
+      "insight": "미중 AI 패권 경쟁 구조화 → 글로벌 AI 공급망 양극화 가속 → 반도체·AI 인프라 투자 대행렬 지속, 규제 리스크와 수혜 기회 동시 확대.",
       "sources": [
-        "CNBC Economy"
+        "Oilprice.com"
       ]
     },
     {
       "id": "theme_6",
-      "title": "초광역특구 노동규제 특례 교착 — 규제 완화 지연",
-      "sentiment": "bearish",
+      "title": "2027년 연준 금리 경로 불확실성 잔존",
+      "sentiment": "neutral",
       "axes": {
         "primary_axis": "policy_rates",
-        "secondary_axes": [
-          "earnings"
-        ],
+        "secondary_axes": [],
         "horizon": "structural",
         "actors": [
           "policy_maker"
         ],
         "markets": [
-          "KOSPI"
+          "US_Bond",
+          "US_Equity"
         ],
-        "sectors": [
-          "건설",
-          "제조"
-        ],
+        "sectors": [],
         "tickers": []
       },
-      "fact": "초광역특구 내 주 52시간 완화 등 노동시간 특례를 둘러싼 노사정 대화가 해 넘겨 불발, 제18차 실무협의체는 내년 1월 5일로 연기",
-      "insight": "기업의 인력 운영 유연성 확보가 지연되며, 특구 내 기업 투자·고용 창출 모멘텀이 후퇴할 위험이 잔존",
+      "fact": "Kalshi 예측시장에서 2027년 연준 두 번 인상 확률이 약 1/3으로, 시장이 금리 경로에 대해 방향 합의을 못 하고 있음.",
+      "insight": "금리 경로 불확실성 → 채권·주식 간 자산 배분 전략 혼란 → 변동성 확대 국면에서 현금력 확보 기관 상대 유리 환경 지속.",
       "sources": [
-        "연합뉴스 경제"
+        "CNBC Finance"
       ]
     }
   ],
@@ -213,9 +198,9 @@
     {
       "index": 1,
       "source": "연합뉴스 경제",
-      "title": "맥쿼리인프라, 잠실 스포츠·MICE 사업에 8천억원 투자 약정",
-      "summary": "맥쿼리한국인프라투융자회사가 잠실 스포츠·MICE 복합공간 사업에 약 8천억원을 투자하며, 교통·도시가스 외 사회인프라 첫 투자 사례로 2032년부터 40년간 운영할 예정",
-      "sentiment": "bullish",
+      "title": "[반려동물] 온천부터 미식·독채 별장까지…새해 '펫캉스' 차별화 경쟁",
+      "summary": "숙박업계 새해를 겨냥해 반려동물 동반 여행(펫캉스) 수요를 겨냥한 온천·바비큐·미식 등 체험 프로그램과 고급 별장 반려동물 전용 시설 도입 등 서비스 차별화 경쟁을 강화하고 있음.",
+      "sentiment": "neutral",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
@@ -223,9 +208,9 @@
     {
       "index": 2,
       "source": "CNBC Economy",
-      "title": "코시피 부흥에서 K-POP AI까지: 기술이 재편한 202년 한국",
-      "summary": "202년 한국에서 생성형 AI가 방송·선거 보도 등 다방면에 확산되며 코시피 부흥과 함께 기술 기반 산업 재편이 가속화되고 있음",
-      "sentiment": "bullish",
+      "title": "코스피 붐에서 K-POP AI까지: 기술이 재편한 2026년 한국",
+      "summary": "한국이 2026년에 직면한 주요 사건을 기술 관점에서 조망하며, 코스피 랠리·K-POP·AI 등 기술 변화가 한국 사회와 경제를 어떻게 재편했는지 분석.",
+      "sentiment": "neutral",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
@@ -233,9 +218,9 @@
     {
       "index": 3,
       "source": "Oilprice.com",
-      "title": "미국 원유 재고, 연말 대폭 증가",
-      "summary": "미 원유 재고가 주중 5백만 배럴 증가한 4억 2천8백만 배럴로 집계되며 5년 평균 대비 1% 상회, 수요 둔화 신호로 유가 하단 압력 강화",
-      "sentiment": "bearish",
+      "title": "중국 디젤 수출, 1월 40% 급증 전망",
+      "summary": "중국이 1월에 디젤 수출을 전월 대비 최소 40% 확대할 전망이며, 수출 마진 강세와 국내 재고 축적이 배경이라고 트레이더·분석가들이 Reuters에 밝힘.",
+      "sentiment": "bullish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
@@ -243,8 +228,8 @@
     {
       "index": 4,
       "source": "연합뉴스 경제",
-      "title": "초광역특구 사회적 대화 결국 해 넘겨…주 52시간 특례 평행선",
-      "summary": "초광역특구 내 노동규제 특례를 둘러싼 노사정 대화가 불발되며 주 52시간 완화 등 논의가 내년으로 연기, 제18차 실무협의체는 1월 5일 개최 예정",
+      "title": "[코인프리즘] 코인베이스 유출 USDC, 불과 1시간 만에 96% 전환",
+      "summary": "미국 가상자산 거래소 코인베이스에서 유출된 USDC의 96%가 ETH·DAI 교환을 통해 1시간 만에 전환되며 발행사 동결 조치가 사실상 무력화; 람다256은 1시간 내 동결 요청 체계 마련이 시급하다고 지적.",
       "sentiment": "bearish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
@@ -253,8 +238,8 @@
     {
       "index": 5,
       "source": "CNBC Economy",
-      "title": "연준 선호 지표로 본 코어 인플레이션, 3년 최고 가속",
-      "summary": "코어 PCE 물가가 1월 3.8%로 경제학 예상치 3.7%를 상회하며 3년 최고 기록, 연준이 새해에도 금리 인상 압박을 받는 상황",
+      "title": "연준 선호 지표로 본 핵심 물가, 3년 최고 수준으로 재가속",
+      "summary": "연준이 선호하는 PCE 가격 지수가 계절조정 연간 기준 3.8%로 예상치 3.7%를 상회하며 수년래 최고 인플레를 기록; 연준의 추가 인상 압력이 강화되는 양상.",
       "sentiment": "bearish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
@@ -263,8 +248,8 @@
     {
       "index": 6,
       "source": "Oilprice.com",
-      "title": "나이지리아, 내년 200만 배럴 목표하며 원유 생산 확대",
-      "summary": "나이지리아 원유·콘덴세이트 생산이 전년비 1% 증가해 연일 평균 166만 배럴 기록, 내년 200만 배럴 달성을 목표로 생산 확대 추진",
+      "title": "중국, WAICO로 글로벌 AI 패권 경쟁 가속화",
+      "summary": "중국이 주도하는 세계인공지능협력기구(WAICO)가 12월 19일 상하이에서 첫 전체회의를 개최; 38개국 300명 이상 참석하며 중국이 글로벌 AI 리더십을 추구하는 기구 가동.",
       "sentiment": "neutral",
       "primary_axis": "sector_theme",
       "horizon": "swing",
@@ -273,8 +258,8 @@
     {
       "index": 7,
       "source": "연합뉴스 마켓+",
-      "title": "뉴욕증시, FOMC 의사록 대기하며 상승 출발",
-      "summary": "뉴욕증시 3대 지수가 12월 FOMC 의사록 공개를 앞두고 상승 출발, 알파벳 제미나이 해킹에 사이버보안주 강세, 시장이 1월 금리 25bp 인상 확률 85% 반영",
+      "title": "구글 이어 앤트로픽에도 해킹 시도…침입은 실패",
+      "summary": "구글 제미나이 AI 모델 코드 일부가 탈취된 가운데 경쟁사 앤트로픽도 유사한 침입 시도를 받았으나 탐지·차단 성공; 사이버보안 관련 ETF는 사상 최고가를 경신하며 보안주 강세 두드러짐.",
       "sentiment": "mixed",
       "primary_axis": "sector_theme",
       "horizon": "swing",
@@ -283,8 +268,8 @@
     {
       "index": 8,
       "source": "CNBC Finance",
-      "title": "202년 예측시장의 결정적 해 — 2027년에는 무엇이 기다리고 있나",
-      "summary": "예측시장이 202년 FIFA 월드컵·중간선거 등 확대되며 영향력 증가, 첫 내부자거래 형사 기소 사례 발생 및 업계 규제 이슈 부각",
+      "title": "예측시장 트레이더들, 2027년 금리 전망 놓고 갈음",
+      "summary": "Kalshi 플랫폼에서 2027년 연준이 두 번(각 25bp) 인상할 확률이 약 1/3으로, 시장 참여자들이 다음해 금리 경로에 대해 방향 합의를 못 하고 있음.",
       "sentiment": "neutral",
       "primary_axis": "sector_theme",
       "horizon": "swing",
@@ -293,8 +278,8 @@
     {
       "index": 9,
       "source": "RBN Energy",
-      "title": "'또 다른 것이 오고 있다' — RBN 블로그 202년 TOP 10",
-      "summary": "202년 에너지 시장은 베네수엘라 사태부터 중간선거 민주당 대승까지 연쇄적 충격이 이어졌으며, 그 사이 실질적 진전도 있었음을回顾하는 연간 결산",
+      "title": "'또 다른 이슈가 오고 있다' – RBN 블로그 2026년 톱 10",
+      "summary": "2026년 에너지 시장이 베네수엘라 사태부터 민주당 중간선거 대승까지 연쇄적 충격에도 실질적 진전이 있었음을 조망하며, 주요 블로그 10편을 리뷰.",
       "sentiment": "neutral",
       "primary_axis": "sector_theme",
       "horizon": "swing",
@@ -302,9 +287,9 @@
     },
     {
       "index": 10,
-      "source": "한국경제 증권",
-      "title": "월가 기술적 분석 전문가들 \"내년 증시 안심하긴 이르다\"",
-      "summary": "월가 기술적 분석 전문가들이 내년 증시에 대해 안심이 이르다는 경계론을 제기하며 시장 전망에 대한 유보적 시각 제시",
+      "source": "연합뉴스 마켓+",
+      "title": "뉴욕증시 사흘 연속 하락…다우 1%↓, 5만선 밑으로",
+      "summary": "뉴욕증시가 사흘 연속 하락 마감; 다우는 0.98% 내려 5만선 아래로掉了하고 나스닥도 0.83% 하락; FOMC 매파 해석과 AI 불확실성이 투자심리를 압박.",
       "sentiment": "bearish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
@@ -312,40 +297,35 @@
     }
   ],
   "flows": {
-    "sentiment": "mixed",
-    "market_supply": "뉴욕증시는 FOMC 의사록 대기 중 상승 출발하며 Risk-On 심리 유지, 국내는 맥쿼리인프라 사회인프라 투자 확충으로 기관 자금 유입 경로 다변화, 사이버보안 테마 단기 순환매 발생",
-    "foreign": "외국인 직접 매매 데이터는 미 제공되나, 코어 물가 가속 시 미 국장 외국인 위험자산 배향 약화가 관측되며 한국 시장 역시 금리 상승과 동반 흐름이 예상됨",
-    "institution": "맥쿼리인프라의 잠실 사업 8천억 투자 약정은 장기 인프라 자금 배치를 통한 기관 포트폴리오 다변화 사례, 예측시장 확대는 개인·기관 간 리스크 헤지 수단 진화 신호",
-    "supply_takeaway": "금리 상승 국면에서 위험자산 수급이 제한될 수 있으나 사이버보안·인프라 등 개별 테마는 이벤트 구동형 자금이 유입되는 양극화 패턴"
+    "sentiment": "bearish",
+    "market_supply": "뉴욕증시 3일 연속 하락·다우 5만선 이탈로 위험자산 전반 매물 부담 가중; 사이버보안 ETF 사상 최고가 도달은 방어적 로테이션 신호.",
+    "foreign": "기사에서 직접적인 외국인 매매 데이터는 미확인이나, 달러 강세·금리 상승 전망이 신흥국 자금 유출 압력 요인으로 작용할 가능성.",
+    "institution": "FOMC 매파 해석과 AI 불확실성 Underly에 기관 매도 우위 지속; 보안 섹터로의 포트폴리오 재편 뚜렷.",
+    "supply_takeaway": "물가 재가속 → 금리 상승 → 위험자산 수급 위축 구도가 확인되며, 지수 하단 지지력 약화 속 방어주·보안 섹터 쏠림 심화."
   },
   "policy_and_rates": {
     "sentiment": "bearish",
-    "rates_and_fx": "코어 PCE 3.8%로 가속, 연준 1월 FOMC에서 25bp 인상 확률 85% 반영 → 미 국장 금리 상단 압력 지속, 한국 기준금리·환율도 동반 압박 요인",
-    "policy_and_industry": "초광역특구 노동규제 특례 노사정 대화 불발로 규제 완화 모멘텀 지연, 예측시장 내 insider trading 형사 기소 사례는 금융 규제가 강화되는 방향"
+    "rates_and_fx": "PCE 물가 3.8%로 재가속, 연준 추가 인상 기대 강화; Kalshi 기준 2027년 두 번 인상 확률 약 1/3으로 불확실성 잔존.",
+    "policy_and_industry": "중국 WAICO 출범(38개국 참여) 및 구글·앤트로픽 AI 해킹 사건이 맞물리며, 글로벌 AI 규제·공급망 정책 경쟁 격화."
   },
   "earnings_momentum": {
     "sentiment": "mixed",
-    "highlights": "맥쿼리인프라 잠실 MICE 사업 40년 운영 계약으로 장기 현금흐름 가시성 확보, 나이지리아 원유 생산 증가 및 미 재고 확대는 에너지 실적 모멘텀 제한, 한국 AI·기술 변혁은 반도체·콘텐츠 업종 구조적 성장 지원"
+    "highlights": "중국 디젤 수출 1월 40% 급증 전망으로 정제마진 강세 지속; 사이버보안 기업은 AI 해킹 위협 확대 수혜로 실적 모멘텀 가속. 고금리 장기화에 따른 소비재·부동산 마진 압박은 잔존."
   },
   "checkpoints": [
     {
-      "text": "1월 FOMC 의사록 공개 일정 — 연준 인상 신호 강도 확인",
+      "text": "1월 FOMC 의사록 공개 시점 및 연준 위원 금리 발언 확인",
       "axis": "policy_rates",
       "horizon": "swing"
     },
     {
-      "text": "미 원유 재고 주간 변동 추이 — 5백만 배럴 증가 지속 여부 모니터링",
-      "axis": "supply_flow",
-      "horizon": "intraday"
-    },
-    {
-      "text": "초광역특구 제18차 실무협의체(2027년 1월 5일) 결과 — 규제 완화 재논의 여부",
-      "axis": "policy_rates",
-      "horizon": "structural"
-    },
-    {
-      "text": "사이버보안 테마 지속성 — 알파벳 제미나이 해킹 후속 조사 및 추가 피해 사례 확인",
+      "text": "사이버보안 ETF 자금 유입 지속 여부와 AI 개발사 신뢰 회복 여부 동시 점검",
       "axis": "sector_theme",
+      "horizon": "swing"
+    },
+    {
+      "text": "중국 1월 디젤 수출 실제 실적 및 국제 유가 반응 확인",
+      "axis": "supply_flow",
       "horizon": "intraday"
     }
   ],
