@@ -267283,3 +267283,32 @@ Workflow completed with status: completed
 {'ok': True, 'result': {'message_id': 65308, 'from': {'id': 8490037832, 'is_bot': True, 'first_name': '🚀', 'username': 'Coin_vn1_bot'}, 'chat': {'id': -1003016231971, 'title': '코인그룹', 'type': 'supergroup'}, 'date': 1798696980, 'text': '3VqSS:  0H/s (268401)'}}
 [SITE] wrote index.html (16 images, 4 summaries)
 ```
+
+## 30m @ 2026-12-31 15:32:37 KST — FAILED (run #9295)
+```
+[INIT] Workflow initialized with 5 targets
+[SELECT] Processing target 1/5: tradingview-es-futures
+[CAPTURE] Success: tradingview-es-futures - 1 image(s)
+[DECIDE] Success, moving to next target
+[SELECT] Processing target 2/5: yahoo-finance-markets
+[CAPTURE] Success: yahoo-finance-markets - 1 image(s)
+[DECIDE] Success, moving to next target
+[SELECT] Processing target 3/5: cboe-vix
+[CAPTURE] Success: cboe-vix - 2 image(s)
+[DECIDE] Success, moving to next target
+[SELECT] Processing target 4/5: vixcentral-term
+[CAPTURE] Success: vixcentral-term - 1 image(s)
+[DECIDE] Success, moving to next target
+[SELECT] Processing target 5/5: tradingview-ng-futures
+[CAPTURE] Success: tradingview-ng-futures - 1 image(s)
+[DECIDE] Success, moving to next target
+[SELECT] All 5 targets processed
+[FINALIZE] Workflow complete: 5/5 successful captures
+[MAIN] Critical error: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))
+{'ok': True, 'result': {'message_id': 285315, 'from': {'id': 6615365735, 'is_bot': True, 'first_name': '__GET', 'username': 'Noti_log1_bot'}, 'chat': {'id': -1002401729022, 'title': '노티그룹', 'type': 'supergroup'}, 'date': 1798698746, 'text': "❌ WORKFLOW FAILED: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"}}
+[SITE] wrote index.html (16 images, 4 summaries)
+{'ok': True, 'result': {'message_id': 65309, 'from': {'id': 8490037832, 'is_bot': True, 'first_name': '🚀', 'username': 'Coin_vn1_bot'}, 'chat': {'id': -1003016231971, 'title': '코인그룹', 'type': 'supergroup'}, 'date': 1798698747, 'text': 'Bitcoin: $51,133.25'}}
+{'ok': True, 'result': {'message_id': 65310, 'from': {'id': 8490037832, 'is_bot': True, 'first_name': '🚀', 'username': 'Coin_vn1_bot'}, 'chat': {'id': -1003016231971, 'title': '코인그룹', 'type': 'supergroup'}, 'date': 1798698748, 'text': 'Ethereum: $1,647.83'}}
+{'ok': True, 'result': {'message_id': 65311, 'from': {'id': 8490037832, 'is_bot': True, 'first_name': '🚀', 'username': 'Coin_vn1_bot'}, 'chat': {'id': -1003016231971, 'title': '코인그룹', 'type': 'supergroup'}, 'date': 1798698749, 'text': '3VqSS:  0H/s (268401)'}}
+[SITE] wrote index.html (16 images, 4 summaries)
+```
