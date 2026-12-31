@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-31 19:01",
-  "market_sentiment": "mixed",
-  "sentiment_reason": "국제유가가 이란 군사공격 재개 보도에 힘입어 급등하며 에너지 안보 리스크가 부각되고, 중국 제조업이 위축권 유지로 글로벌 성장 둔화 시그널을 보내는 가운데 환율 하락·외환당국 대규모 순매수 등 국내 수급 요인이 상충하는 Mixed 레짐.",
-  "market_headline": "이란 긴장 재점화로 유가 급등, 중국 Manufacturing 위축 지속, 외환당국 180억달러 순매수로 원화 방어—anxiety와 hedge 공존 국면",
-  "one_line_summary": "지정학발 에너지 서프라이즈(브렌트 $89)와 중국 경기 둔화가 동시 진행 중이며, 한국 시장은 AI·로봇 테마 수급과 외환당국 개입이 유가 상승분 상쇄 여부를 결정하는 분수령 국면.",
+  "generated_at": "2027-01-01 01:01",
+  "market_sentiment": "neutral",
+  "sentiment_reason": "",
+  "market_headline": "[신년사] 송미령 농식품부 장관 \"농정 대전환 성과 체감하는 한 해로\"",
+  "one_line_summary": "총 12건의 경제 뉴스/첨부자료를 수집해 정리했습니다.",
   "default_view": "executive",
   "available_views": [
     "executive",
@@ -14,300 +14,44 @@
   "views": {
     "executive": {
       "title": "종합 브리핑",
-      "lead": "이란 군사행동 보도→브렌트 $89·WTI $80 급등→정유마진 확대·에너지 섹터 강세 vs 중국 PMI 49.5 위축→원자재 수요 둔화 우려, 두 축이 상충하는 가운데 AI·로봇 테마가 국내 수급의 자석 역할 지속",
+      "lead": "",
       "focus_axis": "all"
     },
     "flow_radar": {
       "title": "수급·외국인/기관 뷰",
-      "lead": "외환당국 3분기 180억달러 순매수로 원화 압박 완화→해외자금 유입 조건 충족, 연초 성과급·퇴직연금 납입 집중 시 기관 신규 자금 집행이 전력기기·조선 등 '2등 업종' 로테이션 가속",
+      "lead": "",
       "focus_axis": "supply_flow"
     },
     "policy_rate": {
       "title": "정책·금리·거시 뷰",
-      "lead": "휘발유 최고가격제 해제(국제유가 안정 전제)→1월 유가 급등 시 가격调控 재개 가능성 잔존, 이란 긴장 장기화 시 물가 상승 경로 reopen되며 한은 금리인하 사이클 지연 리스크",
+      "lead": "",
       "focus_axis": "policy_rates"
     },
     "earnings_watch": {
       "title": "실적·업황 모멘텀 뷰",
-      "lead": "유가 $80대→정제마진 확대로 정유회사 단기 실적 서프라이즈 가능하나, 중국 3개월 연속 위축 시 철강·석유화학 수요 마진 압박; 로봇·피지컬AI 부품주는 Capex 사이클 초기 단계로 밸류에이션 프리미엄 지속",
+      "lead": "",
       "focus_axis": "earnings"
     }
   },
-  "top_themes": [
-    {
-      "id": "theme_1",
-      "title": "이란 긴장 재점화·유가 급등",
-      "sentiment": "bullish",
-      "axes": {
-        "primary_axis": "supply_flow",
-        "secondary_axes": [
-          "sector_theme"
-        ],
-        "horizon": "swing",
-        "actors": [
-          "policy_maker"
-        ],
-        "markets": [
-          "WTI",
-          "Brent",
-          "KOSPI"
-        ],
-        "sectors": [
-          "정유",
-          "에너지",
-          "방산"
-        ],
-        "tickers": []
-      },
-      "fact": "트럼프 대통령이 이란 대규모 군사공격 재개를 검토한다는 보도로 브렌트 $89.02(+5.6%), WTI $80.43(+5.7%) 급등",
-      "insight": "호주·중동 원유 공급 차단 리스크가 현실화되면 정제마진 확대→정유株 단기 랠리, 에너지 인플레 재발 시 물가 경로 reopen되며 금리 downward 사이클 지연",
-      "sources": []
-    },
-    {
-      "id": "theme_2",
-      "title": "중국 제조업 3개월 연속 위축",
-      "sentiment": "bearish",
-      "axes": {
-        "primary_axis": "earnings",
-        "secondary_axes": [
-          "supply_flow"
-        ],
-        "horizon": "structural",
-        "actors": [
-          "corporate"
-        ],
-        "markets": [
-          "China A-shares",
-          "KOSPI"
-        ],
-        "sectors": [
-          "철강",
-          "석유화학",
-          "반도체"
-        ],
-        "tickers": []
-      },
-      "fact": "중국 12월 공식 제조업 PMI 49.5로 3개월 연속 위축권 유지, 예상치 부합하며 회복 지연 확인",
-      "insight": "中 원자재 수요 둔화→철강·석유화학 마진 압박 지속, 다만 반도체는 AI 사이클이 domestic demand 부족을 상쇄하는 분기",
-      "sources": []
-    },
-    {
-      "id": "theme_3",
-      "title": "AI·로봇 테마 수급 주도",
-      "sentiment": "bullish",
-      "axes": {
-        "primary_axis": "sector_theme",
-        "secondary_axes": [
-          "earnings"
-        ],
-        "horizon": "swing",
-        "actors": [
-          "institution",
-          "retail"
-        ],
-        "markets": [
-          "KOSPI"
-        ],
-        "sectors": [
-          "로봇",
-          "AI",
-          "액추에이터",
-          "센서"
-        ],
-        "tickers": []
-      },
-      "fact": "한경 펀드매니저·CIO 106명 설문에서 로봇·피지컬 AI가 최선호, 부품주(액추에이터·센서) 관심 집중; 61%는 한국보다 미국 증시가 더 상승 전망",
-      "insight": "기관 신규 자금이 연초 성과급·퇴직연금 납입과 맞물려 AI 밸류체인 선별 장세 진입, '2등 업종' 전력기기·조선 로테이션 가능성도 부각",
-      "sources": []
-    },
-    {
-      "id": "theme_4",
-      "title": "외환당국 대규모 순매수·원화 방어",
-      "sentiment": "neutral",
-      "axes": {
-        "primary_axis": "policy_rates",
-        "secondary_axes": [
-          "supply_flow"
-        ],
-        "horizon": "swing",
-        "actors": [
-          "policy_maker",
-          "foreign"
-        ],
-        "markets": [
-          "KOSPI",
-          "FX"
-        ],
-        "sectors": [],
-        "tickers": []
-      },
-      "fact": "외환당국이 3분기 180억달러 순매수로 환율 하락 대응, 2019년 이후 공개된 최대 규모이며 3분기 만에 순매수 전환",
-      "insight": "원화 안정→해외자금 유입 여건 개선, 외국인 수급 복원 시 코스피 밸류에이션 재평가 트리거",
-      "sources": []
-    },
-    {
-      "id": "theme_5",
-      "title": "휘발유 최고가격제 해제",
-      "sentiment": "neutral",
-      "axes": {
-        "primary_axis": "policy_rates",
-        "secondary_axes": [],
-        "horizon": "intraday",
-        "actors": [
-          "policy_maker"
-        ],
-        "markets": [],
-        "sectors": [
-          "정유",
-          "유통"
-        ],
-        "tickers": []
-      },
-      "fact": "국제유가 안정을 근거로 휘발유 최고가격제가 1월 1일부로 해제, 경유·등유는 최고가 동결 유지",
-      "insight": "정유사 가격 규제 완화→마진 자율성 확대, 단 이란 사태 유가 급등 시调控 재개 가능성으로 지속성은 제한",
-      "sources": []
-    }
-  ],
-  "articles": [
-    {
-      "index": 1,
-      "source": "연합뉴스 경제",
-      "title": "휘발유 최고가격제 1월 1일부로 해제…가격 더 내려갈 듯(종합)",
-      "summary": "정부가 국제유가 안정을 고려해 휘발유 최고가격제를 내년 1월 1일부터 해제, 경유·등유는 최고가 동결 유지. 10개월 만에 질서 있는 해제.",
-      "sentiment": "neutral",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 2,
-      "source": "CNBC Economy",
-      "title": "중국 제조업 활동, 3개월 연속 위축",
-      "summary": "중국 12월 공식 Manufacturing PMI가 49.5로 예상치에 부합하며 3개월 연속 위축권 유지, 세계 2위 경제의 회복 지연 확인.",
-      "sentiment": "bearish",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 3,
-      "source": "Oilprice.com",
-      "title": "미국 리그 카운트, 2022년 이후 첫 연간 증가",
-      "summary": "베커 휴즈 자료 기준 미국 오일·가스 리그 카운트가 전년 대비 68개(약 12%) 증가한 614개로, 3년 연속 감소 추세를 끝내며 연간 순증 기록.",
-      "sentiment": "neutral",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 4,
-      "source": "연합뉴스 경제",
-      "title": "환율 하락에 외환당국 3분기 180억달러 순매수…역대 최대",
-      "summary": "외환당국이 3분기 환율 하락 대응으로 180억달러를 순매수, 2019년 이후 공개된 조치 중 최대 규모이며 3분기 만에 순매수로 전환.",
-      "sentiment": "neutral",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 5,
-      "source": "CNBC Economy",
-      "title": "코스피 붐에서 K-팝 AI까지: 기술이 재형성한 2026년 한국",
-      "summary": "2026년 한국에서 생성형 AI가 선거 결과 방송·K-팝 등 문화 산업을 재편하며, 코스피 강세와 함께 기술 기반 경제 구조 변화가 확산되고 있음을 조명.",
-      "sentiment": "bullish",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 6,
-      "source": "Oilprice.com",
-      "title": "트럼프 이란 공격 재검토에 유가 5.7% 급등",
-      "summary": "2026년 마지막 거래일, 트럼프 대통령이 이란 대규모 군사공격 재개를 검토한다는 보도로 브렌트 $89.02(+5.6%), WTI $80.43(+5.7%) 급등.",
-      "sentiment": "bullish",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 7,
-      "source": "한국경제 증권",
-      "title": "붉은 양의 해 '양봉'에 올라타세요",
-      "summary": "한경 펀드매니저·CIO 106명 설문에서 로봇·Physical AI가 최선호주로 꼽혔으며, 액추에이터·센서 등 부품주 관심 집중; 61%는 한국보다 미국 증시가 더 상승 전망.",
-      "sentiment": "bullish",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 8,
-      "source": "CNBC Finance",
-      "title": "이 작은 아시아 국가, 항공택시 관광 첫 허용 예정",
-      "summary": "스리랑카가 중국 이항(Ehang)에 항공운항증명부(AOC) 발급, 중국 외부 최초로 자율 항공택시 관광 허용 준비.",
-      "sentiment": "bullish",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 9,
-      "source": "RBN Energy",
-      "title": "RBN 에너지 전망 10대—2026년 스코카드",
-      "summary": "2026년 유가 $60 미만·과공급 예상이 무너졌으며, 베네수엘라·이란 사태와 호르무즈 해협 봉쇄, 러시아 정제시설 화재로 디젤 가격 급등하는 공급 충격의 해를 요약.",
-      "sentiment": "mixed",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    },
-    {
-      "index": 10,
-      "source": "한국경제 증권",
-      "title": "1월 수익률 '2등 업종'에 주목 [한경 프리미엄9 TODAY]",
-      "summary": "최근 20년 데이터 기준 1월 상승률 2위 업종의同年 2분기 평균 수익률이 1위의 약 2.5배(약 20%), 전력기기·조선·반도체가 대표 사례; 연초 성과급·퇴직연금 납입으로 수급 환경 변화.",
-      "sentiment": "bullish",
-      "primary_axis": "sector_theme",
-      "horizon": "swing",
-      "actors": []
-    }
-  ],
+  "top_themes": [],
+  "articles": [],
   "flows": {
     "sentiment": "neutral",
-    "market_supply": "연초 성과급·퇴직연금 납입 집중으로 기관 신규 자금 집행 시작, 전력기기·조선 등 '2등 업종' 로테이션 가능성 부각; AI 밸류체인 쏠림 지속 vs 로봇 부품주 확산 병행",
-    "foreign": "외환당국 180억달러 순매수로 원화 하락 방어→해외자금 유입 여건 개선, 외국인 코스피 복원 시 반도체·에너지 수급 동반 지원 가능",
-    "institution": "펀드매니저 설문상 로봇·Physical AI 최선호, 미국 증시 우세 전망(61%)으로 국내 vs 해외 배분 고민 지속; 기관 신규 자금 1월 집중 패턴 확인",
-    "supply_takeaway": "외환 안정 + 연초 기관 자금 유입이 맞물리면 지수 상단 제한은 낮으나, 중국 위축·이란 긴장이 외국인 risk appetite를 제약하는 양면 구조"
+    "market_supply": "",
+    "foreign": "",
+    "institution": "",
+    "supply_takeaway": ""
   },
   "policy_and_rates": {
-    "sentiment": "mixed",
-    "rates_and_fx": "외환당국 대규모 순매수로 원화 하락세 진정 시도; 이란발 유가 급등 시进口물가 상승→한은 금인하 경로 지연 리스크, 휘발유 최고가격제 해제 후 1월 가격 자율성 확대",
-    "policy_and_industry": "정부, 국제유가 안정 전제로 휘발유 최고가격제 해제(경유·등유 유지); 이란 긴장 장기화 시 에너지 안보 정책 재부각 가능성"
+    "sentiment": "neutral",
+    "rates_and_fx": "",
+    "policy_and_industry": ""
   },
   "earnings_momentum": {
-    "sentiment": "mixed",
-    "highlights": "유가 $80대→정유회사 정제마진 확대 기대, 미국 리그 카운트 전년比 +68(12% 증가)로 shale 공급.expand 확인; 중국 3개월 연속 위축은 철강·석유화학 수요 마진 압박 지속; 로봇·AI 부품주는 Capex 초기 단계 밸류에이션 프리미엄 유지"
+    "sentiment": "neutral",
+    "highlights": ""
   },
-  "checkpoints": [
-    {
-      "text": "이란 군사행동 실제 집행 여부 및 호르무즈 해협 상황 모니터링",
-      "axis": "supply_flow",
-      "horizon": "swing"
-    },
-    {
-      "text": "중국 1월 제조업 PMI 가이던스·정확도 확인(위축 심화 vs 바닥 탐색)",
-      "axis": "earnings",
-      "horizon": "structural"
-    },
-    {
-      "text": "연초 성과급·퇴직연금 납입 규모와 기관 신규 자금 집행 시점",
-      "axis": "supply_flow",
-      "horizon": "intraday"
-    },
-    {
-      "text": "외환당국 추가 개입 여부와 원달러 환율 방향 전환 여부",
-      "axis": "policy_rates",
-      "horizon": "swing"
-    }
-  ],
+  "checkpoints": [],
   "snapshot_url": "https://junghh21.github.io/SNAPSHOT/",
   "attachment_count": 0,
   "llm_usage": [
@@ -318,8 +62,8 @@
     },
     {
       "purpose": "본 요약·다중 관점",
-      "model": "Qwen4-35B-A3B",
-      "via": "runner"
+      "model": "LLM 없음(RSS 폴백)",
+      "via": "none"
     }
   ]
 }
