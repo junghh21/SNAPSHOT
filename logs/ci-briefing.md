@@ -2257,3 +2257,25 @@ requests.exceptions.ConnectionError: ('Connection aborted.', ConnectionResetErro
 ✓ 스냅샷 Briefing(4종) 반영 완료: site/index.html
 ✓ Telegram 첨부파일 전송 완료: market_briefing.html
 ```
+
+## briefing @ 2026-12-31 19:28:29 KST — ok (run #94)
+```
+/usr/local/lib/python3.11/site-packages/urllib3/contrib/socks.py:50: DependencyWarning: SOCKS support in urllib3 requires the installation of optional dependencies: specifically, PySocks.  For more information, see https://urllib3.readthedocs.io/en/latest/advanced-usage.html#socks-proxies
+  warnings.warn(
+[2026-12-31 19:01] ⏳ 1단계: 국내 주식시장 RSS + 첨부파일 수집 시작...
+[RSS 수집 실패] Nasdaq Stocks: The read operation timed out
+[RSS 수집 실패] Oil & Gas Journal: HTTP Error 400: Bad Request
+[RSS 수집 실패] EIN Oil & Gas: HTTP Error 403: Forbidden
+[RSS 수집 실패] LNG Industry: HTTP Error 404: Not Found
+✓ RSS 후보 기사 수집 완료: 총 50개
+✓ 선행 필터 완료: 통과 12개 / 제외 38개
+    ⏳ 러너 폴백 서버 준비 대기
+    ⚠️ 러너 폴백 응답이 형식에 맞지 않아 재시도 (1, len=9405): '{\n  "generated_at": "2026-12-31 19:01",\n  "market_sentiment": "mixed",\n  "sentiment_reason": "국제유가가 이란 군사공격 재개 보도에 힘입어 급 ... 위 업종의 연간 평균수익률이 1위의 약 2.5배, 전력기기·조선·반도체가 대표 사례. 연초 기관 자금 집행 집중 시기에 이 패턴 주시 권고.",'
+    ⚠️ 러너 폴백 응답이 형식에 맞지 않아 재시도 (2, len=9262): '{\n  "generated_at": "2026-12-31 19:01",\n  "market_sentiment": "mixed",\n  "sentiment_reason": "국제유가가 이란 군사공격 재개 보도로 급등하며  ... iment": "mixed",\n      "primary_axis": "supply_flow"\n    },\n    {\n      "index":'
+✓ JSON 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/briefing/market_briefing.json
+✓ HTML 저장 완료: /__w/SNAPSHOT/SNAPSHOT/site/briefing/market_briefing.html
+✓ 스냅샷 상단 뉴스 요약 반영 완료: site/index.html
+✓ TE 4종 요약 완료 (4건, Qwen4-35B-A3B)
+✓ 스냅샷 Briefing(4종) 반영 완료: site/index.html
+✓ Telegram 첨부파일 전송 완료: market_briefing.html
+```
