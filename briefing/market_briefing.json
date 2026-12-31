@@ -1,9 +1,9 @@
 {
-  "generated_at": "2026-12-31 07:01",
-  "market_sentiment": "bearish",
-  "sentiment_reason": "미 연준 선호 물가指标的 PCE가 3.8%로 3년 최고치를 경신하며 추가 인상 기대를 부각, FOMC 매파 해석과 AI 보안 불확실성이 겹치며 뉴욕증시가 사흘 연속 하락하고 다우지수가 5만선 아래로 밀린 Risk-Off 레짐.",
-  "market_headline": "PCE 물가 3년 최고·FOMC 매파·AI 해킹 리스크 삼중 악재에 미 증시 3일째 하락, 다우 5만선 이탈",
-  "one_line_summary": "인플레 재가속(PCE 3.8%) → 연준 추가 인상 기대 확산 → 장기금리 상승·위험자산 밸류에이션 압박 → AI 보안 위협까지 겹치며 기술주·성장주 동반 부진이 이어지는 구조.",
+  "generated_at": "2026-12-31 13:01",
+  "market_sentiment": "mixed",
+  "sentiment_reason": "트럼프의 중국차 판매금지·정제구리 관세 서명으로 미중 무역장벽 강화, 중국 제조업 PMI 49.5로 3개월 연속 위축 지속이 위험요인이나, 코스피 강세와 AI 기술 확산(코리아 AI)은 국내 성장기대 유지",
+  "market_headline": "미중 규제 충돌 격화 속 중국 실물위축·오일 공급다변화가 교차하며 에너지·자동차 섹터 차별화 심화",
+  "one_line_summary": "트럼프의 중국차 금지법 서명과 정제구리 관세 부과는 자동차·铜 관련 공급망 재편을 촉발하고, 이라크 오일필드 개발·중국 디젤수출 확대는 에너지 수급 지형을 바꾸며 AI 기술이 한국 시장 전반의 성장기대를 지지하는 구조",
   "default_view": "executive",
   "available_views": [
     "executive",
@@ -14,29 +14,29 @@
   "views": {
     "executive": {
       "title": "종합 브리핑",
-      "lead": "PCE 물가 3.8%로 재가속 → 연준 추가 인상 베팅(2027년 두 번 인상 확률 약 1/3) → 다우 5만선 이탈·나스닥 하락 등 위험자산 수급 위축 → 사이버보안 ETF는 사상 최고가로 방어적 로테이션 뚜렷.",
+      "lead": "미중 무역장벽 강화(중국차 금지·구리관세) → 자동차 공급망 재편·銅 수급 왜곡 → 에너지 오일 다변화(이라크·OPEC+)와 중국 디젤수출 확대 → AI 기술 확산이 코스피 성장기대를 지지하는 3축 구조",
       "focus_axis": "all"
     },
     "flow_radar": {
       "title": "수급·외국인/기관 뷰",
-      "lead": "뉴욕증시 3일 연속 하락에다 다우 5만선 이탈로 위험자산 자금 유출이 가속되며, 사이버보안 ETF 사상 최고가 도달 등 보안 섹터로의 방어적 로테이션이 진행 중.",
+      "lead": "중국차 금지로 국내 자동차 수출주에 단기 충격, 정제구리 관세는 銅 생산국 수혜·소비자 비용전가 우려, AI 테마(코리아 AI) 자금유입 지속으로 코스피 상방 지지",
       "focus_axis": "supply_flow"
     },
     "policy_rate": {
       "title": "정책·금리·거시 뷰",
-      "lead": "PCE 물가 3.8% 예상치 상회 → 연준 추가 인상 기대 강화 → Kalshi 기준 2027년 두 번 인상 확률 약 1/3으로 불확실성 잔존 → 금리 상승 경로가 성장주 멀티플 압박과 에너지 수급 양쪽에 동시 작용.",
+      "lead": "트럼프 중국차 금지법(최소 2042년까지)·정제구리 관세 15%는 미중 공급망 분리 가속, 인권위 자본시장법 개정 권고는 ESG 공시 확대 → 국내 상장기업 컴플라이언스 비용 증가 가능",
       "focus_axis": "policy_rates"
     },
     "earnings_watch": {
       "title": "실적·업황 모멘텀 뷰",
-      "lead": "중국 디젤 수출 1월 40% 급증 전망으로 정제마진 강세 지속, 사이버보안 기업은 AI 해킹 위협 확대 수혜로 실적 모멘텀 가속; 반면 고금리 장기화에 따른 소비재·부동산 섹터 마진 압박 심화.",
+      "lead": "요기요 AI 에이전트 연동은 플랫폼 매출다변화, 이라크 오일필드 개발 계약은 미국 메이저 수주 모멘텀, 중국 디젤수출 40% 확대는 정제마진 관련주에 우호적이나 중국차 금지로 완성차 실적 전망 하락",
       "focus_axis": "earnings"
     }
   },
   "top_themes": [
     {
       "id": "theme_1",
-      "title": "PCE 물가 재가속·연준 추가 인상 기대",
+      "title": "트럼프, 중국산 자동차 미국 판매금지 법안 서명·정제구리 관세 부과",
       "sentiment": "bearish",
       "axes": {
         "primary_axis": "policy_rates",
@@ -48,22 +48,113 @@
           "policy_maker"
         ],
         "markets": [
-          "US_Equity",
-          "US_Bond"
+          "KOSPI",
+          "US_Equity"
         ],
-        "sectors": [],
+        "sectors": [
+          "자동차",
+          "동(銅)"
+        ],
         "tickers": []
       },
-      "fact": "연준 선호 물가 지표인 PCE 가격 지수가 1월 연간 3.8%로 예상치 3.7%를 상회하며 3년 최고치를 기록.",
-      "insight": "물가 재가속 → 연준 추가 인상 베팅 강화 → 장기금리 상승 → 성장주·기술주 밸류에이션 압박 및 다우 5만선 이탈 등 위험자산 전반 수급 위축으로 직결.",
+      "fact": "트럼프 대통령이 중국지분 25% 초과 업체에 대해 최소 2042년까지 미국 내 수입·제조 금지를,content하는 법안에 서명하고, 정제구리에 2027년부터 15% 관세를 부과하기로 결정",
+      "insight": "국내 자동차 수출업체의 대미국 접근성 제한 우려와 함께, 동(銅) 공급망 재편에 따른 비중국 제련사 수혜 가능성이 공존하며 관련 섹터 차별화 심화",
       "sources": [
-        "CNBC Economy"
+        "연합뉴스 마켓+"
       ]
     },
     {
       "id": "theme_2",
-      "title": "뉴욕증시 3일 연속 하락·다우 5만선 붕괴",
-      "sentiment": "bearish",
+      "title": "이라크 오일필드 개발·OPEC+ 증산 압박으로 글로벌 원유 공급지형 변화",
+      "sentiment": "bullish",
+      "axes": {
+        "primary_axis": "supply_flow",
+        "secondary_axes": [
+          "earnings"
+        ],
+        "horizon": "structural",
+        "actors": [
+          "corporate",
+          "policy_maker"
+        ],
+        "markets": [
+          "Oil",
+          "US_Equity"
+        ],
+        "sectors": [
+          "정유·에너지"
+        ],
+        "tickers": []
+      },
+      "fact": "이라크가 OPEC+에 일일 590만 배럴 증산을 요청하는 가운데, 엑손모빌과 셰브론이 마즈눈·웨스트 쿠르나 2 유전 개발계약을 체결하고 2030~2032년 일일 1000만 배럴 생산목표를 설정",
+      "insight": "미국 메이저의 중동 대형유전 접근은 장기 공급다변화·수주 모멘텀을 제공하나, OPEC+ 증산 시 단기간 유가 하향 압력 가능",
+      "sources": [
+        "Oilprice.com"
+      ]
+    },
+    {
+      "id": "theme_3",
+      "title": "중국 제조업 위축 지속·디젤 수출 40% 확대",
+      "sentiment": "mixed",
+      "axes": {
+        "primary_axis": "supply_flow",
+        "secondary_axes": [
+          "earnings"
+        ],
+        "horizon": "swing",
+        "actors": [
+          "policy_maker"
+        ],
+        "markets": [
+          "China_Macro",
+          "Oil_Products"
+        ],
+        "sectors": [
+          "정제·에너지"
+        ],
+        "tickers": []
+      },
+      "fact": "중국 12월 제조업 PMI가 49.5로 3개월 연속 위축 구간을 유지하고 있으며, 중국 디젤수출은 1월에 전월 대비 40% 이상 확대 전망",
+      "insight": "중국 내수 부진이 원자재 수요를 압박하는 반면, 디젤 수출 확대는 아시안 정제마진 수급에 변수 → 국내 정유회사 마진 방향과 상충할 수 있음",
+      "sources": [
+        "CNBC Economy",
+        "Oilprice.com"
+      ]
+    },
+    {
+      "id": "theme_4",
+      "title": "AI 기술 확산·코리아 AI 테마 지속",
+      "sentiment": "bullish",
+      "axes": {
+        "primary_axis": "sector_theme",
+        "secondary_axes": [
+          "earnings"
+        ],
+        "horizon": "structural",
+        "actors": [
+          "corporate",
+          "retail"
+        ],
+        "markets": [
+          "KOSPI"
+        ],
+        "sectors": [
+          "AI플랫폼",
+          "반도체"
+        ],
+        "tickers": []
+      },
+      "fact": "2026년 한국에서 AI 기술이 선거방송·K-POP 등 다방면에 확산되며 코스피 강세와 결합, 요기요는 AI 에이전트 '피클' 및 메타 '뮤즈'와 서비스 연동 파트너십 체결",
+      "insight": "AI 플랫폼·생성형 콘텐츠 관련 국내 기업의 매출다변화·밸류에이션 프리미엄이 지속될 가능성",
+      "sources": [
+        "연합뉴스 경제",
+        "CNBC Economy"
+      ]
+    },
+    {
+      "id": "theme_5",
+      "title": "베네주엘라·이란발 공급차질, 유가 60달러 하회 후 급등 반전",
+      "sentiment": "bullish",
       "axes": {
         "primary_axis": "supply_flow",
         "secondary_axes": [
@@ -71,126 +162,20 @@
         ],
         "horizon": "swing",
         "actors": [
-          "institution",
-          "retail"
-        ],
-        "markets": [
-          "US_Equity"
-        ],
-        "sectors": [],
-        "tickers": []
-      },
-      "fact": "뉴욕증시가 사흘 연속 하락 마감, 다우지수 0.98% 하락으로 5만선 아래로 내려앉고 나스닥도 0.83% 내림.",
-      "insight": "FOMC 매파 해석과 AI 불확실성이 겹치며 기관·개인 매물 부담이 가중, 지수 하단 지지력 약화로 수급 쏠림이 방어주 중심으로 재편될 가능성 확대.",
-      "sources": [
-        "연합뉴스 마켓+"
-      ]
-    },
-    {
-      "id": "theme_3",
-      "title": "AI 해킹 위협 확산·사이버보안 섹터 강세",
-      "sentiment": "mixed",
-      "axes": {
-        "primary_axis": "sector_theme",
-        "secondary_axes": [
-          "earnings"
-        ],
-        "horizon": "swing",
-        "actors": [
-          "corporate"
-        ],
-        "markets": [
-          "US_Equity",
-          "KOSPI"
-        ],
-        "sectors": [
-          "사이버보안",
-          "AI"
-        ],
-        "tickers": []
-      },
-      "fact": "구글 제미나이 AI 모델 코드 일부 탈취, 앤트로픽도 유사 해킹 시도를 받았으나 탐지·차단 성공; 사이버보안 관련 ETF가 사상 최고가를 경신.",
-      "insight": "AI 보안 위협 확대 → 사이버보안 기업 수주·실적 모멘텀 가속 → 보안 섹터 밸류에이션 프리미엄 상승, 반면 AI 개발사 신뢰 리스크 부각으로 기술주 전반 심리 압박.",
-      "sources": [
-        "연합뉴스 마켓+"
-      ]
-    },
-    {
-      "id": "theme_4",
-      "title": "중국 디젤 수출 1월 40% 급증 전망",
-      "sentiment": "bullish",
-      "axes": {
-        "primary_axis": "supply_flow",
-        "secondary_axes": [
-          "earnings"
-        ],
-        "horizon": "swing",
-        "actors": [
-          "corporate"
-        ],
-        "markets": [
-          "Energy"
-        ],
-        "sectors": [
-          "정유",
-          "에너지"
-        ],
-        "tickers": []
-      },
-      "fact": "중국이 1월 디젤 수출을 전월 대비 최소 40% 확대할 전망, 수출 마진 강세와 국내 재고 축적이 배경.",
-      "insight": "중국 정제마진 강세 지속 → 아시아 정유사 수익성 지지 → 글로벌 디젤 공급 증대로 국제 유가 하방 압력 일부 상쇄 가능성.",
-      "sources": [
-        "Oilprice.com"
-      ]
-    },
-    {
-      "id": "theme_5",
-      "title": "중국 WAICO 출범·AI 패권 경쟁 심화",
-      "sentiment": "neutral",
-      "axes": {
-        "primary_axis": "policy_rates",
-        "secondary_axes": [
-          "sector_theme"
-        ],
-        "horizon": "structural",
-        "actors": [
-          "policy_maker"
-        ],
-        "markets": [],
-        "sectors": [
-          "AI",
-          "반도체"
-        ],
-        "tickers": []
-      },
-      "fact": "중국 주도 세계인공지능협력기구(WAICO)가 12월 상하이에서 첫 전체회의 개최, 38개국 300명 이상 참석.",
-      "insight": "미중 AI 패권 경쟁 구조화 → 글로벌 AI 공급망 양극화 가속 → 반도체·AI 인프라 투자 대행렬 지속, 규제 리스크와 수혜 기회 동시 확대.",
-      "sources": [
-        "Oilprice.com"
-      ]
-    },
-    {
-      "id": "theme_6",
-      "title": "2027년 연준 금리 경로 불확실성 잔존",
-      "sentiment": "neutral",
-      "axes": {
-        "primary_axis": "policy_rates",
-        "secondary_axes": [],
-        "horizon": "structural",
-        "actors": [
           "policy_maker"
         ],
         "markets": [
-          "US_Bond",
-          "US_Equity"
+          "Oil"
         ],
-        "sectors": [],
+        "sectors": [
+          "정유·에너지"
+        ],
         "tickers": []
       },
-      "fact": "Kalshi 예측시장에서 2027년 연준 두 번 인상 확률이 약 1/3으로, 시장이 금리 경로에 대해 방향 합의을 못 하고 있음.",
-      "insight": "금리 경로 불확실성 → 채권·주식 간 자산 배분 전략 혼란 → 변동성 확대 국면에서 현금력 확보 기관 상대 유리 환경 지속.",
+      "fact": "2026년 초 배럴당 60달러 미만 유가·과잉공급 전망이었으나, 베네주엘라·이란 제재, 호르무즈 해협 봉쇄, 러시아 정유공장 화재로 디젤 가격 급등",
+      "insight": "지정학 리스크에 따른 에너지 공급차질이 현실화되며 에너지 안보·방어적 투자테마 부각",
       "sources": [
-        "CNBC Finance"
+        "RBN Energy"
       ]
     }
   ],
@@ -198,9 +183,9 @@
     {
       "index": 1,
       "source": "연합뉴스 경제",
-      "title": "[반려동물] 온천부터 미식·독채 별장까지…새해 '펫캉스' 차별화 경쟁",
-      "summary": "숙박업계 새해를 겨냥해 반려동물 동반 여행(펫캉스) 수요를 겨냥한 온천·바비큐·미식 등 체험 프로그램과 고급 별장 반려동물 전용 시설 도입 등 서비스 차별화 경쟁을 강화하고 있음.",
-      "sentiment": "neutral",
+      "title": "요기요, AI 에이전트 '피클' 협력…대화형 주문·결제 연동 추진",
+      "summary": "요기요가 AI 에이전트 기업 '피클'과 업무협약을 체결하여 대화로 음식 추천·주문·결제를 하는 서비스를 구축하며, 앞서 메타 '뮤즈'와의 서비스 연동 파트너십도 진행 중",
+      "sentiment": "bullish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
@@ -208,9 +193,9 @@
     {
       "index": 2,
       "source": "CNBC Economy",
-      "title": "코스피 붐에서 K-POP AI까지: 기술이 재편한 2026년 한국",
-      "summary": "한국이 2026년에 직면한 주요 사건을 기술 관점에서 조망하며, 코스피 랠리·K-POP·AI 등 기술 변화가 한국 사회와 경제를 어떻게 재편했는지 분석.",
-      "sentiment": "neutral",
+      "title": "중국 제조업 활동 3개월 연속 위축 지속",
+      "summary": "중국 12월 공식 제조업 PMI가 49.5로 전월(49.4) 대비 소폭 상승했으나 3개월 연속 수축 구간을 유지하며 세계 2위 경제의 건전성에 대한 우려 지속",
+      "sentiment": "bearish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
@@ -218,8 +203,8 @@
     {
       "index": 3,
       "source": "Oilprice.com",
-      "title": "중국 디젤 수출, 1월 40% 급증 전망",
-      "summary": "중국이 1월에 디젤 수출을 전월 대비 최소 40% 확대할 전망이며, 수출 마진 강세와 국내 재고 축적이 배경이라고 트레이더·분석가들이 Reuters에 밝힘.",
+      "title": "엑손과 셰브론이 이라크 오일의 미래를 다시 쓸 수 있다",
+      "summary": "이라크가 OPEC+에 일일 590만 배럴 증산을 요청하는 가운데, 바그다드가 엑손모빌·셰브론과 마즈눈·웨스트 쿠르나 2 유전 개발계약을 체결하고 2030~2032년 일일 1000만 배럴 생산목표를 설정",
       "sentiment": "bullish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
@@ -228,8 +213,8 @@
     {
       "index": 4,
       "source": "연합뉴스 경제",
-      "title": "[코인프리즘] 코인베이스 유출 USDC, 불과 1시간 만에 96% 전환",
-      "summary": "미국 가상자산 거래소 코인베이스에서 유출된 USDC의 96%가 ETH·DAI 교환을 통해 1시간 만에 전환되며 발행사 동결 조치가 사실상 무력화; 람다256은 1시간 내 동결 요청 체계 마련이 시급하다고 지적.",
+      "title": "올해 중고차 피해 구제 신청 급증…70%는 '성능·상태 불일치'",
+      "summary": "한국소비자원에 따르면 올해 중고차 피해 구제 신청이 전년 대비 2배 이상 급증했으며, 성능·상태 고지 불일치가 69.8%로 최다이고 합의율은 39.7%에 그침",
       "sentiment": "bearish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
@@ -238,9 +223,9 @@
     {
       "index": 5,
       "source": "CNBC Economy",
-      "title": "연준 선호 지표로 본 핵심 물가, 3년 최고 수준으로 재가속",
-      "summary": "연준이 선호하는 PCE 가격 지수가 계절조정 연간 기준 3.8%로 예상치 3.7%를 상회하며 수년래 최고 인플레를 기록; 연준의 추가 인상 압력이 강화되는 양상.",
-      "sentiment": "bearish",
+      "title": "코스피 붐에서 K-POP AI까지: 기술이 재형성한 2026년의 한국",
+      "summary": "2026년 한국에서 생성형 AI가 선거방송·K-POP 등 다방면에 확산되며 코스피 강세와 결합, 한국의 기술 기반 경제 전환을 조명",
+      "sentiment": "bullish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
@@ -248,9 +233,9 @@
     {
       "index": 6,
       "source": "Oilprice.com",
-      "title": "중국, WAICO로 글로벌 AI 패권 경쟁 가속화",
-      "summary": "중국이 주도하는 세계인공지능협력기구(WAICO)가 12월 19일 상하이에서 첫 전체회의를 개최; 38개국 300명 이상 참석하며 중국이 글로벌 AI 리더십을 추구하는 기구 가동.",
-      "sentiment": "neutral",
+      "title": "중국 디젤 수출, 1월에 40% 급등 전망",
+      "summary": "중국이 내수 재고 축적과 견조한 수출마진에 힘입어 1월 디젤 수출을 전월 대비 최소 40% 확대할 것으로 traders와 분석가들이 전망",
+      "sentiment": "bullish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
@@ -258,9 +243,9 @@
     {
       "index": 7,
       "source": "연합뉴스 마켓+",
-      "title": "구글 이어 앤트로픽에도 해킹 시도…침입은 실패",
-      "summary": "구글 제미나이 AI 모델 코드 일부가 탈취된 가운데 경쟁사 앤트로픽도 유사한 침입 시도를 받았으나 탐지·차단 성공; 사이버보안 관련 ETF는 사상 최고가를 경신하며 보안주 강세 두드러짐.",
-      "sentiment": "mixed",
+      "title": "트럼프, 중국차 美판매 금지법 서명…정제구리 관세 15% 부과도",
+      "summary": "트럼프 대통령이 중국지분 25% 초과 업체의 미국 내 수입·제조 금지를 content하는 법안에 최소 2042년까지 서명하고, 정제구리에 2027년부터 15% 관세를 부과하기로 결정",
+      "sentiment": "bearish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
@@ -268,9 +253,9 @@
     {
       "index": 8,
       "source": "CNBC Finance",
-      "title": "예측시장 트레이더들, 2027년 금리 전망 놓고 갈음",
-      "summary": "Kalshi 플랫폼에서 2027년 연준이 두 번(각 25bp) 인상할 확률이 약 1/3으로, 시장 참여자들이 다음해 금리 경로에 대해 방향 합의를 못 하고 있음.",
-      "sentiment": "neutral",
+      "title": "이 작은 아시아 국가가 세계 첫 항공택시 관광 허용 예정",
+      "summary": "스리랑카가 중국 기업 이항(Ehang)에 해외 첫 항공운행증서 발급, 관광용 자율항공택시 비행을 세계 최초로 허용할 예정",
+      "sentiment": "bullish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
@@ -278,9 +263,9 @@
     {
       "index": 9,
       "source": "RBN Energy",
-      "title": "'또 다른 이슈가 오고 있다' – RBN 블로그 2026년 톱 10",
-      "summary": "2026년 에너지 시장이 베네수엘라 사태부터 민주당 중간선거 대승까지 연쇄적 충격에도 실질적 진전이 있었음을 조망하며, 주요 블로그 10편을 리뷰.",
-      "sentiment": "neutral",
+      "title": "RBN 에너지 전망 10대 – 2026년 성적표",
+      "summary": "2026년 초 배럴당 60달러 미만 유가와 과잉공급 전망이었으나 베네주엘라·이란 제재, 호르무즈 해협 봉쇄, 러시아 정유공장 화재로 디젤 가격 급등하며 공급지형이 역전",
+      "sentiment": "bullish",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
@@ -288,45 +273,50 @@
     {
       "index": 10,
       "source": "연합뉴스 마켓+",
-      "title": "뉴욕증시 사흘 연속 하락…다우 1%↓, 5만선 밑으로",
-      "summary": "뉴욕증시가 사흘 연속 하락 마감; 다우는 0.98% 내려 5만선 아래로掉了하고 나스닥도 0.83% 하락; FOMC 매파 해석과 AI 불확실성이 투자심리를 압박.",
-      "sentiment": "bearish",
+      "title": "인권위, 자본시장법 개정안에 '인권정보도 의무공시에 포함해야'",
+      "summary": "국가인권위원회가 기업의 인권존중 책임 강화를 위해 인권·노동 정보를 기업 의무공시 대상에 포함할 것을 자본시장법 개정안에 권고",
+      "sentiment": "neutral",
       "primary_axis": "sector_theme",
       "horizon": "swing",
       "actors": []
     }
   ],
   "flows": {
-    "sentiment": "bearish",
-    "market_supply": "뉴욕증시 3일 연속 하락·다우 5만선 이탈로 위험자산 전반 매물 부담 가중; 사이버보안 ETF 사상 최고가 도달은 방어적 로테이션 신호.",
-    "foreign": "기사에서 직접적인 외국인 매매 데이터는 미확인이나, 달러 강세·금리 상승 전망이 신흥국 자금 유출 압력 요인으로 작용할 가능성.",
-    "institution": "FOMC 매파 해석과 AI 불확실성 Underly에 기관 매도 우위 지속; 보안 섹터로의 포트폴리오 재편 뚜렷.",
-    "supply_takeaway": "물가 재가속 → 금리 상승 → 위험자산 수급 위축 구도가 확인되며, 지수 하단 지지력 약화 속 방어주·보안 섹터 쏠림 심화."
+    "sentiment": "mixed",
+    "market_supply": "코스피 강세 지속 중이나 중국차 금지 법안 서명으로 자동차 섹터 수급 우려, AI 테마 자금유입이 지수 상방 지지",
+    "foreign": "중국 관련 규제 강화 시 외국인 위험선호 위축 가능, 원자재·에너지 섹터로 로테이션 가능성",
+    "institution": "AI 플랫폼·반도체 중심 기관 순매수 지속 전망, 자동차는 정책 불확실성으로 변동성 확대",
+    "supply_takeaway": "중국차 금지·구리관세로 공급망 재편 테마 부각, AI 성장기대는 코스피 하방 지지 → 섹터별 차별화 장세 지속"
   },
   "policy_and_rates": {
     "sentiment": "bearish",
-    "rates_and_fx": "PCE 물가 3.8%로 재가속, 연준 추가 인상 기대 강화; Kalshi 기준 2027년 두 번 인상 확률 약 1/3으로 불확실성 잔존.",
-    "policy_and_industry": "중국 WAICO 출범(38개국 참여) 및 구글·앤트로픽 AI 해킹 사건이 맞물리며, 글로벌 AI 규제·공급망 정책 경쟁 격화."
+    "rates_and_fx": "중국 제조업 위축 지속 시 글로벌 금리인하 압력 유지, 원화는 미중 규제 강화로 수출기대 변화에 따라 변동 가능",
+    "policy_and_industry": "트럼프 중국차 금지법(최소 2042년)·정제구리 관세 15% 서명으로 미중 공급망 분리 가속, 인권위 자본시장법 개정 권고(인권·노동정보 의무공시 포함)로 국내 ESG 공시 확대 전망"
   },
   "earnings_momentum": {
     "sentiment": "mixed",
-    "highlights": "중국 디젤 수출 1월 40% 급증 전망으로 정제마진 강세 지속; 사이버보안 기업은 AI 해킹 위협 확대 수혜로 실적 모멘텀 가속. 고금리 장기화에 따른 소비재·부동산 마진 압박은 잔존."
+    "highlights": "엑손모빌·셰브론 이라크 대형유전 개발계약으로 수주 모멘텀, 요기요 AI 에이전트 연동 플랫폼 매출다변화, 중국 디젤수출 40% 확대로 정제마진 지원 가능하나 중국차 금지로 완성차 실적 전망 하락"
   },
   "checkpoints": [
     {
-      "text": "1월 FOMC 의사록 공개 시점 및 연준 위원 금리 발언 확인",
+      "text": "중국산 자동차 금지법 시행 일정·구리 관세(2027년) 구체 적용 범위 확인",
       "axis": "policy_rates",
-      "horizon": "swing"
+      "horizon": "structural"
     },
     {
-      "text": "사이버보안 ETF 자금 유입 지속 여부와 AI 개발사 신뢰 회복 여부 동시 점검",
-      "axis": "sector_theme",
-      "horizon": "swing"
-    },
-    {
-      "text": "중국 1월 디젤 수출 실제 실적 및 국제 유가 반응 확인",
+      "text": "OPEC+ 1월 회의에서 이라크 증산 요청 수락 여부 및 원유 공급량 변화",
       "axis": "supply_flow",
+      "horizon": "swing"
+    },
+    {
+      "text": "중국 1월 디젤 수출 실제 집행량·아시안 정제마진 방향 확인",
+      "axis": "earnings",
       "horizon": "intraday"
+    },
+    {
+      "text": "호르무즈 해협 긴장 지속 여부 및 러시아 정유시설 복구 일정",
+      "axis": "supply_flow",
+      "horizon": "swing"
     }
   ],
   "snapshot_url": "https://junghh21.github.io/SNAPSHOT/",
