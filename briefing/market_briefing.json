@@ -1,9 +1,9 @@
 {
-  "generated_at": "2027-01-02 01:00",
-  "market_sentiment": "neutral",
-  "sentiment_reason": "",
-  "market_headline": "테슬라, 모델Y·모델3 가격 최대 170만원 기습 인상",
-  "one_line_summary": "총 12건의 경제 뉴스/첨부자료를 수집해 정리했습니다.",
+  "generated_at": "2027-01-02 07:01",
+  "market_sentiment": "mixed",
+  "sentiment_reason": "유가 하락·반덤핑 무역장벽 강화·중국 위축이 석화/철강 수출에 부담을 주는 반면, AI 확산과 유럽 증시 강세는 기술 섹터에 우호적으로 작용하며 시장 레짐은 혼재.",
+  "market_headline": "반덤핑 조사 역대 최다·유가 하락·중국 제조업 위축 속 에너지 수급 재편과 정책 불확실성이 교차하는 국면",
+  "one_line_summary": "석화·철강의 반덤핑 견제 심화와 유가 하락이 산업재 섹터 마진을 압박하고, 중국 공급과잉 해소 지연과 미국 금리 경로 불확실성이 외국인 수급 방향의 핵심 변수로 작동한다.",
   "default_view": "executive",
   "available_views": [
     "executive",
@@ -14,44 +14,311 @@
   "views": {
     "executive": {
       "title": "종합 브리핑",
-      "lead": "",
+      "lead": "반덤핑 조사 신청 역대 최다(석화·철강 잠정관세)와 유가 33주 연속 하락이 에너지/산업재 섹터의 양면 압력을 가중하며, 중국 PMI 위축 지속과 미국 금리 경로 불확실성이 외국인 수급 방향 결정 변수.",
       "focus_axis": "all"
     },
     "flow_radar": {
       "title": "수급·외국인/기관 뷰",
-      "lead": "",
+      "lead": "중국 공급과잉 해소 지연이 철강·석화 수출 수요를 압박하고, 유가 하락이 에너지 수급주 매력을 약화시키며 외국인 쏠림은 AI 관련 기술주로 집중되는 가능성.",
       "focus_axis": "supply_flow"
     },
     "policy_rate": {
       "title": "정책·금리·거시 뷰",
-      "lead": "",
+      "lead": "미국 연준 금리 경로에 대한 예측시장 분열(2회 인상 확률 33% 수준)과 공화당 상원 장악 후 통상정책 변화 가능성가 관세·환율 리스크를 양산하며, 한국 반덤핑 강화는 수출 규제 차원의 구조 변수.",
       "focus_axis": "policy_rates"
     },
     "earnings_watch": {
       "title": "실적·업황 모멘텀 뷰",
-      "lead": "",
+      "lead": "석화·철강의 잠정관세 확대와 중국 공급과잉이 마진 압박 요인이나, AI 인프라 투자 확산은 관련 반도체/전력 섹터 실적 모멘텀을 지지.",
       "focus_axis": "earnings"
     }
   },
-  "top_themes": [],
-  "articles": [],
+  "top_themes": [
+    {
+      "id": "theme_1",
+      "title": "반덤핑 조사 역대 최다·석화/철강 무역장벽 심화",
+      "sentiment": "bearish",
+      "axes": {
+        "primary_axis": "policy_rates",
+        "secondary_axes": [
+          "sector_theme"
+        ],
+        "horizon": "structural",
+        "actors": [
+          "policy_maker",
+          "corporate"
+        ],
+        "markets": [
+          "KOSPI"
+        ],
+        "sectors": [
+          "석유화학",
+          "철강"
+        ],
+        "tickers": []
+      },
+      "fact": "2026년 반덤핑 조사 신청 15건으로 역대 최다이며, 중국발 공급과잉·무역장벽 강화로 석화·철강에 잠정관세가 부과되고 있다.",
+      "insight": "석화·철강 수출기업의 가격 경쟁력 약화와 마진 압박이 구조적으로 지속되며, 관련 섹터 밸류에이션 멀티플 하향 요인으로 작용한다.",
+      "sources": [
+        "연합뉴스"
+      ]
+    },
+    {
+      "id": "theme_2",
+      "title": "국내 유가 33주 연속 하락·공급가 상한 해제",
+      "sentiment": "mixed",
+      "axes": {
+        "primary_axis": "supply_flow",
+        "secondary_axes": [
+          "policy_rates"
+        ],
+        "horizon": "swing",
+        "actors": [
+          "policy_maker",
+          "retail"
+        ],
+        "markets": [
+          "KOSPI"
+        ],
+        "sectors": [
+          "정유",
+          "에너지",
+          "유통"
+        ],
+        "tickers": []
+      },
+      "fact": "전국 주유소 휘발유 가격이 33주 연속 하락하며 L당 1,800원 선에 접근, 경유는 43주 만에 1,700원 미만으로 내려왔고 정부는 새해 휘발유 공급가 상한을 해제했다.",
+      "insight": "정제마진 축소와 함께 에너지 원가 하락이 소비자의 구매력 회복에 기여하나, 정유·에너지 섹터의 단기 실적 모멘텀은 약화된다.",
+      "sources": [
+        "연합뉴스"
+      ]
+    },
+    {
+      "id": "theme_3",
+      "title": "중국 제조업 PMI 3개월 연속 위축 지속",
+      "sentiment": "bearish",
+      "axes": {
+        "primary_axis": "supply_flow",
+        "secondary_axes": [
+          "earnings"
+        ],
+        "horizon": "structural",
+        "actors": [
+          "corporate"
+        ],
+        "markets": [
+          "KOSPI",
+          "중국A주"
+        ],
+        "sectors": [
+          "철강",
+          "석유화학",
+          "반도체"
+        ],
+        "tickers": []
+      },
+      "fact": "중국 12월 공식 제조업 PMI가 49.5로 예상치에 부합했으나, 3개월 연속 기준미만(위축) 구간에서 벗어나지 못했다.",
+      "insight": "중국 수요 회복 지연이 철강·석화·반도체 등 중국 비중 높은 수출주의 실적 가시성을 낮추며, 원자재 수입 감소로 유입 수급에는 일부 순환한다.",
+      "sources": [
+        "CNBC"
+      ]
+    },
+    {
+      "id": "theme_4",
+      "title": "미국 연준 2027년 금리 경로 불확실성 심화",
+      "sentiment": "mixed",
+      "axes": {
+        "primary_axis": "policy_rates",
+        "secondary_axes": [],
+        "horizon": "swing",
+        "actors": [
+          "policy_maker"
+        ],
+        "markets": [
+          "S&P500",
+          "국채"
+        ],
+        "sectors": [],
+        "tickers": []
+      },
+      "fact": "Kalshi 예측시장 트레이더들이 2027년 연준 금리 인상 횟수에 대해 분열된 전망을 보이며, 두 번 인상(각 25bp) 확률은 약 33% 수준이다.",
+      "insight": "금리 경로 불확실성이 달러·미국 국채 금리의 양방향 시나리오를 열어 성장주/가치주 로테이션과 외국인 자금 흐름의 방향성을 예측 불가하게 만든다.",
+      "sources": [
+        "CNBC"
+      ]
+    },
+    {
+      "id": "theme_5",
+      "title": "유럽 증시 2년 연속 뉴욕 상회·AI 비중 차이 효과",
+      "sentiment": "bullish",
+      "axes": {
+        "primary_axis": "sector_theme",
+        "secondary_axes": [
+          "earnings"
+        ],
+        "horizon": "swing",
+        "actors": [
+          "institution",
+          "foreign"
+        ],
+        "markets": [
+          "EURO_STOXX600",
+          "S&P500"
+        ],
+        "sectors": [
+          "기술주",
+          "에너지"
+        ],
+        "tickers": []
+      },
+      "fact": "유럽 STOXX600이 2025년 11.9% 상승으로 뉴욕 증시를 2년 연속 제쳤으며, AI 비중이 낮아 기술주 조정 영향을 덜 받은 것이 주인 것으로 분석된다.",
+      "insight": "AI 집중도가 낮은 유럽 시장이 상대적 방어력을 보여주며, 글로벌 자산 배분에서 밸류에이션 분산 전략의 유효성을 재확인시킨다.",
+      "sources": [
+        "연합뉴스",
+        "CNBC"
+      ]
+    }
+  ],
+  "articles": [
+    {
+      "index": 1,
+      "source": "연합뉴스 경제",
+      "title": "작년 국내기업 반덤핑 조사신청 15건 역대 최다…4년새 3배로",
+      "summary": "2026년 수입 제품에 대한 한국 기업의 반덤핑 조사 신청이 15건으로 역대 최다를 기록했으며, 중국발 공급과잉·무역장벽 강화의 영향으로 석유화학·철강에 잠정관세가 부과되고 있다.",
+      "sentiment": "bearish",
+      "primary_axis": "sector_theme",
+      "horizon": "swing",
+      "actors": []
+    },
+    {
+      "index": 2,
+      "source": "CNBC Economy",
+      "title": "중국 제조업 활동 3개월 연속 위축 지속",
+      "summary": "중국 12월 공식 제조업 PMI가 49.5로 예상치에 부합했으나, 세계 2위 경제 대국의 제조업이 3개월 연속 위축 구간에서 벗어나지 못했다.",
+      "sentiment": "bearish",
+      "primary_axis": "sector_theme",
+      "horizon": "swing",
+      "actors": []
+    },
+    {
+      "index": 3,
+      "source": "Oilprice.com",
+      "title": "民主党, 트럼프 외교·안보 정책 견제 준비",
+      "summary": "1월 3일 취임하는 제120대 미국 의회에서 민주당이 하원·상원을 모두 장악하며, 수십 년래 최다 하원 다수석과 2009년 이후 최다 상원 다수석을 확보해 트럼프 대통령의 외교·국방 정책 견제에 나선다.",
+      "sentiment": "neutral",
+      "primary_axis": "sector_theme",
+      "horizon": "swing",
+      "actors": []
+    },
+    {
+      "index": 4,
+      "source": "CNBC Economy",
+      "title": "코스피 붐에서 K팝 AI까지: 기술이 재편한 2026년 한국",
+      "summary": "2026년 한국에서 생성형 AI가 선거 중계 방송의 후보자를 게임 캐릭터로 변신시키는 등 미디어·문화 산업을 포함한 다양한 분야를 재편하고 있다.",
+      "sentiment": "bullish",
+      "primary_axis": "sector_theme",
+      "horizon": "swing",
+      "actors": []
+    },
+    {
+      "index": 5,
+      "source": "Oilprice.com",
+      "title": "멕시코, 수년간의 석유·천연가스 지배 이후 재생에너지에 수십억 달러 투자",
+      "summary": "멕시코가 최근 정책 변화와 재투자 흐름으로 재생에너지 용량 확장을 가속화하며 클린 에너지 전환에 속도를 내고 있다.",
+      "sentiment": "bullish",
+      "primary_axis": "sector_theme",
+      "horizon": "swing",
+      "actors": []
+    },
+    {
+      "index": 6,
+      "source": "연합뉴스 마켓+",
+      "title": "주유소 휘발윳값 33주째 하락…경유 10개월만에 1천800원 밑돌아",
+      "summary": "전국 주유소 휘발유 가격이 33주 연속 하락해 L당 1,800원 선에 바짝 다가섰고, 경유는 43주 만에 1,700원 미만으로 내려왔다. 정부는 새해 휘발유 공급가 상한을 해제했다.",
+      "sentiment": "mixed",
+      "primary_axis": "sector_theme",
+      "horizon": "swing",
+      "actors": []
+    },
+    {
+      "index": 7,
+      "source": "CNBC Finance",
+      "title": "이 작은 아시아 국가가 세계 첫 항공 택시 관광 허용 예정",
+      "summary": "스리랑카가 중국 기업 이항(Ehang)에 항공 운영 자격증을 부여해 스리랑카 및 이항 외부에서는 처음으로 자율 비행 항공 택시 관광을 시작한다.",
+      "sentiment": "bullish",
+      "primary_axis": "sector_theme",
+      "horizon": "swing",
+      "actors": []
+    },
+    {
+      "index": 8,
+      "source": "RBN Energy",
+      "title": "2027년 주요 에너지 전망 10가지 – 양의 해 – 진지한 예측!",
+      "summary": "중동·유럽·극동 그리고 미국까지 불확실성이遍布하는 가운데, RBN Energy가 2027년 에너지 시장 전망 10가지를 제시했다.",
+      "sentiment": "neutral",
+      "primary_axis": "sector_theme",
+      "horizon": "swing",
+      "actors": []
+    },
+    {
+      "index": 9,
+      "source": "연합뉴스 마켓+",
+      "title": "유럽증시, 2년 연속 뉴욕 눌렀다…\"AI 영향 덜 받아\"",
+      "summary": "지난해 유럽 증시가 채권시장 불안과 에너지 가격 급등 속에서도 STOXX600이 11.9% 상승하며 뉴욕을 2년 연속 제쳤고, AI 비중이 낮아 기술주 조정 영향을 덜 받은 것이 주인으로 분석됐다.",
+      "sentiment": "bullish",
+      "primary_axis": "sector_theme",
+      "horizon": "swing",
+      "actors": []
+    },
+    {
+      "index": 10,
+      "source": "CNBC Finance",
+      "title": "예측시장 트레이더들, 2027년 금리 전망에 의견 분열",
+      "summary": "Kalshi 플랫폼에서投机者들이 2027년 연준의 정확한 금리 인상 횟수에 대해 분열된 확률을 보이며, 두 번 인상(각 25bp)이 약 3분의 1 확률로 가장 높은 시나리오 중 하나이다.",
+      "sentiment": "mixed",
+      "primary_axis": "sector_theme",
+      "horizon": "swing",
+      "actors": []
+    }
+  ],
   "flows": {
-    "sentiment": "neutral",
-    "market_supply": "",
-    "foreign": "",
-    "institution": "",
-    "supply_takeaway": ""
+    "sentiment": "mixed",
+    "market_supply": "중국 PMI 위축 지속과 반덤핑 장벽 심화가 철강·석화 수출 수급을 압박하며, AI 관련 기술주 쏠림이 지수 내 양극화를 심화시키는 구조.",
+    "foreign": "중국 수요 회복 지연으로 중국 익스포저 높은 업종에서 외국인 이탈 가능성이 존재하며, 유가 하락은 에너지 섹터 자금 유입 둔화에 기여한다.",
+    "institution": "유럽 증시 대비 미국 기술주 조정 국면에서 자산 분산 효과에 주목하며, 국내에서는 AI 인프라 관련 밸류체인으로 기관 로테이션이 관측된다.",
+    "supply_takeaway": "중국발 공급과잉 해소 지연과 반덤핑 장벽이 수급 구조적 압박 요인이며, 단기적으로는 AI 기술주 쏠림 외 다른 업종의 거래량 부진이 관찰된다."
   },
   "policy_and_rates": {
-    "sentiment": "neutral",
-    "rates_and_fx": "",
-    "policy_and_industry": ""
+    "sentiment": "mixed",
+    "rates_and_fx": "미국 연준 금리 경로에 대한 예측시장 분열(2회 인상 확률 ~33%)이 달러·국채 금리의 양방향 시나리오를 열고, 한국은 반덤핑 조사 확대와 유가 하락으로 통상·인플레이션 동인이 교차한다.",
+    "policy_and_industry": "한국 반덤핑 조사 신청 역대 최다(석화·철강 잠정관세)로 수출 규제 차원 구조 변수가 증가하며, 미국 공화당 상원 장악 후 통상정책 변화 가능성과 멕시코 재생에너지 투자 확대 등 글로벌 에너지 정책 재편이 병행된다."
   },
   "earnings_momentum": {
-    "sentiment": "neutral",
-    "highlights": ""
+    "sentiment": "mixed",
+    "highlights": "석화·철강은 반덤핑 잠정관세와 중국 수요 위축으로 마진 압박이나, AI 인프라 투자 확산과 유럽 증시 강세는 관련 기술/전력 섹터 실적 모멘텀을 지지한다.멕시코 재생에너지 확대는 글로벌 클린에너지 Capex 흐름에 기여."
   },
-  "checkpoints": [],
+  "checkpoints": [
+    {
+      "text": "중국 1월 PMI 발표 시 위축 여부 확인(3개월 연속 기준미만 탈출 여부)",
+      "axis": "supply_flow",
+      "horizon": "swing"
+    },
+    {
+      "text": "미국 연준 금리 인상 경로에 대한 시장 기대 변화 및 예측시장 확률 이동",
+      "axis": "policy_rates",
+      "horizon": "swing"
+    },
+    {
+      "text": "석화·철강 반덤핑 잠정관세 최종 확정 여부 및 WTO 분쟁 가능성",
+      "axis": "policy_rates",
+      "horizon": "structural"
+    },
+    {
+      "text": "국내 휘발유 가격 1,800원 하향 돌파 시 정제마진·에너지 섹터 실적 영향 점검",
+      "axis": "earnings",
+      "horizon": "intraday"
+    }
+  ],
   "snapshot_url": "https://junghh21.github.io/SNAPSHOT/",
   "attachment_count": 0,
   "llm_usage": [
@@ -62,8 +329,8 @@
     },
     {
       "purpose": "본 요약·다중 관점",
-      "model": "LLM 없음(RSS 폴백)",
-      "via": "none"
+      "model": "Qwen4-35B-A3B",
+      "via": "runner"
     }
   ]
 }
